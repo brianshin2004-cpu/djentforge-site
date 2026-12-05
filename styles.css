@@ -265,3 +265,13 @@ h3 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
 
 /* Korean wraps between words, never inside one */
 html[data-lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
+
+/* beta terms */
+.beta-note { margin-top: 14px; border: 1px solid var(--line2); border-radius: var(--r); background: var(--card); padding: 28px 30px; display: grid; gap: 18px; }
+.beta-note h3 { margin: 0; font-size: 18px; }
+.beta-note ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.beta-note li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; color: #cfcfd6; font-size: 15px; }
+.beta-note li b { color: #fff; font-weight: 600; }
+.beta-note em { font-style: normal; color: #fff; font-weight: 600; }
+.beta-note .btn { justify-self: start; }
+@media (max-width: 640px) { .beta-note { padding: 22px; } .beta-note li { grid-template-columns: 1fr; gap: 4px; } }
