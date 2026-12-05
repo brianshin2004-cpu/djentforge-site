@@ -74,11 +74,6 @@
     setTimeout(() => sha.classList.remove('ok'), 1600);
   });
 
-  // ---- beta feedback link (set data-href when the form exists)
-  const beta = $('#betaLink');
-  if (beta.dataset.href) beta.href = beta.dataset.href;
-  else beta.addEventListener('click', (e) => { e.preventDefault(); location.hash = '#download'; });
-
   // ---- sound demo player
   const audio = $('#audio');
   const player = $('#player');
