@@ -262,3 +262,6 @@ h3 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
 }
 .curve-l .unit { margin-left: auto; color: var(--mu2); }
 .curve svg text { font-family: var(--mono); }
+
+/* Korean wraps between words, never inside one */
+html[data-lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
