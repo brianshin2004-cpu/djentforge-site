@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Blending a Cab Sim With an IR Can Hollow Out 5 kHz — IR Phase Alignment | DjentForge</title>
+<meta name="description" content="Measured on a real V30 4x12 IR: a 50/50 blend of an IR and a filter cab with the same frequency response lost 21.6 dB at 5.3 kHz. Why it happens, how a 0.125 ms shift fixes it, and how DjentForge 3.9 aligns IRs, trims IR tails and keeps the convolution at zero latency.">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why blending a cab sim with an IR can hollow out 5 kHz">
+<meta property="og:description" content="Real V30 4x12 IR measurements: phase cancellation in cab/IR blends, IR tail trimming, and zero-latency convolution in a guitar amp sim plugin.">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/notes/ir-blend-demo.png">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/notes/ir-blend-phase-alignment/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/ir-blend-phase-alignment/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Why blending a cab sim with an IR can hollow out 5 kHz","description":"Phase cancellation between a minimum-phase cab model and a real V30 4x12 impulse response, IR tail trimming and zero-latency convolution in the DjentForge guitar amp sim plugin.","datePublished":"2026-12-06","dateModified":"2026-12-06","image":"https://brianshin2004-cpu.github.io/djentforge-site/assets/img/notes/ir-blend-demo.png","author":{"@type":"Organization","name":"DjentForge","url":"https://brianshin2004-cpu.github.io/djentforge-site/"},"publisher":{"@type":"Organization","name":"DjentForge"},"mainEntityOfPage":"https://brianshin2004-cpu.github.io/djentforge-site/notes/ir-blend-phase-alignment/","about":["impulse response","guitar cabinet","phase cancellation","amp sim plugin"]}
+</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css?v=3.9.1-3">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../" aria-label="DjentForge home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>DJENTFORGE</span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="../../#features">Features</a>
+      <a href="../../#sound">Sound</a>
+      <a href="../">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../">DjentForge</a> / <a href="../">Tech notes</a></p>
+  <h1>Why blending a cab sim with an IR can hollow out 5&nbsp;kHz</h1>
+  <p class="meta">December 6, 2026 · DjentForge 3.9 · measured, not listened to (see the limits at the end)</p>
+
+  <div class="tldr">
+    <p><b>Short version</b></p>
+    <ul>
+      <li>Two cab sources with the <b>same frequency response</b> can still cancel each other when you blend them, because their <b>phase</b> differs. With a real V30 4x12 IR and a minimum-phase filter with the identical magnitude, a 50/50 blend lost <b>21.6 dB at 5.3 kHz</b>.</li>
+      <li>Shifting one of them by <b>0.125 ms</b> (6 samples at 48 kHz) brought the worst dip back to <b>2.5 dB</b>.</li>
+      <li>DjentForge 3.9 now picks that shift and the polarity automatically for every IR you load. It also trims IR tails by energy instead of by a single noisy sample, so a 500 ms IR file is now convolved at about 100–160 ms instead of the full 500 ms.</li>
+    </ul>
+  </div>
+
+  <h2>The setup: two cab paths and one Mix knob</h2>
+  <p>DjentForge has two ways to model the speaker cabinet. The first is a <b>filter cab</b>: a chain of filters (resonances, cone breakup, mic position, box) fitted to a measured V30 4x12 response. The second is a <b>dual IR loader</b> for your own impulse responses. The <b>IR Mix</b> knob crossfades between them:</p>
+  <p><code>out = filter_cab × (1 − mix) + IR × mix</code></p>
+  <p>At 0 % you hear only the filter cab, and at 100 % only the IR. Anything in between is a straight sum.</p>
+
+  <h2>What the measurement showed</h2>
+  <p>We ran a real guitar DI through the default preset (chord strumming at 120 BPM) and compared the filter cab alone, an IR alone, and IR Mix at 50 %. On their own, the two curves were almost identical. That was the point of the 3.9 work: the filter cab had just been fitted to measured V30 4x12 responses.</p>
+  <p>The 50 % blend was not the average of two nearly identical curves, though. Above about 2.5 kHz it fell below both of them, and between <b>4.8 and 5.9 kHz it was up to 14.6 dB lower</b> than the power sum of the two. That's the "pick attack" region for a high-gain tone. A blend knob meant for subtle tone shaping was quietly removing presence instead.</p>
+
+  <h2>Why it happens: same magnitude, different phase</h2>
+  <p>A chain of ordinary filters is <b>minimum phase</b>: for a given frequency response, it puts the energy as early in time as physically possible. A real cab IR is not minimum phase. It carries the microphone's distance from the cone, the time structure of cone breakup, and reflections inside the box. Two signals can have the same level at 5 kHz and still arrive a fraction of a millisecond apart there. If that offset is near half a cycle (0.1 ms at 5 kHz), they cancel.</p>
+  <p>To show this in isolation, without any of DjentForge's own code, we took one real V30 4x12 capture (48 kHz) and built its <b>minimum-phase twin</b> with the cepstrum method. The twin has <i>exactly</i> the same magnitude response as the original. Then we summed them 50/50.</p>
+
+  <figure>
+    <img src="../../assets/img/notes/ir-blend-demo.png" width="1500" height="660" alt="Frequency response, 200 Hz to 12 kHz. The real IR and its minimum-phase twin overlap. Their unaligned 50/50 sum falls about 21 dB below them around 5.3 kHz. With the twin shifted 0.125 ms, the sum follows the original curve within a few dB.">
+    <figcaption>Figure 1. A real V30 4x12 IR (green) and its minimum-phase twin (blue) have identical magnitudes, so the lines sit on top of each other. Their 50/50 sum (red) is fine below 1 kHz, then falls apart: the worst 1/6-octave dip is 21.6 dB below the average of the two, at 5.3 kHz. Delaying the twin by 0.125 ms (white) brings the worst dip between 500 Hz and 12 kHz to 2.5 dB. 1/6-octave power smoothing, normalised to 1 kHz.</figcaption>
+  </figure>
+
+  <p>There is an irony here. The better a cab model matches a real cabinet, the <b>worse</b> this cancellation gets. Two sources at very different levels can only cancel a little. Two sources at the same level with opposite phase cancel completely. Fitting our filter cab closely to a real V30 made the two paths equal in level, and the dip got deeper.</p>
+
+  <h2>The fix in 3.9: align on load</h2>
+  <ul>
+    <li><b>The filter cab now runs 0.25 ms late.</b> That gives room to move every IR either earlier or later relative to it.</li>
+    <li><b>Each IR gets its own shift and filter-cab polarity, chosen when the file loads.</b> DjentForge tries the candidates and keeps the one that loses the least level in the sum between 500 Hz and 12 kHz. This costs nothing while playing.</li>
+    <li><b>Result on the real DI with a V30 capture at IR Mix 50 %:</b> the worst dip went from <b>17.6 dB to 2.7 dB</b> below the average of the two magnitudes. (This figure uses a different reference from the 14.6 dB above, so compare 17.6 with 2.7, not with 14.6.)</li>
+  </ul>
+  <p>The IR&nbsp;A / IR&nbsp;B blend inside the loader already had per-IR polarity, a 0–5 ms delay and <b>Auto Align</b>, which lines up the onsets of two captures. That's the usual fix for two-mic blends. The gap was the filter-cab-to-IR blend, which had no alignment at all until 3.9.</p>
+
+  <h3>Applies to any amp sim</h3>
+  <p>If you blend two cab sources, in any plugin or in your DAW, and the blend sounds <i>thinner</i> than either source alone, suspect phase before EQ. Flip the polarity of one, then nudge it by fractions of a millisecond while listening to the 3–6 kHz region.</p>
+
+  <h2>IR tails: 500 ms files, 50 ms of cabinet</h2>
+  <p>Many IR packs ship 500 ms files. We measured four V30 4x12 captures from one pack (four mic setups on the same cabinet). <b>99.99 % of the energy arrives within 40–54 ms</b>, and after roughly 100 ms all that's left is the noise floor of the capture, between −83 and −96 dB below the peak.</p>
+
+  <figure>
+    <img src="../../assets/img/notes/ir-decay.png" width="1500" height="660" alt="Level over time of four V30 4x12 IR captures. All fall from about -15 dB to -80 dB within roughly 100 ms, then flatten into noise floors between -83 and -96 dB. A dashed line at -80 dB marks the old trim rule.">
+    <figcaption>Figure 2. 5 ms RMS level of four V30 4x12 captures over the first 500 ms. The dashed line is the old trim rule. Captures A and D have noise floors that touch −80 dB, so a single noisy sample near the end kept the whole 500 ms file.</figcaption>
+  </figure>
+
+  <p>Before 3.9, DjentForge kept everything up to the <b>last single sample</b> louder than −80 dB re peak. A single noise spike near the end of the file was enough to keep all of it. Two of the four captures were convolved at the full 500 ms, and the other two at 133–136 ms.</p>
+  <p>3.9 measures <b>2 ms RMS windows</b> instead, against whichever threshold is higher: −80 dB re peak, or the file's own noise floor + 6 dB. The same four captures now trim to <b>98–164 ms</b>. That still keeps far more than the 99.99 % energy point, so nothing audible is cut. Convolution cost grows with length: on an Apple Silicon Mac at 48 kHz, the convolver alone measured <b>1.06 % CPU at 500 ms and 0.30 % at 100 ms</b>.</p>
+
+  <h2>Under the hood: the convolution engine</h2>
+  <p>The analysis also checked the parts that were already right. They're summarised here because they are the questions people ask about IR loaders.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Stage</th><th>What it does</th><th>Measured</th></tr></thead>
+    <tbody>
+      <tr><td>Convolution</td><td>Zero-latency hybrid. The first 64 taps (128 at 96 kHz and up) run as a direct FIR, and the rest as uniformly partitioned FFT convolution (overlap-save, 64-sample blocks) computed one block ahead.</td><td class="n">−127 to −130 dB error<br>vs double-precision direct,<br>24,000-tap IR</td></tr>
+      <tr><td>Resampling</td><td>When the IR's sample rate differs from the session: Blackman-windowed sinc, 32 taps per side, cutoff at 95 % of the lower Nyquist.</td><td class="n">flat to 18 kHz,<br>−0.5 dB at 20 kHz,<br>aliasing &lt; −83 dB</td></tr>
+      <tr><td>Level</td><td>Every IR is normalised to the same energy (L2 norm), so switching from the filter cab to an IR doesn't jump in level.</td><td class="n">−1.3 to +0.4 dB<br>vs filter cab, 4 IRs</td></tr>
+      <tr><td>Loading</td><td>The new IR is prepared on the UI thread and handed over with an atomic pointer. It is pre-rolled silently to fill its input history, then crossfaded in over 30 ms. The audio thread never allocates or frees memory.</td><td class="n">no clicks;<br>plugin latency 0</td></tr>
+      <tr><td>Where it sits</td><td>After the moving-cone stage (cone compression, Doppler, voice-coil heating), so a static IR still gets the dynamic speaker behaviour. It runs at the session rate, not oversampled, because a cab IR is linear.</td><td class="n">whole plugin, default quality:<br>6.8 % → 8.1 % (IR A)<br>→ 9.4 % (A+B)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Two smaller fixes from the same analysis</h2>
+  <ul>
+    <li><b>Cab knobs that silently did nothing.</b> Cab Low / High Cut used to act only on the filter cab, so switching to an IR at 100 % made a darkened tone suddenly bright. They now apply to the IR too. Mic, Thump and Box, which can't apply to a fixed IR, are dimmed on screen while the IR is at 100 %.</li>
+    <li><b>A resonance suppressor that never let go.</b> Its 200–400 Hz band was meant to catch momentary boom. Its thresholds had been calibrated on synthetic riffs, and on a real DI it was cutting about 1 dB almost all the time, acting like a fixed EQ. Recalibrated on real recordings, that band now acts <b>1.4 % of the time instead of 65.5 %</b> across all presets.</li>
+  </ul>
+
+  <h2>Limits of this note</h2>
+  <ul>
+    <li><b>No listening test.</b> Everything here is measured. The 5 kHz dip is clear on the graphs; how much it bothers you depends on your ears, guitar and mix.</li>
+    <li><b>One cabinet.</b> The IRs are four captures of a single V30 4x12. Long, roomy IRs and cabinets with a different low end were not tested.</li>
+    <li><b>Figure 1 is a demonstration.</b> It uses a mathematically built minimum-phase twin of a real IR, not DjentForge's filter cab, to show the effect on its own. The before/after numbers for the plugin itself are the 17.6 → 2.7 dB in the fix section.</li>
+    <li><b>CPU figures</b> come from one Apple Silicon Mac. Windows was not measured.</li>
+  </ul>
+
+  <div class="cta">
+    <p>DjentForge is a djent and modern metal amp sim plugin for Mac (AU, VST3, standalone), built from scratch by one developer. The beta is free through December 27, 2026, and testers who send feedback get a permanent license.</p>
+    <a class="btn btn-w" href="../../#download">Get the free beta</a>
+    <a class="btn btn-o" href="../">More tech notes</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>Independently built, DSP to UI</p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac and macOS are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+</body>
+</html>

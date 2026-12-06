@@ -19,7 +19,7 @@ s = s.replace(f'<link rel="canonical" href="{U}">', f'<link rel="canonical" href
 s = s.replace('<meta property="og:title" content="DjentForge — Free Djent Amp Sim Plugin for Mac">',
               '<meta property="og:title" content="DjentForge — 무료 젠트 기타 앰프 플러그인">', 1)
 # assets are one folder up
-for a in ('src="assets/', 'href="assets/', 'href="styles.css', 'src="main.js', 'href="downloads/'):
+for a in ('src="assets/', 'href="assets/', 'href="styles.css', 'src="main.js', 'href="downloads/', 'href="notes/'):
     s = s.replace(a, a.replace('="', '="../'))
 os.makedirs(os.path.join(root, 'ko'), exist_ok=True)
 open(os.path.join(root, 'ko', 'index.html'), 'w', encoding='utf-8').write(s)

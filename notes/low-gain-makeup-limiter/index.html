@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning the Gain Down Made It Louder — an Amp Sim Make-up Gain Bug | DjentForge</title>
+<meta name="description" content="A real-DI case study from the DjentForge amp sim plugin: automatic make-up gain over-compensated at low gain, pushing peaks to +13 dBFS and making the output limiter squash every strum by up to 10.9 dB. How it was measured and fixed in 3.8, and why a tone can sound muffled and smeared.">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Turning the gain down made it louder">
+<meta property="og:description" content="A make-up gain bug that made the output limiter squash every strum, measured on a real guitar DI and fixed in DjentForge 3.8.">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/notes/low-gain-makeup-limiter/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/low-gain-makeup-limiter/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Turning the gain down made it louder","description":"Automatic make-up gain in a guitar amp sim over-compensated at low gain and drove the output limiter on every strum. Measured on a real DI and fixed in DjentForge 3.8.","datePublished":"2026-12-06","dateModified":"2026-12-06","image":"https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg","author":{"@type":"Organization","name":"DjentForge","url":"https://brianshin2004-cpu.github.io/djentforge-site/"},"publisher":{"@type":"Organization","name":"DjentForge"},"mainEntityOfPage":"https://brianshin2004-cpu.github.io/djentforge-site/notes/low-gain-makeup-limiter/","about":["amp sim plugin","make-up gain","limiter","guitar tone"]}
+</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css?v=3.9.1-3">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../" aria-label="DjentForge home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>DJENTFORGE</span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="../../#features">Features</a>
+      <a href="../../#sound">Sound</a>
+      <a href="../">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../">DjentForge</a> / <a href="../">Tech notes</a></p>
+  <h1>Turning the gain down made it louder</h1>
+  <p class="meta">December 6, 2026 · DjentForge 3.8 · measured on a real DI recording, not a listening test</p>
+
+  <div class="tldr">
+    <p><b>Short version</b></p>
+    <ul>
+      <li>A real session sounded "smeared and muffled". We ran its guitar DI through the plugin settings saved with it and measured every stage.</li>
+      <li>The main cause was a bug: automatic make-up gain over-compensated when Gain was turned down. Peaks reached <b>+13 dBFS</b> before the output limiter, and the limiter pulled every strum down by <b>up to 10.9 dB</b>, flattening the pick attack by about 8 dB.</li>
+      <li>3.8 returns far less level at low gain. With the same knobs, the limiter now does nothing (0.0–0.5 dB). The other two causes were settings, not bugs: five treble cuts stacked on top of each other, and a high-gain preset used for open chords.</li>
+    </ul>
+  </div>
+
+  <h2>What make-up gain is for</h2>
+  <p>When you turn an amp's gain down, it gets quieter. Many amp sims compensate so that you can change the amount of distortion without riding the volume. DjentForge's Modern 3.0 engine did this by handing back <b>75 % of the level the Gain knob took away</b>, calculated from the knob position.</p>
+  <p>The flaw is in that last part. With a real guitar, the preamp is still saturating at low gain settings, so turning the knob down removes much less level than the knob position suggests. The engine handed back 75 % of a loss that mostly never happened, and the output got louder as the gain went down.</p>
+
+  <h2>What it did to the sound</h2>
+  <p>DjentForge has a safety limiter at the very end of the chain. It's meant to catch the occasional overshoot. With that DI at Gain 1.5, the signal reaching it peaked at <b>+13 dBFS</b>, so the limiter was working hard on every chord.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Same saved settings</th><th>Max limiter reduction</th><th>10 ms windows cut &gt; 1 dB</th><th>cut &gt; 3 dB</th></tr></thead>
+    <tbody>
+      <tr><td>3.7, take 1</td><td class="n">−10.9 dB</td><td class="n">18 %</td><td class="n">7 %</td></tr>
+      <tr><td>3.8, take 1</td><td class="n">−0.5 dB</td><td class="n">0 %</td><td class="n">0 %</td></tr>
+      <tr><td>3.7, take 2</td><td class="n">−9.5 dB</td><td class="n">24 %</td><td class="n">9 %</td></tr>
+      <tr><td>3.8, take 2</td><td class="n">0.0 dB</td><td class="n">0 %</td><td class="n">0 %</td></tr>
+    </tbody>
+  </table></div>
+  <p>The clearest number is the <b>crest factor</b>, the gap between peak and average level. With both versions matched to the same loudness, it was <b>12.9 dB in 3.7 and 20.9 dB in 3.8</b>. The limiter had been eating about 8 dB of every pick attack. That's the "smeared" part: strums ran together because their fronts were shaved off.</p>
+  <p>The same limiter was also adding grit of its own. In 3.7 the 8 kHz band was 4 dB stronger than in 3.8, and that wasn't extra brightness: it was distortion the limiter created and 3.8 no longer does.</p>
+
+  <h2>The fix in 3.8</h2>
+  <ul>
+    <li><b>Below Gain 7, the engine returns 25 % instead of 75 %</b> (Modern 3.0 engine only). With the default preset and that DI, the peak before the limiter now stays between −0.4 and +2.5 dBFS across the whole Gain range from 1.5 to 10.</li>
+    <li><b>Factory presets below Gain 7 had their Output raised</b> so they play at the same loudness as before (±0.4 dB). Only the default preset ended up 1 dB quieter.</li>
+    <li><b>Presets no longer reset the input.</b> In that session the guitar was on input 2, and loading any preset used to switch back to input 1, which sounded like the plugin cutting out. Input choice, input gain, quality and Air now stay put when you change presets.</li>
+  </ul>
+  <p>There is a side effect worth knowing about. At low gain the average level drops (about 4 dB at Gain 1.5) even though the peaks are the same, because an undistorted signal has bigger attacks. Sessions saved with very low Gain will play quieter. Turn up the track fader rather than DjentForge's Output, or you push the limiter again.</p>
+
+  <h2>The other two causes were settings</h2>
+  <h3>Five treble cuts at once</h3>
+  <p>The session had every top-end control turned down a little: Fizz Tamer at 3.1 kHz, EQ High Cut at 6.2 kHz, Cab High Cut at 6.7 kHz, Treble at 3.3, and Gain at 1.5 (low gain also means fewer high harmonics). None is drastic on its own. Together they left the 4 kHz band <b>10 dB below 1 kHz</b>; with the default values it would be 4 dB above. That's the "muffled" part. Our guess, which we can't confirm, is that the treble was turned down to fight the harshness the limiter was creating.</p>
+  <h3>A high-gain preset on open chords</h3>
+  <p>The recording was 120 BPM chord strumming, played through a preset voiced for palm-muted single-note riffs. In a spectrogram, the dry DI shows each strum and its harmonics as clear separate lines. The high-gain preset fills everything in like a wall. As a rough number, we used spectral flatness from 150 Hz to 4 kHz (our own metric; lower means clearer harmonics): DI −21, crunch presets −8 to −9, high-gain preset −4 to −4.5. That's not a defect, just the wrong tool. Full chords want a crunch preset or Gain around 4 or lower.</p>
+
+  <h2>If your amp sim sounds smeared</h2>
+  <ul>
+    <li>Watch the <b>output limiter or clip indicator</b> while you play. If it's active on every strum, lower the plugin's output, not your guitar's volume.</li>
+    <li>Check for <b>stacked high cuts</b> before adding treble: amp, cab and EQ may each be trimming a little.</li>
+    <li>Put the amp sim on the <b>guitar track</b>, not the master bus, and switch off any mastering plugin while you judge the tone.</li>
+    <li>Match gain to playing: high gain for palm mutes and single notes, less for open chords.</li>
+  </ul>
+
+  <h2>Limits of this note</h2>
+  <ul>
+    <li><b>Measured, not listened to.</b> Whether the result sounds better is for players to judge. That's what the beta is for.</li>
+    <li><b>Two takes, one guitar, one playing style.</b> Riffs and palm mutes behave differently. On our synthetic riff signal, peaks at Gain 1.5–3 still sit about 3 dB higher.</li>
+    <li><b>The spectral flatness figure</b> is our own measure and isn't proven to match what you hear.</li>
+  </ul>
+
+  <div class="cta">
+    <p>DjentForge is a djent and modern metal amp sim plugin for Mac (AU, VST3, standalone), built from scratch by one developer. The beta is free through December 27, 2026, and testers who send feedback get a permanent license. Real recordings like this one are exactly what the beta needs.</p>
+    <a class="btn btn-w" href="../../#download">Get the free beta</a>
+    <a class="btn btn-o" href="../">More tech notes</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>Independently built, DSP to UI</p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac and macOS are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+</body>
+</html>
