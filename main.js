@@ -1,11 +1,14 @@
 (() => {
+  // assets live next to main.js, so pages in sub-folders (ko/) resolve them correctly
+  const BASE = new URL('.', document.currentScript ? document.currentScript.src : location.href).href;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
 
   // ---- language (Korean default; English if the browser asks for it or the visitor chose it)
   const saved = localStorage.getItem('df-lang');
-  const initial = saved || ((navigator.language || 'ko').toLowerCase().startsWith('ko') ? 'ko' : 'en');
+  // a page can fix its language (ko/ is Korean); the root page follows the browser
+  const initial = saved || root.dataset.default || ((navigator.language || 'en').toLowerCase().startsWith('ko') ? 'ko' : 'en');
   const setLang = (l) => {
     root.dataset.lang = l;
     root.lang = l;
@@ -47,11 +50,11 @@
   }
   tabs.forEach((t) => {
     const pre = new Image();
-    t.addEventListener('pointerenter', () => { if (!pre.src) pre.src = `assets/img/${t.dataset.img}.jpg`; }, { once: true });
+    t.addEventListener('pointerenter', () => { if (!pre.src) pre.src = `${BASE}assets/img/${t.dataset.img}.jpg`; }, { once: true });
     t.addEventListener('click', () => {
       tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
       tourImg.classList.add('fade');
-      const src = `assets/img/${t.dataset.img}.jpg`;
+      const src = `${BASE}assets/img/${t.dataset.img}.jpg`;
       const img = new Image();
       img.onload = () => { tourImg.src = src; tourImg.alt = `DjentForge — ${t.textContent} page`; tourImg.classList.remove('fade'); };
       img.src = src;
@@ -104,7 +107,7 @@
     trks.forEach((x) => x.classList.toggle('on', x === t));
     cur = t.dataset.src;
     $('#nowName').textContent = t.querySelector('b').textContent;
-    audio.src = `assets/audio/${cur}.m4a`;
+    audio.src = `${BASE}assets/audio/${cur}.m4a`;
     drawWave(cur);
     $('#nowTime').textContent = '0:00 / 0:20';
     if (autoplay) audio.play();
@@ -129,7 +132,7 @@
     const go = () => { audio.currentTime = x * (audio.duration || 20); };
     if (audio.readyState >= 1) go(); else { audio.addEventListener('loadedmetadata', go, { once: true }); audio.play(); }
   });
-  fetch('assets/audio/peaks.json').then((r) => r.json()).then((j) => { peaks = j; if (cur) drawWave(cur); }).catch(() => {});
+  fetch(`${BASE}assets/audio/peaks.json`).then((r) => r.json()).then((j) => { peaks = j; if (cur) drawWave(cur); }).catch(() => {});
   select(trks[0], false);
   let rw;
   addEventListener('resize', () => { clearTimeout(rw); rw = setTimeout(() => cur && drawWave(cur), 150); });
