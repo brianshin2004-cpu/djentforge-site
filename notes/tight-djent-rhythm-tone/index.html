@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Get a Tight Djent Rhythm Tone From a DI (Amp Sim Checklist) | DjentForge</title>
+<meta name="description" content="A practical, signal-chain-order checklist for a tight djent and modern metal rhythm tone from a guitar DI: gate, boost, gain, cab and IR, EQ. Works in any amp sim plugin.">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to get a tight djent rhythm tone from a DI">
+<meta property="og:description" content="A practical checklist for a tight djent rhythm tone: gate, boost, gain, cab/IR and EQ, in signal-chain order.">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/notes/tight-djent-rhythm-tone/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/tight-djent-rhythm-tone/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"How to get a tight djent rhythm tone from a DI","description":"A practical checklist for a tight djent rhythm tone: gate, boost, gain, cab/IR and EQ, in signal-chain order.","datePublished":"2026-12-08","dateModified":"2026-12-08","image":"https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg","author":{"@type":"Organization","name":"DjentForge","url":"https://brianshin2004-cpu.github.io/djentforge-site/"},"publisher":{"@type":"Organization","name":"DjentForge"},"mainEntityOfPage":"https://brianshin2004-cpu.github.io/djentforge-site/notes/tight-djent-rhythm-tone/","about":["djent tone","amp sim plugin","guitar tone","metal rhythm guitar"]}
+</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css?v=3.9.1-4">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../" aria-label="DjentForge home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>DJENTFORGE</span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="../../#features">Features</a>
+      <a href="../../#sound">Sound</a>
+      <a href="../">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../">DjentForge</a> / <a href="../">Tech notes</a></p>
+  <h1>How to get a tight djent rhythm tone from a DI</h1>
+  <p class="meta">December 8, 2026 · a practical checklist, in signal-chain order</p>
+
+  <div class="tldr">
+    <p><b>Short version</b></p>
+    <ul>
+      <li>Most "muddy" high-gain tones aren't missing gain. They have too much low end going <i>into</i> the distortion and too much fizz coming out of it.</li>
+      <li>Fix it in order: clean DI level, noise gate, a tight boost in front of the amp, less gain than you think, then cab and EQ.</li>
+      <li>Every step below works in any amp sim. The DjentForge control names are in brackets if you use it.</li>
+    </ul>
+  </div>
+
+  <h2>1. Record a clean DI at a sensible level</h2>
+  <p>Record the guitar dry, through the interface's instrument (Hi-Z) input, and leave plenty of headroom: peaks around −12 to −6&nbsp;dBFS are fine. A clipped DI will sound harsh through every amp sim, and it can't be fixed later.</p>
+  <p>If your interface has two inputs and the guitar only shows up on one side of a stereo track, make sure the plugin reads the input that actually has the signal. [DjentForge: <b>Input Auto</b> does this for you.]</p>
+
+  <h2>2. Gate before the distortion</h2>
+  <p>High gain raises the noise floor along with everything else, and the silences between chugs are what make a djent riff sound tight. Put the gate before the amp and set it so it closes right after a palm mute, without cutting the tail of sustained notes.</p>
+  <p>[DjentForge: the <b>Noise Gate</b> on the Gate + Pedals page.]</p>
+
+  <h2>3. Tighten with a boost, not with more gain</h2>
+  <p>The classic modern-metal trick is a boost or overdrive pedal in front of the amp with its gain low and its level high. It cuts the low end going into the amp, so the low notes don't flub, and pushes the mids, so pick attack cuts through.</p>
+  <p>[DjentForge: <b>Precision Boost</b> (Tight · Hump · Body) or <b>Overdrive</b> (Drive · Tone · Bite).]</p>
+
+  <h2>4. Use less amp gain than you think</h2>
+  <p>Too much gain compresses every note to the same level and blurs the picking. Turn the gain down until the riff starts to lose sustain, then back up a little. Doubled or quad-tracked guitars sound heavier than one very saturated track.</p>
+  <p>[DjentForge: the <b>Preamp</b> gain on the Amp page; the preamp has 2–5 tube stages.]</p>
+
+  <h2>5. The cabinet does most of the tone shaping</h2>
+  <p>A guitar speaker cabinet rolls off the harsh top end that distortion produces. Without one, any amp sim sounds like a buzzing fuzz. Use a cab model or an impulse response (IR), and when you blend two of them, check that they're in phase: blending two IRs that are out of phase can hollow out the upper mids.</p>
+  <p>[DjentForge: five built-in cabs, including a Modern 4x12 fitted to a measured V30 4x12, plus an <b>IR</b> loader that time- and polarity-aligns each IR to the built-in cab. Background: <a href="../ir-blend-phase-alignment/">why blending a cab sim with an IR can hollow out 5&nbsp;kHz</a>.]</p>
+
+  <h2>6. EQ: cut first</h2>
+  <ul>
+    <li><b>Low cut</b>: a high-pass somewhere around 70–100&nbsp;Hz removes rumble that only blurs palm mutes. Leave the real low end to the bass.</li>
+    <li><b>Fizz</b>: if it sounds like a buzzing bee on top, cut gently in the upper treble rather than lowering the whole top end.</li>
+    <li><b>Mud</b>: the low mids build up with several guitar tracks. Cut there on the track, not on the amp.</li>
+    <li>Don't stack several treble cuts at once (amp treble, EQ, cab, IR). The tone gets muffled and the attack disappears. We measured exactly this in <a href="../low-gain-makeup-limiter/">turning the gain down made it louder</a>.</li>
+  </ul>
+  <p>[DjentForge: 9-band EQ plus two parametric bands, and <b>Resonance control</b>, four dynamic bands that only cut while palm-mute bloom, low-mid build-up, cone peaks or fizz take over.]</p>
+
+  <h2>7. Check against a reference</h2>
+  <p>Level-match your tone against a mix you like and switch back and forth. Louder always sounds better, so match levels first.</p>
+
+  <h2>Hear it</h2>
+  <p>Here's one raw DI through six presets, level-matched: <a href="../same-di-six-presets/">one raw guitar DI through six amp sim presets</a>.</p>
+
+  <div class="cta">
+    <p>DjentForge is a free beta for Mac (AU, VST3, standalone; Apple Silicon and Intel) through December 27, 2026. Send feedback through the form during the beta and you get a permanent license for the full version.</p>
+    <a class="btn btn-w" href="../../#download">Get the free beta</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>Independently built, DSP to UI</p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac and macOS are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+</body>
+</html>

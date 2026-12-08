@@ -310,3 +310,6 @@ html[data-lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
 .notes-list b { display: block; font-size: 19px; line-height: 1.35; margin-bottom: 8px; }
 .notes-list span { display: block; color: var(--mu); font-size: 15px; line-height: 1.6; }
 @media (max-width: 640px) { .art { padding-top: 48px; } .art p, .art li { font-size: 16px; } }
+.art .aud { margin: 18px 0 28px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; }
+.art .aud figcaption { font-size: 14px; color: var(--mu); margin: 0 0 10px; }
+.art .aud audio { width: 100%; }
