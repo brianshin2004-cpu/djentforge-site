@@ -22,7 +22,7 @@
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"DjentForge","sameAs":["https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ","https://www.instagram.com/forgestudio12/","https://youtu.be/lcfbmwSwCMY"],"applicationCategory":"MultimediaApplication","applicationSubCategory":"Guitar amp simulator plugin","operatingSystem":"macOS 11 or later","softwareVersion":"3.9.1 beta","url":"https://brianshin2004-cpu.github.io/djentforge-site/","downloadUrl":"https://brianshin2004-cpu.github.io/djentforge-site/downloads/DjentForge-3.9.1-Beta-Mac.pkg","image":"https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg","screenshot":"https://brianshin2004-cpu.github.io/djentforge-site/assets/img/2_amp.jpg","description":"Djent and modern metal guitar amp sim plugin: noise gate, pedals, three amp engines, a measured V30 4x12 cab, dual IR loader and FX. VST3, AU and standalone for Mac.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free beta through December 27, 2026"},"featureList":["Noise gate with key filter","Boost and overdrive pedals","Three amp engines with 2-5 preamp stages","Cab model fitted to a measured V30 4x12","Dual IR loader with automatic phase alignment","Oversampling up to 8x","Tuner for extended-range guitars","AU, VST3 and standalone app"]}
 </script>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=3.9.1-3">
+<link rel="stylesheet" href="styles.css?v=3.9.1-4">
 </head>
 <body>
 
@@ -53,17 +53,30 @@
 <section class="hero">
   <div class="hero-bg" aria-hidden="true"><div class="grid"></div><div class="glow"></div></div>
   <div class="wrap hero-in">
-    <a class="pill" href="#beta"><span class="dot"></span><span lang="ko">3.9.1 베타 · 12월 27일까지 무료 테스트</span><span lang="en">3.9.1 beta · free to test until Dec 27</span><i>→</i></a>
+    <a class="pill pill-hot" href="#beta"><span class="dot"></span><b class="dday" data-dday>D-18</b><span lang="ko">무료 베타 12월 27일 종료</span><span lang="en">Free beta ends Dec 27</span><i>→</i></a>
     <h1>
-      <span lang="ko">모던 젠트 톤을<br><em>처음부터</em> 직접 단조했습니다.</span>
-      <span lang="en">Modern djent tone,<br><em>forged</em> from scratch.</span>
+      <span lang="ko">지금은 공짜.<br>피드백 한 번이면 <em>평생 내 것.</em></span>
+      <span lang="en">Free right now.<br>Send feedback, <em>keep it forever.</em></span>
     </h1>
     <p class="lead">
-      <span lang="ko">게이트, 페달, 3가지 앰프 엔진, 실측 캐비닛, 듀얼 IR 로더, 이펙트까지 한 화면에. 외부 라이브러리 없이 DSP부터 UI까지 모두 직접 만든 젠트·모던 메탈용 기타 앰프 플러그인입니다.</span>
-      <span lang="en">A djent and modern metal guitar amp sim plugin: gate, pedals, three amp engines, a measured cabinet, a dual IR loader and effects on one screen. Built entirely in-house — DSP to UI, no third-party libraries.</span>
+      <span lang="ko">젠트·모던 메탈용 기타 앰프 플러그인. 12월 27일까지 무료로 쓰고, 기간 안에 피드백을 보내면 정식 버전 영구 라이선스를 드립니다. 게이트, 페달, 3가지 앰프 엔진, 실측 캐비닛, 듀얼 IR 로더까지 한 화면에.</span>
+      <span lang="en">A djent and modern metal guitar amp sim plugin. Use it free until December 27 — send feedback during the beta and the full version is yours, permanently. Gate, pedals, three amp engines, a measured cabinet and a dual IR loader on one screen.</span>
     </p>
+    <div class="ab" id="ab">
+      <p class="ab-cap"><span lang="ko">같은 연주. 버튼만 눌러 비교해 보세요.</span><span lang="en">Same take. Flip the switch.</span></p>
+      <div class="ab-row">
+        <button class="ab-play" id="abPlay" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
+        <div class="ab-sw" role="radiogroup" aria-label="A/B">
+          <button type="button" role="radio" aria-checked="false" data-ab="raw-di"><span lang="ko">생 DI</span><span lang="en">Raw DI</span></button>
+          <button type="button" role="radio" aria-checked="true" data-ab="modern-djent-rhythm">DjentForge</button>
+        </div>
+      </div>
+      <div class="ab-bar"><i id="abProg"></i></div>
+      <audio id="abA" preload="none" src="assets/audio/raw-di.m4a"></audio>
+      <audio id="abB" preload="none" src="assets/audio/modern-djent-rhythm.m4a"></audio>
+    </div>
     <div class="cta">
-      <a class="btn btn-w" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9C5.9 6.8 4 7.9 3 9.8c-2.1 3.6-.5 8.9 1.5 11.8 1 1.4 2.1 3 3.6 3 1.5-.1 2-.9 3.8-.9s2.2.9 3.8.9c1.6 0 2.5-1.4 3.5-2.9 1.1-1.6 1.5-3.2 1.6-3.3-.1 0-3.4-1.3-3.4-5.1zM13.9 5c.8-1 1.4-2.4 1.2-3.8-1.2 0-2.6.8-3.5 1.8-.8.9-1.4 2.3-1.2 3.7 1.3.1 2.7-.7 3.5-1.7z" fill="currentColor"/></svg><span lang="ko">Mac용 베타 무료 다운로드</span><span lang="en">Free beta for Mac</span></a>
+      <a class="btn btn-w" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9C5.9 6.8 4 7.9 3 9.8c-2.1 3.6-.5 8.9 1.5 11.8 1 1.4 2.1 3 3.6 3 1.5-.1 2-.9 3.8-.9s2.2.9 3.8.9c1.6 0 2.5-1.4 3.5-2.9 1.1-1.6 1.5-3.2 1.6-3.3-.1 0-3.4-1.3-3.4-5.1zM13.9 5c.8-1 1.4-2.4 1.2-3.8-1.2 0-2.6.8-3.5 1.8-.8.9-1.4 2.3-1.2 3.7 1.3.1 2.7-.7 3.5-1.7z" fill="currentColor"/></svg><span lang="ko">지금 무료로 받기 (Mac)</span><span lang="en">Get it free for Mac</span></a>
       <a class="btn btn-o" href="#sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span lang="ko">소리 들어보기</span><span lang="en">Hear it</span></a>
     </div>
     <ul class="meta">
@@ -335,6 +348,13 @@
 </section>
 
 </main>
+<div class="sticky" id="sticky" aria-hidden="true">
+  <div class="wrap sticky-in">
+    <span class="sticky-t"><b class="dday" data-dday>D-18</b><span lang="ko">12월 27일까지 무료 · 피드백 주면 영구 라이선스</span><span lang="en">Free until Dec 27 · feedback = permanent license</span></span>
+    <a class="btn btn-sm btn-w" href="#download" tabindex="-1"><span lang="ko">무료 다운로드</span><span lang="en">Download free</span></a>
+  </div>
+</div>
+
 
 <footer class="foot">
   <div class="wrap foot-in">
@@ -346,6 +366,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=3.9.1-3" defer></script>
+<script src="main.js?v=3.9.1-4" defer></script>
 </body>
 </html>

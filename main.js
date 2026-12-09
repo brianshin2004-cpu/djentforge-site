@@ -150,5 +150,74 @@
   }), { threshold: .6 });
   counters.forEach((c) => cio.observe(c));
 
+  // ---- beta countdown (free beta ends at the end of 2026-12-27, local time)
+  const END = new Date(2026, 11, 28);
+  const left = Math.ceil((END - new Date()) / 86400000) - 1;
+  if (left < 0) root.classList.add('ended');
+  else $$('[data-dday]').forEach((el) => { el.textContent = left === 0 ? 'D-DAY' : `D-${left}`; });
+
+  // ---- hero A/B: raw DI vs plugin, same take (clips are sample-aligned).
+  // Web Audio starts both buffers on the same sample; the switch only moves two gains.
+  const ab = $('#ab');
+  if (ab) {
+    const sw = $$('.ab-sw button'), prog = $('#abProg'), main = $('#audio');
+    const srcs = [$('#abA').getAttribute('src'), $('#abB').getAttribute('src')];
+    let ctx, bufs, gains, nodes = null, t0 = 0, offset = 0, wantB = true, raf;
+    const playing = () => nodes !== null;
+    const setGains = () => { if (!gains) return; const t = ctx.currentTime; gains[0].gain.setTargetAtTime(wantB ? 0 : 1, t, 0.008); gains[1].gain.setTargetAtTime(wantB ? 1 : 0, t, 0.008); };
+    const dur = () => (bufs ? bufs[1].duration : 20);
+    const tick = () => {
+      if (!playing()) return;
+      const pos = offset + ctx.currentTime - t0;
+      prog.style.width = `${Math.min(100, (pos / dur()) * 100)}%`;
+      raf = requestAnimationFrame(tick);
+    };
+    const stop = (keep = true) => {
+      if (!playing()) return;
+      offset = keep ? offset + ctx.currentTime - t0 : 0;
+      nodes.forEach((n) => { n.onended = null; n.stop(); });
+      nodes = null; cancelAnimationFrame(raf); ab.classList.remove('playing');
+    };
+    const load = async () => {
+      if (bufs) return;
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      gains = [ctx.createGain(), ctx.createGain()];
+      gains.forEach((g) => g.connect(ctx.destination));
+      bufs = await Promise.all(srcs.map((u) => fetch(u).then((r) => r.arrayBuffer()).then((a) => new Promise((ok, bad) => ctx.decodeAudioData(a, ok, bad)))));
+    };
+    let starting = false;
+    const start = async () => {
+      if (starting || playing()) return;
+      starting = true;
+      ab.classList.add('playing');
+      try { await load(); await ctx.resume(); } catch { ab.classList.remove('playing'); starting = false; return; }
+      starting = false;
+      if (main && !main.paused) main.pause();
+      if (offset >= dur() - 0.05) offset = 0;
+      gains[0].gain.value = wantB ? 0 : 1; gains[1].gain.value = wantB ? 1 : 0;
+      t0 = ctx.currentTime + 0.03;
+      nodes = bufs.map((b, i) => { const n = ctx.createBufferSource(); n.buffer = b; n.connect(gains[i]); n.start(t0, offset); return n; });
+      nodes[1].onended = () => { stop(false); prog.style.width = '0'; };
+      tick();
+    };
+    $('#abPlay').addEventListener('click', () => (playing() ? stop() : start()));
+    sw.forEach((b) => b.addEventListener('click', () => {
+      sw.forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      wantB = b.dataset.ab !== 'raw-di';
+      if (playing()) setGains(); else start();
+    }));
+    if (main) main.addEventListener('play', () => stop());
+  }
+
+  // ---- sticky download bar once the hero buttons scroll away; hidden over the download section
+  const sticky = $('#sticky');
+  if (sticky) {
+    let heroGone = false, dlIn = false;
+    const upd = () => sticky.classList.toggle('on', heroGone && !dlIn);
+    new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting; upd(); }).observe($('.hero .cta'));
+    const dl = $('#download');
+    if (dl) new IntersectionObserver(([e]) => { dlIn = e.isIntersecting; upd(); }).observe(dl);
+  }
+
   setLang(initial);
 })();
