@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ジェントの音作り：ギターDIからタイトなリズムトーンを作る7ステップ（アンプシミュ） | DjentForge</title>
+<meta name="description" content="ジェント／モダンメタルのギタートーンをDIからタイトに作る7ステップのチェックリスト。ノイズゲート、ブースト、アンプのゲイン、キャビネット・IR、EQの順番。どのギターアンプシミュレーター プラグインでも使えます。">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ジェントの音作り：ギターDIからタイトなリズムトーンを作る7ステップ（アンプシミュ） | DjentForge">
+<meta property="og:description" content="ジェント／モダンメタルのギタートーンをDIからタイトに作る7ステップのチェックリスト。ノイズゲート、ブースト、アンプのゲイン、キャビネット・IR、EQの順番。どのギターアンプシミュレーター プラグインでも使えます。">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/djent-tone-guide/">
+<meta property="og:locale" content="ja_JP">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/djent-tone-guide/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/tight-djent-rhythm-tone/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/djent-tone-guide/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/djent-tone-guide/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/tight-djent-rhythm-tone/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "ja", "headline": "ジェントの音作り：ギターDIからタイトなリズムトーンを作る7ステップ", "description": "ジェント／モダンメタルのリズムギタートーンをDIから作る7ステップのチェックリスト。", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/djent-tone-guide/", "about": ["ジェント 音作り", "ギター アンプシミュレーター", "プラグイン", "メタル ギター"]}
+</script>
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../styles.css?v=3.9.1-5">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../">DjentForge</a>
+      <a href="../../../#sound">Sound</a>
+      <a href="../../../notes/">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../#download">ダウンロード</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../">DjentForge</a> / 音作りガイド</p>
+  <h1>ジェントの音作り：ギターDIからタイトなリズムトーンを作る7ステップ</h1>
+  <p class="meta">2026年12月9日 · 信号の順番に並べたアンプシミュレーターのチェックリスト</p>
+
+  <div class="tldr">
+    <p><b>要点</b></p>
+    <ul>
+      <li>こもったハイゲインの音は、たいていゲインが足りないのではありません。歪みに<i>入る</i>低域が多すぎて、歪みから<i>出る</i>ジリジリ（フィズ）が多すぎるのです。</li>
+      <li>順番に直します：きれいなDIレベル → ノイズゲート → アンプ前のブースト → 思ったより少ないゲイン → キャビネットとEQ。</li>
+      <li>以下の手順はどのアンプシミュレーター プラグインでも使えます。［ ］内はDjentForgeの該当コントロール名です。</li>
+    </ul>
+  </div>
+
+  <h2>1. DIは余裕のあるレベルで録る</h2>
+  <p>ギターはオーディオインターフェースの楽器（Hi-Z）入力でドライに録り、ヘッドルームを十分に残します。ピークが−12〜−6&nbsp;dBFSくらいで十分です。クリップしたDIはどのアンプシミュレーターを通しても耳障りになり、あとから直せません。</p>
+  <p>入力が2つあるインターフェースで、ステレオトラックの片側にしかギターが入らない場合は、実際に信号がある入力をプラグインが読むようにしてください。［DjentForge：<b>Input Auto</b>が自動で合わせます。］</p>
+
+  <h2>2. 歪みの前にゲートをかける</h2>
+  <p>ハイゲインはノイズも一緒に持ち上げます。ジェントのリフがタイトに聴こえるのは、刻みと刻みの間の「無音」のおかげです。ゲートはアンプの前に置き、ブリッジミュートの直後にすっと閉じ、伸ばした音の余韻は切らないように合わせます。</p>
+  <p>［DjentForge：Gate + Pedalsページの<b>Noise Gate</b>。］</p>
+
+  <h2>3. ゲインではなくブーストで締める</h2>
+  <p>モダンメタルの定番は、アンプの前にブーストやオーバードライブを置き、ゲインは低く・レベルは高くすることです。アンプに入る低域を減らして低音弦のブーミーさを抑え、中域を押し出してピッキングのアタックを前に出します。</p>
+  <p>［DjentForge：<b>Precision Boost</b>（Tight · Hump · Body）または<b>Overdrive</b>（Drive · Tone · Bite）。］</p>
+
+  <h2>4. アンプのゲインは思ったより少なめに</h2>
+  <p>ゲインが多すぎると、すべての音が同じ大きさに潰れてピッキングがぼやけます。リフのサステインが減り始めるところまでゲインを下げ、そこから少しだけ戻してください。強く歪ませた1本より、ダブル／クアッドで重ねたギターのほうが重く聴こえます。</p>
+  <p>［DjentForge：Ampページの<b>Preamp</b>ゲイン。プリアンプは真空管2〜5段です。］</p>
+
+  <h2>5. 音の大部分はキャビネットが作る</h2>
+  <p>ギタースピーカーのキャビネットは、歪みが生む耳障りな高域を削ってくれます。キャビネットがないと、どんなアンプシミュレーターもブーンというファズのように聴こえます。キャビネットモデルかIR（インパルスレスポンス）を使い、2つをブレンドするときは位相が合っているか確認してください。位相のずれたIRを混ぜると、高めの中域が抜けてしまうことがあります。</p>
+  <p>［DjentForge：内蔵キャビネット5種（実測のV30 4x12に合わせたModern 4x12を含む）と、読み込み時に各IRの時間と極性を内蔵キャビに自動で合わせる<b>IR</b>ローダー。背景（英語）：<a class="u" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/ir-blend-phase-alignment/">キャビシミュとIRを混ぜると5&nbsp;kHzが抜ける理由</a>。］</p>
+
+  <h2>6. EQはまず削る</h2>
+  <ul>
+    <li><b>ローカット</b>：70〜100&nbsp;Hzあたりのハイパスで、ブリッジミュートをぼやけさせる低いうなりを取ります。本当の低音はベースに任せましょう。</li>
+    <li><b>フィズ</b>：上のほうで蜂が飛ぶような音がするなら、高域全体を下げずに最上部だけを少し削ります。</li>
+    <li><b>こもり</b>：ギタートラックが何本もあると中低域がたまります。アンプではなくトラック側で削ってください。</li>
+    <li>高域カットをいくつも重ねない（アンプのTreble、EQ、キャビ、IR）。音がこもってアタックが消えます。実際に測った例（英語）：<a class="u" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/low-gain-makeup-limiter/">ゲインを下げたら逆に音が大きくなった</a>。</li>
+  </ul>
+  <p>［DjentForge：9バンドEQ＋パラメトリック2バンドと、ブリッジミュートのブーミーさ・中低域のたまり・コーンのピーク・フィズが出たときだけ削る4バンドの<b>Resonance</b>コントロール。］</p>
+
+  <h2>7. リファレンスと比べる</h2>
+  <p>好きなミックスと音量をそろえて、交互に聴き比べてください。音は大きいほど良く聴こえるので、まず音量を合わせることが大切です。</p>
+
+  <h2>実際に聴く</h2>
+  <p>同じギターDIをDjentForgeのプリセット6種に通した動画です。音量をそろえただけで、後処理はしていません。</p>
+<figure class="vid"><div class="vid-in"><iframe src="https://www.youtube-nocookie.com/embed/lcfbmwSwCMY" title="同じギターDIをDjentForgeのプリセット6種で比較" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></figure>
+
+  <div class="cta">
+    <p>DjentForgeは個人開発者がゼロから作ったジェント／モダンメタル用ギターアンプシミュレーター プラグインです。Mac用（AU · VST3 · スタンドアロン、Apple Silicon · Intel）の無料ベータは2026年12月27日まで。期間中にフィードバックを送ってくれた方には製品版の永久ライセンスを差し上げます。</p>
+    <a class="btn btn-w" href="../../">DjentForge（日本語）</a>
+    <a class="btn btn-o" href="../../#download">無料ベータをダウンロード</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>個人開発 · DSPからUIまで自作</p>
+    <p class="small"><a href="https://brianshin2004-cpu.github.io/djentforge-site/">English</a> · <a href="https://brianshin2004-cpu.github.io/djentforge-site/ko/">한국어</a> · <a href="https://brianshin2004-cpu.github.io/djentforge-site/ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS and Logic Pro are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+</body>
+</html>
