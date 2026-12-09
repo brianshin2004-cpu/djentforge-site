@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>젠트 앰프 플러그인 비교: DjentForge vs 일반적인 기타 앰프 시뮬 (솔직한 비교) | DjentForge</title>
+<meta name="description" content="Mac용 무료 젠트 기타 앰프 플러그인 DjentForge를 일반적인 앰프 시뮬 방식과 비교합니다: 캐비닛 정확도, IR 블렌드, 레조넌스, 명료도, 그리고 아직 다른 제품이 앞서는 점. 앰프 시뮬을 공정하게 비교하는 법까지.">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="젠트 앰프 플러그인 비교: DjentForge와 일반적인 앰프 시뮬의 차이">
+<meta property="og:description" content="Mac용 무료 젠트 기타 앰프 플러그인 DjentForge를 일반적인 앰프 시뮬 방식과 비교합니다: 캐비닛 정확도, IR 블렌드, 레조넌스, 명료도, 그리고 아직 다른 제품이 앞서는 점. 앰프 시뮬을 공정하게 비교하는 법까지.">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/amp-sim-comparison/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/amp-sim-comparison/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/amp-sim-comparison/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/amp-sim-comparison/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/amp-sim-comparison/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "ko", "headline": "젠트 앰프 플러그인 비교: DjentForge와 일반적인 앰프 시뮬의 차이", "description": "Mac용 무료 젠트 기타 앰프 플러그인 DjentForge를 일반적인 앰프 시뮬 방식과 비교합니다: 캐비닛 정확도, IR 블렌드, 레조넌스, 명료도, 그리고 아직 다른 제품이 앞서는 점. 앰프 시뮬을 공정하게 비교하는 법까지.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/amp-sim-comparison/", "about": ["기타 앰프 플러그인 비교", "젠트 플러그인", "앰프 시뮬 추천", "기타 플러그인"]}
+</script>
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../styles.css?v=3.9.1-5">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../#features">기능</a>
+      <a href="../../#sound">사운드</a>
+      <a href="../../../notes/">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../#download">다운로드</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../">DjentForge</a> / 기술 노트</p>
+  <h1>젠트 앰프 플러그인 비교: DjentForge와 일반적인 앰프 시뮬의 차이 (부족한 점까지)</h1>
+  <p class="meta">2026년 12월 9일 · DjentForge 3.9 · <a href="https://brianshin2004-cpu.github.io/djentforge-site/notes/amp-sim-comparison/" hreflang="en">English</a></p>
+
+  <div class="tldr">
+    <p><b>요약</b></p>
+    <ul>
+      <li>특정 제품이 아니라 <i>일반적인 방식</i>과 비교합니다. 다른 플러그인을 같은 조건에서 측정해 보지 않았기 때문에, 근거 없이 다른 제품에 대해 말하지 않습니다.</li>
+      <li>DjentForge가 다른 점: 측정하고 공개한 캐비닛 정확도, 고음이 파이지 않는 IR 블렌드, 다이내믹 레조넌스 컨트롤, 외부 코드 없는 구조.</li>
+      <li>지금은 다른 제품이 앞서는 점: Windows 버전 없음, 실제 앰프 캡처 없음, 기본 IR 라이브러리 없음, 적은 프리셋, 아직 외부 리뷰 없음. 아래에 자세히 적었습니다.</li>
+    </ul>
+  </div>
+
+  <h2>나란히 비교</h2>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>일반적인 앰프 시뮬 플러그인</th><th>DjentForge 3.9</th></tr></thead>
+    <tbody>
+      <tr><td><b>코드 기반</b></td><td>흔히 외부 플러그인 프레임워크 위에서 제작</td><td>처음부터 직접 작성, 외부 라이브러리 없음, 설치 파일 1.5 MB</td></tr>
+      <tr><td><b>앰프 모델</b></td><td>제품마다 다름: 실제 앰프 캡처/프로파일 또는 회로 모델</td><td>샘플마다 푸는 회로 모델(Modern 3.0), 1~8배 오버샘플링. 실제 앰프 캡처는 없음</td></tr>
+      <tr><td><b>내장 캐비닛</b></td><td>정확도 수치를 공개하는 경우가 드묾</td><td>실측 V30 4x12에 맞춤: 오차 1.2 dB rms(1/12옥타브), 공개</td></tr>
+      <tr><td><b>캐비닛 시뮬 + IR 블렌드</b></td><td>그대로 합치면 위상 차이로 고음이 파일 수 있음</td><td>불러올 때 시간·극성 자동 정렬: 실제 IR에서 최대 딥 21.6 → 2.5 dB</td></tr>
+      <tr><td><b>IR 꼬리</b></td><td>파일 길이 그대로 쓰는 경우가 많음</td><td>에너지 기준으로 잘라 녹음 잡음을 컨볼루션하지 않음</td></tr>
+      <tr><td><b>공진 다스리기</b></td><td>항상 걸려 있는 고정 EQ 컷</td><td>공진이 튈 때만 작동하는 다이내믹 4밴드</td></tr>
+      <tr><td><b>하이게인 코드 명료도</b></td><td>Tight 노브나 앞단 EQ</td><td>Clarity: 3화음 배음 밖 에너지 18.4 → 12.4 % (측정)</td></tr>
+      <tr><td><b>피킹 어택</b></td><td>나중에 컴프레서·트랜지언트 셰이퍼</td><td>Definition: 팜 뮤트 어택/바디 0.9 → 6.7 dB</td></tr>
+      <tr><td><b>스위치 전환</b></td><td>즉시 전환하는 스위치는 클릭이 날 수 있음</td><td>엔진·캐비닛·페달 전환 시 페이드</td></tr>
+      <tr><td><b>가격</b></td><td>보통 유료, 기간 제한 체험판</td><td>2026년 12월 27일까지 무료 베타, 피드백 시 영구 라이선스</td></tr>
+    </tbody>
+  </table></div>
+  <p>DjentForge의 수치와 그 한계는 <a class="u" href="../djentforge-tech/">DjentForge 기술 해설: 측정으로 보는 설계</a>에 설명했습니다.</p>
+
+  <h2>지금은 다른 제품이 앞서는 점</h2>
+  <ul>
+    <li><b>Windows</b>: Windows 버전은 실제 PC에서 검증 중입니다. 지금은 Mac 전용입니다.</li>
+    <li><b>실제 앰프 캡처</b>: 많은 앰프 시뮬이 특정 실제 앰프를 모델링하거나 캡처합니다. DjentForge의 앰프는 모던 메탈용으로 설계한 회로 모델이지, 특정 앰프의 복제가 아닙니다.</li>
+    <li><b>IR 라이브러리</b>: 기본 제공 IR이 없습니다. 직접 가진 WAV·AIFF IR(최대 10초, 2슬롯)을 불러와 쓸 수 있습니다.</li>
+    <li><b>프리셋과 이펙트</b>: 팩토리 프리셋 21개와 핵심 이펙트(컴프·딜레이·리버브·더블러)로, 대형 멀티 이펙트 제품보다 규모가 작습니다.</li>
+    <li><b>검증 이력</b>: 1인 개발자의 베타입니다. 저희 수치는 측정값이지, 블라인드 청음 테스트나 외부 리뷰가 아닙니다.</li>
+  </ul>
+
+  <h2>앰프 시뮬을 공정하게 비교하는 법</h2>
+  <ol>
+    <li><b>같은 DI를 쓰세요.</b> 드라이 테이크 하나를 녹음해서 모든 플러그인에 통과시키세요. 연주를 새로 하면 어떤 플러그인보다 소리가 더 많이 바뀝니다.</li>
+    <li><b>음량을 맞추세요.</b> 소리는 크면 무조건 좋게 들립니다. 판단하기 전에 각 플러그인의 출력을 맞추세요(예: −18&nbsp;dBFS RMS).</li>
+    <li><b>비슷한 설정에서 시작하세요</b>: 비슷한 게인, 가능하면 같은 캐비닛이나 IR, 추가 이펙트 없이.</li>
+    <li><b>믹스 안에서 들으세요</b>: 솔로로 거대하게 들리는 톤이 베이스와 킥을 묻어 버릴 수 있습니다.</li>
+    <li><b>지루한 부분도 확인하세요</b>: 내 버퍼 크기에서의 CPU, 스위치 전환 시 클릭, 예전 프로젝트를 열었을 때 소리가 그대로인지.</li>
+  </ol>
+  <p>시작점으로 <a class="u" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/same-di-six-presets/">같은 DI를 DjentForge 프리셋 6종에 통과시킨 소리</a>(영문, 음량 맞춤)를 들어 보세요. 그 페이지에 원본 DI도 있어서, 가지고 계신 다른 플러그인에 그대로 넣어 볼 수 있습니다. 내 DI에서 톤 잡는 순서는 <a class="u" href="../djent-tone-guide/">젠트 톤 만드는 법 7단계</a>에 있습니다.</p>
+
+  <div class="cta">
+    <p>DjentForge는 Mac용(AU · VST3 · 단독 실행, Apple Silicon · Intel) 무료 베타를 2026년 12월 27일까지 제공합니다. 지금 쓰시는 앰프 시뮬보다 못한 점이 있다면 어디가 그런지 알려 주세요. 그 피드백에 정식 버전 영구 라이선스를 드립니다.</p>
+    <a class="btn btn-w" href="../../#download">무료 베타 받기</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener">피드백 보내기</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>1인 개발 · DSP부터 UI까지 직접</p>
+    <p class="small"><a href="https://brianshin2004-cpu.github.io/djentforge-site/">English</a> · <a href="https://brianshin2004-cpu.github.io/djentforge-site/ko/">한국어</a> · <a href="https://brianshin2004-cpu.github.io/djentforge-site/ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS and Logic Pro are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+</body>
+</html>

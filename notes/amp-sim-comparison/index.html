@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DjentForge vs Typical Amp Sim Plugins: An Honest Comparison for Djent Guitar | DjentForge</title>
+<meta name="description" content="An honest comparison of DjentForge, a free djent amp sim plugin for Mac, with common amp sim approaches: cab accuracy, IR blending, resonance control, clarity, and where other plugins are still ahead. Plus how to compare amp sims fairly.">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How DjentForge compares to typical amp sim plugins (and where it doesn't)">
+<meta property="og:description" content="An honest comparison of DjentForge, a free djent amp sim plugin for Mac, with common amp sim approaches: cab accuracy, IR blending, resonance control, clarity, and where other plugins are still ahead. Plus how to compare amp sims fairly.">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/notes/amp-sim-comparison/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/amp-sim-comparison/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/amp-sim-comparison/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/amp-sim-comparison/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/amp-sim-comparison/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "en", "headline": "How DjentForge compares to typical amp sim plugins (and where it doesn't)", "description": "An honest comparison of DjentForge, a free djent amp sim plugin for Mac, with common amp sim approaches: cab accuracy, IR blending, resonance control, clarity, and where other plugins are still ahead. Plus how to compare amp sims fairly.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/notes/amp-sim-comparison/", "about": ["amp sim plugin comparison", "djent plugin", "guitar amp plugin", "best amp sim for djent"]}
+</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css?v=3.9.1-5">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../#features">Features</a>
+      <a href="../../#sound">Sound</a>
+      <a href="../">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../">DjentForge</a> / <a href="../">Tech notes</a></p>
+  <h1>How DjentForge compares to typical amp sim plugins (and where it doesn't)</h1>
+  <p class="meta">December 9, 2026 · DjentForge 3.9 · <a href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/amp-sim-comparison/" hreflang="ko">한국어</a></p>
+
+  <div class="tldr">
+    <p><b>Short version</b></p>
+    <ul>
+      <li>We compare against <i>common approaches</i>, not named products. We haven't measured other plugins under the same conditions, and we won't publish claims about them that we can't back up.</li>
+      <li>Where DjentForge is different: a measured, published cab fit; IR blending that can't notch the top end; dynamic resonance control; no third-party code.</li>
+      <li>Where others are ahead today: no Windows build yet, no captures of real amps, no bundled IR library, fewer presets, and no independent reviews yet. Details below.</li>
+    </ul>
+  </div>
+
+  <h2>Side by side</h2>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Typical amp sim plugins</th><th>DjentForge 3.9</th></tr></thead>
+    <tbody>
+      <tr><td><b>Code base</b></td><td>Often built on a third-party plugin framework</td><td>Written from scratch, no third-party libraries; 1.5 MB installer</td></tr>
+      <tr><td><b>Amp model</b></td><td>Varies: captures/profiles of real amps, or circuit models</td><td>Circuit model solved per sample (Modern 3.0), 1x–8x oversampling; no captures of real amps</td></tr>
+      <tr><td><b>Built-in cab</b></td><td>Accuracy figures are rarely published</td><td>Fitted to a measured V30 4x12: 1.2 dB rms error (1/12 octave), published</td></tr>
+      <tr><td><b>Blending a cab sim with an IR</b></td><td>If summed as-is, phase differences can notch the top end</td><td>Time and polarity aligned on load: worst dip 21.6 → 2.5 dB on a real IR</td></tr>
+      <tr><td><b>IR tails</b></td><td>Commonly used at full file length</td><td>Trimmed by energy, so recording noise isn't convolved</td></tr>
+      <tr><td><b>Taming resonances</b></td><td>Static EQ cuts that are always on</td><td>4 dynamic bands that act only when a resonance takes over</td></tr>
+      <tr><td><b>Chord clarity at high gain</b></td><td>Tight knob or pre-EQ</td><td>Clarity: measured off-harmonic share of a triad 18.4 → 12.4 %</td></tr>
+      <tr><td><b>Pick attack</b></td><td>Compressor or transient shaper after the fact</td><td>Definition: palm-mute attack/body 0.9 → 6.7 dB</td></tr>
+      <tr><td><b>Switching</b></td><td>Hard switches can click</td><td>Engine, cab and pedal switches fade</td></tr>
+      <tr><td><b>Price</b></td><td>Commonly paid, with a time-limited trial</td><td>Free beta until Dec 27, 2026; feedback earns a permanent license</td></tr>
+    </tbody>
+  </table></div>
+  <p>The DjentForge numbers are explained, with their limits, in <a class="u" href="../inside-djentforge/">Inside DjentForge: the engineering, with measurements</a>.</p>
+
+  <h2>Where others are ahead (today)</h2>
+  <ul>
+    <li><b>Windows</b>: the Windows build is still being verified on real PCs. Mac only for now.</li>
+    <li><b>Real-amp captures</b>: many amp sims model or capture specific real amps. DjentForge's amps are circuit models voiced for modern metal, not copies of named amps.</li>
+    <li><b>IR library</b>: no IRs are bundled. You can load your own WAV or AIFF IRs (up to 10&nbsp;s, two slots).</li>
+    <li><b>Presets and effects</b>: 21 factory presets and a focused effect section (comp, delay, reverb, doubler), smaller than large multi-effect suites.</li>
+    <li><b>Track record</b>: DjentForge is a beta by one developer. Our numbers are measurements, not blind listening tests or third-party reviews.</li>
+  </ul>
+
+  <h2>How to compare amp sims fairly</h2>
+  <ol>
+    <li><b>Use the same DI.</b> Record one dry take and run it through every plugin. A new performance changes more than any plugin does.</li>
+    <li><b>Match levels.</b> Louder always sounds better. Match each plugin's output (for example −18&nbsp;dBFS RMS) before you judge.</li>
+    <li><b>Start from comparable settings</b>: similar gain, the same cab or IR where you can, no extra effects.</li>
+    <li><b>Listen in the mix</b>, not only solo: a tone that sounds huge alone can bury the bass and the kick.</li>
+    <li><b>Check the boring stuff</b>: CPU at your buffer size, clicks when switching, recall in an old session.</li>
+  </ol>
+  <p>To start, here's <a class="u" href="../same-di-six-presets/">one raw DI through six DjentForge presets</a>, level-matched. The raw DI is on that page too, so you can run it through anything else you own.</p>
+
+  <div class="cta">
+    <p>DjentForge is a free beta for Mac (AU, VST3, standalone; Apple Silicon and Intel) through December 27, 2026. If it loses to your current amp sim, we want to know where: that feedback earns you a permanent license for the full version.</p>
+    <a class="btn btn-w" href="../../#download">Get the free beta</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener">Send feedback</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>Independently built, DSP to UI</p>
+    <p class="small"><a href="https://brianshin2004-cpu.github.io/djentforge-site/">English</a> · <a href="https://brianshin2004-cpu.github.io/djentforge-site/ko/">한국어</a> · <a href="https://brianshin2004-cpu.github.io/djentforge-site/ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS and Logic Pro are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+</body>
+</html>

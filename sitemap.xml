@@ -61,4 +61,32 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/djent-tone-guide/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/djent-tone-guide/"/>
   </url>
+  <url>
+    <loc>https://brianshin2004-cpu.github.io/djentforge-site/notes/inside-djentforge/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/inside-djentforge/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/djentforge-tech/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/inside-djentforge/"/>
+  </url>
+  <url>
+    <loc>https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/djentforge-tech/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/inside-djentforge/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/djentforge-tech/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/inside-djentforge/"/>
+  </url>
+  <url>
+    <loc>https://brianshin2004-cpu.github.io/djentforge-site/notes/amp-sim-comparison/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/amp-sim-comparison/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/amp-sim-comparison/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/amp-sim-comparison/"/>
+  </url>
+  <url>
+    <loc>https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/amp-sim-comparison/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/amp-sim-comparison/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/amp-sim-comparison/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/amp-sim-comparison/"/>
+  </url>
 </urlset>

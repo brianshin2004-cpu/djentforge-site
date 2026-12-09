@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside DjentForge: The Engineering Behind a Djent Amp Sim Plugin (Measured) | DjentForge</title>
+<meta name="description" content="How DjentForge, a djent amp sim plugin for Mac, is built: a circuit-solved amp engine, a cab fitted to a real V30 4x12 (1.2 dB rms error), phase-aligned IR blending, dynamic resonance control, and no third-party code.">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Inside DjentForge: the engineering behind a djent amp sim, with measurements">
+<meta property="og:description" content="How DjentForge, a djent amp sim plugin for Mac, is built: a circuit-solved amp engine, a cab fitted to a real V30 4x12 (1.2 dB rms error), phase-aligned IR blending, dynamic resonance control, and no third-party code.">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/notes/inside-djentforge/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/inside-djentforge/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/inside-djentforge/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/djentforge-tech/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/inside-djentforge/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "en", "headline": "Inside DjentForge: the engineering behind a djent amp sim, with measurements", "description": "How DjentForge, a djent amp sim plugin for Mac, is built: a circuit-solved amp engine, a cab fitted to a real V30 4x12 (1.2 dB rms error), phase-aligned IR blending, dynamic resonance control, and no third-party code.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/notes/inside-djentforge/", "about": ["amp sim plugin", "djent tone", "guitar amp modeling", "impulse response", "cabinet simulation"]}
+</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css?v=3.9.1-5">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../#features">Features</a>
+      <a href="../../#sound">Sound</a>
+      <a href="../">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../">DjentForge</a> / <a href="../">Tech notes</a></p>
+  <h1>Inside DjentForge: the engineering behind a djent amp sim, with measurements</h1>
+  <p class="meta">December 9, 2026 · DjentForge 3.9 · numbers are our own measurements, not listening tests · <a href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/djentforge-tech/" hreflang="ko">한국어</a></p>
+
+  <div class="tldr">
+    <p><b>Short version</b></p>
+    <ul>
+      <li>DjentForge is written from scratch: DSP, UI, the AU and VST3 plugin layers and the standalone audio app. No third-party libraries or frameworks. The whole Mac installer is 1.5&nbsp;MB.</li>
+      <li>The default cabinet is fitted to a real V30-loaded 4x12 captured with an SM57: <b>1.2&nbsp;dB rms error</b> at 1/12-octave resolution.</li>
+      <li>Load an IR and blend it with the built-in cab, and DjentForge lines up time and polarity first. On a real IR, the worst blend dip went from <b>21.6&nbsp;dB to 2.5&nbsp;dB</b>.</li>
+      <li>Every design decision below came from measuring a guitar signal through the plugin, finding what was wrong and checking the fix with the same measurement.</li>
+    </ul>
+  </div>
+
+  <h2>1. No third-party code</h2>
+  <p>Many audio plugins are built on a framework that handles the plugin formats, the UI and the audio I/O. DjentForge doesn't use one. We wrote our own VST3 and AU layers, our own 2D renderer and font, and our own CoreAudio standalone app.</p>
+  <ul>
+    <li><b>Small</b>: the signed, notarized Mac installer (AU + VST3 + app, Apple Silicon and Intel) is 1.5&nbsp;MB.</li>
+    <li><b>Checked</b>: the AU passes Apple's <code>auval</code> validation, and the VST3 passes our own host test (32 of 32 checks) before every release.</li>
+    <li><b>Fully ours</b>: every line that touches your audio is code we can read, measure and change.</li>
+  </ul>
+
+  <h2>2. An amp engine solved, not looked up</h2>
+  <p>The default <b>Modern 3.0</b> engine models each preamp tube stage as a circuit and solves it numerically on every sample: a triode plate model with grid current, coupling and cathode capacitors, then a passive tone stack and a push-pull power amp inside its negative-feedback loop, driving a speaker load with supply sag. The waveshaping is anti-aliased (first-order antiderivative anti-aliasing), and you can run the whole amp at 1x to 8x oversampling.</p>
+  <p>Older sessions keep their sound: a project reopens on the engine it was saved with (Legacy 1.x, Modern 2.2 or Modern 3.0).</p>
+
+  <h2>3. Clarity: fewer smeared chords at high gain</h2>
+  <p>High gain smears chords because the low end clips together with everything else and produces intermodulation: new tones that aren't in the chord. We measured the share of energy that lands <i>between</i> a chord's harmonics as gain goes up.</p>
+  <p>Cutting lows after the distortion did nothing for it. Cutting them <i>before</i> the preamp and restoring most of them afterwards did. That became the <b>Clarity</b> control. When it was added (3.1), it lowered the off-harmonic share of a high-gain triad from 18.4&nbsp;% to 12.4&nbsp;%, and of an add9 chord from 2.7&nbsp;% to 0.6&nbsp;%.</p>
+
+  <h2>4. Definition: palm mutes that hit</h2>
+  <p><b>Definition</b> follows the pick attack in the dry guitar signal and lifts only the start of each note after the power amp. When it was added (3.2), the attack-to-body ratio of a palm-muted chug went from 0.9&nbsp;dB to 6.7&nbsp;dB. Its level is normalised to a running average, so presets don't simply get louder.</p>
+
+  <h2>5. A cabinet fitted to a real 4x12</h2>
+  <p>A cab is where most of the tone comes from, so we stopped voicing it by ear. The <b>Modern 4x12</b> is fitted to an SM57 capture of a real V30-loaded 4x12 at 1/12-octave resolution: 20 filters plus a short reflection tail, because the real cabinet keeps about 14&nbsp;% of its energy after the first 3&nbsp;ms.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Whole chain vs the real cab IR</th><th>rms error</th><th>max error</th></tr></thead>
+    <tbody>
+      <tr><td>DjentForge 3.8</td><td class="n">10.8 dB</td><td class="n">26 dB</td></tr>
+      <tr><td>DjentForge 3.9</td><td class="n">1.2 dB</td><td class="n">3.3 dB</td></tr>
+    </tbody>
+  </table></div>
+  <p>The reference IR is not shipped, only the fitted filters.</p>
+
+  <h2>6. An IR loader that doesn't fight the cab</h2>
+  <ul>
+    <li><b>Phase-aligned blending</b>: two cab sources can have the same frequency response and still cancel when you blend them. On load, DjentForge picks the time shift and polarity that keep the blend flat. A 50/50 blend of a real IR went from a 21.6&nbsp;dB dip at 5.3&nbsp;kHz to 2.5&nbsp;dB. Full write-up: <a class="u" href="../ir-blend-phase-alignment/">why blending a cab sim with an IR can hollow out 5&nbsp;kHz</a>.</li>
+    <li><b>Accurate convolution</b>: error −127&nbsp;dB against a reference on a 24,000-tap IR. A 500&nbsp;ms IR used about 1&nbsp;% CPU in our test.</li>
+    <li><b>Clean sample-rate conversion</b>: flat to 18&nbsp;kHz, aliasing at −83&nbsp;dB.</li>
+    <li><b>Energy-based tail trim</b>: recording noise at the end of an IR is cut instead of convolved. Typical V30 IRs went from up to 500&nbsp;ms down to about 100–160&nbsp;ms.</li>
+    <li>IRs swap without locking the audio thread, and two slots (A/B) can be blended.</li>
+  </ul>
+
+  <h2>7. Resonance control that only acts when needed</h2>
+  <p>A static EQ cut is always on, even on the notes that don't need it. <b>Resonance</b> is four dynamic bands that cut only while one of them takes over: palm-mute bloom, low-mid build-up, cone peaks or fizz. The thresholds were re-calibrated on a real guitar DI in 3.9.</p>
+
+  <h2>8. Details that keep a session clean</h2>
+  <ul>
+    <li><b>No clicks</b>: switches such as amp engine, cab model and pedals fade over a few milliseconds instead of jumping.</li>
+    <li><b>Level that follows the gain</b>: a measured bug in 3.7 (turning the gain down made it louder and hit the limiter) was fixed in 3.8: <a class="u" href="../low-gain-makeup-limiter/">turning the gain down made it louder</a>.</li>
+    <li><b>Input Auto</b> follows whichever input your guitar is on, so a stereo track from a 2-in interface doesn't play from one side only.</li>
+    <li>119 parameters, all automatable; 21 factory presets; built-in tuner.</li>
+  </ul>
+
+  <h2>What this doesn't prove</h2>
+  <p>These are measurements, not blind listening tests, and the plugin is in beta. Tone is personal: the only test that counts is your guitar through your monitors. <a class="u" href="../same-di-six-presets/">Hear one raw DI through six presets</a>, then try it on your own DI. For an honest side-by-side with typical amp sims, including where others are still ahead, read <a class="u" href="../amp-sim-comparison/">how DjentForge compares to typical amp sim plugins</a>.</p>
+
+  <div class="cta">
+    <p>DjentForge is a free beta for Mac (AU, VST3, standalone; Apple Silicon and Intel) through December 27, 2026. Send feedback through the form during the beta and you get a permanent license for the full version.</p>
+    <a class="btn btn-w" href="../../#download">Get the free beta</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener">Beta sign-up · feedback</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>Independently built, DSP to UI</p>
+    <p class="small"><a href="https://brianshin2004-cpu.github.io/djentforge-site/">English</a> · <a href="https://brianshin2004-cpu.github.io/djentforge-site/ko/">한국어</a> · <a href="https://brianshin2004-cpu.github.io/djentforge-site/ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS and Logic Pro are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+</body>
+</html>
