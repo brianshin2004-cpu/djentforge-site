@@ -47,7 +47,7 @@
     <p><b>Short version</b></p>
     <ul>
       <li>We compare against <i>common approaches</i>, not named products. We haven't measured other plugins under the same conditions, and we won't publish claims about them that we can't back up.</li>
-      <li>Where DjentForge is different: a measured, published cab fit; IR blending that can't notch the top end; dynamic resonance control; no third-party code.</li>
+      <li>Where DjentForge is different: a measured, published cab fit; IR blending that can't notch the top end; dynamic resonance control.</li>
       <li>Where others are ahead today: no Windows build yet, no captures of real amps, no bundled IR library, fewer presets, and no independent reviews yet. Details below.</li>
     </ul>
   </div>
@@ -56,7 +56,6 @@
   <div class="tbl"><table>
     <thead><tr><th></th><th>Typical amp sim plugins</th><th>DjentForge 3.9</th></tr></thead>
     <tbody>
-      <tr><td><b>Code base</b></td><td>Often built on a third-party plugin framework</td><td>Written from scratch, no third-party libraries; 1.5 MB installer</td></tr>
       <tr><td><b>Amp model</b></td><td>Varies: captures/profiles of real amps, or circuit models</td><td>Circuit model solved per sample (Modern 3.0), 1x–8x oversampling; no captures of real amps</td></tr>
       <tr><td><b>Built-in cab</b></td><td>Accuracy figures are rarely published</td><td>Fitted to a measured V30 4x12: 1.2 dB rms error (1/12 octave), published</td></tr>
       <tr><td><b>Blending a cab sim with an IR</b></td><td>If summed as-is, phase differences can notch the top end</td><td>Time and polarity aligned on load: worst dip 21.6 → 2.5 dB on a real IR</td></tr>
@@ -76,7 +75,7 @@
     <li><b>Real-amp captures</b>: many amp sims model or capture specific real amps. DjentForge's amps are circuit models voiced for modern metal, not copies of named amps.</li>
     <li><b>IR library</b>: no IRs are bundled. You can load your own WAV or AIFF IRs (up to 10&nbsp;s, two slots).</li>
     <li><b>Presets and effects</b>: 21 factory presets and a focused effect section (comp, delay, reverb, doubler), smaller than large multi-effect suites.</li>
-    <li><b>Track record</b>: DjentForge is a beta by one developer. Our numbers are measurements, not blind listening tests or third-party reviews.</li>
+    <li><b>Track record</b>: DjentForge is still in beta. Our numbers are measurements, not blind listening tests or third-party reviews.</li>
   </ul>
 
   <h2>How to compare amp sims fairly</h2>
@@ -99,7 +98,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
-    <p>Independently built, DSP to UI</p>
+    <p>Djent and modern metal amp sim plugin</p>
     <p class="small"><a href="https://brianshin2004-cpu.github.io/djentforge-site/">English</a> · <a href="https://brianshin2004-cpu.github.io/djentforge-site/ko/">한국어</a> · <a href="https://brianshin2004-cpu.github.io/djentforge-site/ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
     <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS and Logic Pro are trademarks of Apple Inc.</p>
   </div>

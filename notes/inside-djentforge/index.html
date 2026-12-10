@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inside DjentForge: The Engineering Behind a Djent Amp Sim Plugin (Measured) | DjentForge</title>
-<meta name="description" content="How DjentForge, a djent amp sim plugin for Mac, is built: a circuit-solved amp engine, a cab fitted to a real V30 4x12 (1.2 dB rms error), phase-aligned IR blending, dynamic resonance control, and no third-party code.">
+<meta name="description" content="How DjentForge, a djent amp sim plugin for Mac, is built: a circuit-solved amp engine, a cab fitted to a real V30 4x12 (1.2 dB rms error), phase-aligned IR blending, and dynamic resonance control.">
 <meta name="theme-color" content="#050506">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Inside DjentForge: the engineering behind a djent amp sim, with measurements">
-<meta property="og:description" content="How DjentForge, a djent amp sim plugin for Mac, is built: a circuit-solved amp engine, a cab fitted to a real V30 4x12 (1.2 dB rms error), phase-aligned IR blending, dynamic resonance control, and no third-party code.">
+<meta property="og:description" content="How DjentForge, a djent amp sim plugin for Mac, is built: a circuit-solved amp engine, a cab fitted to a real V30 4x12 (1.2 dB rms error), phase-aligned IR blending, and dynamic resonance control.">
 <meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
 <meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/notes/inside-djentforge/">
 <link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/inside-djentforge/">
@@ -17,7 +17,7 @@
 <link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/inside-djentforge/">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "en", "headline": "Inside DjentForge: the engineering behind a djent amp sim, with measurements", "description": "How DjentForge, a djent amp sim plugin for Mac, is built: a circuit-solved amp engine, a cab fitted to a real V30 4x12 (1.2 dB rms error), phase-aligned IR blending, dynamic resonance control, and no third-party code.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/notes/inside-djentforge/", "about": ["amp sim plugin", "djent tone", "guitar amp modeling", "impulse response", "cabinet simulation"]}
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "en", "headline": "Inside DjentForge: the engineering behind a djent amp sim, with measurements", "description": "How DjentForge, a djent amp sim plugin for Mac, is built: a circuit-solved amp engine, a cab fitted to a real V30 4x12 (1.2 dB rms error), phase-aligned IR blending, and dynamic resonance control.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/notes/inside-djentforge/", "about": ["amp sim plugin", "djent tone", "guitar amp modeling", "impulse response", "cabinet simulation"]}
 </script>
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../styles.css?v=3.9.1-5">
@@ -46,19 +46,18 @@
   <div class="tldr">
     <p><b>Short version</b></p>
     <ul>
-      <li>DjentForge is written from scratch: DSP, UI, the AU and VST3 plugin layers and the standalone audio app. No third-party libraries or frameworks. The whole Mac installer is 1.5&nbsp;MB.</li>
+      <li>One installer holds the AU, the VST3 and the standalone app for Apple Silicon and Intel. It is 1.5&nbsp;MB.</li>
       <li>The default cabinet is fitted to a real V30-loaded 4x12 captured with an SM57: <b>1.2&nbsp;dB rms error</b> at 1/12-octave resolution.</li>
       <li>Load an IR and blend it with the built-in cab, and DjentForge lines up time and polarity first. On a real IR, the worst blend dip went from <b>21.6&nbsp;dB to 2.5&nbsp;dB</b>.</li>
       <li>Every design decision below came from measuring a guitar signal through the plugin, finding what was wrong and checking the fix with the same measurement.</li>
     </ul>
   </div>
 
-  <h2>1. No third-party code</h2>
-  <p>Many audio plugins are built on a framework that handles the plugin formats, the UI and the audio I/O. DjentForge doesn't use one. We wrote our own VST3 and AU layers, our own 2D renderer and font, and our own CoreAudio standalone app.</p>
+  <h2>1. Small and checked</h2>
+  <p>DjentForge ships as one small, signed installer, and every release goes through the same validation before it goes out.</p>
   <ul>
     <li><b>Small</b>: the signed, notarized Mac installer (AU + VST3 + app, Apple Silicon and Intel) is 1.5&nbsp;MB.</li>
     <li><b>Checked</b>: the AU passes Apple's <code>auval</code> validation, and the VST3 passes our own host test (32 of 32 checks) before every release.</li>
-    <li><b>Fully ours</b>: every line that touches your audio is code we can read, measure and change.</li>
   </ul>
 
   <h2>2. An amp engine solved, not looked up</h2>
@@ -116,7 +115,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
-    <p>Independently built, DSP to UI</p>
+    <p>Djent and modern metal amp sim plugin</p>
     <p class="small"><a href="https://brianshin2004-cpu.github.io/djentforge-site/">English</a> · <a href="https://brianshin2004-cpu.github.io/djentforge-site/ko/">한국어</a> · <a href="https://brianshin2004-cpu.github.io/djentforge-site/ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
     <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS and Logic Pro are trademarks of Apple Inc.</p>
   </div>

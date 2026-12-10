@@ -6,6 +6,6 @@
 - **Korean page:** https://brianshin2004-cpu.github.io/djentforge-site/ko/
 - **Beta:** free through December 27, 2026. Everyone who sends feedback during the beta gets a permanent full-version license.
 
-This repository holds the static website only. The plugin itself is written from scratch (DSP to UI, no third-party libraries) by a solo developer.
+This repository holds the static website only.
 
 Site maintenance: after editing `index.html`, run `python3 scripts/build-ko.py` to regenerate `ko/index.html`, and bump the `?v=` on the CSS/JS links.

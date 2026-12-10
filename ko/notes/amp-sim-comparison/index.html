@@ -47,7 +47,7 @@
     <p><b>요약</b></p>
     <ul>
       <li>특정 제품이 아니라 <i>일반적인 방식</i>과 비교합니다. 다른 플러그인을 같은 조건에서 측정해 보지 않았기 때문에, 근거 없이 다른 제품에 대해 말하지 않습니다.</li>
-      <li>DjentForge가 다른 점: 측정하고 공개한 캐비닛 정확도, 고음이 파이지 않는 IR 블렌드, 다이내믹 레조넌스 컨트롤, 외부 코드 없는 구조.</li>
+      <li>DjentForge가 다른 점: 측정하고 공개한 캐비닛 정확도, 고음이 파이지 않는 IR 블렌드, 다이내믹 레조넌스 컨트롤.</li>
       <li>지금은 다른 제품이 앞서는 점: Windows 버전 없음, 실제 앰프 캡처 없음, 기본 IR 라이브러리 없음, 적은 프리셋, 아직 외부 리뷰 없음. 아래에 자세히 적었습니다.</li>
     </ul>
   </div>
@@ -56,7 +56,6 @@
   <div class="tbl"><table>
     <thead><tr><th></th><th>일반적인 앰프 시뮬 플러그인</th><th>DjentForge 3.9</th></tr></thead>
     <tbody>
-      <tr><td><b>코드 기반</b></td><td>흔히 외부 플러그인 프레임워크 위에서 제작</td><td>처음부터 직접 작성, 외부 라이브러리 없음, 설치 파일 1.5 MB</td></tr>
       <tr><td><b>앰프 모델</b></td><td>제품마다 다름: 실제 앰프 캡처/프로파일 또는 회로 모델</td><td>샘플마다 푸는 회로 모델(Modern 3.0), 1~8배 오버샘플링. 실제 앰프 캡처는 없음</td></tr>
       <tr><td><b>내장 캐비닛</b></td><td>정확도 수치를 공개하는 경우가 드묾</td><td>실측 V30 4x12에 맞춤: 오차 1.2 dB rms(1/12옥타브), 공개</td></tr>
       <tr><td><b>캐비닛 시뮬 + IR 블렌드</b></td><td>그대로 합치면 위상 차이로 고음이 파일 수 있음</td><td>불러올 때 시간·극성 자동 정렬: 실제 IR에서 최대 딥 21.6 → 2.5 dB</td></tr>
@@ -76,7 +75,7 @@
     <li><b>실제 앰프 캡처</b>: 많은 앰프 시뮬이 특정 실제 앰프를 모델링하거나 캡처합니다. DjentForge의 앰프는 모던 메탈용으로 설계한 회로 모델이지, 특정 앰프의 복제가 아닙니다.</li>
     <li><b>IR 라이브러리</b>: 기본 제공 IR이 없습니다. 직접 가진 WAV·AIFF IR(최대 10초, 2슬롯)을 불러와 쓸 수 있습니다.</li>
     <li><b>프리셋과 이펙트</b>: 팩토리 프리셋 21개와 핵심 이펙트(컴프·딜레이·리버브·더블러)로, 대형 멀티 이펙트 제품보다 규모가 작습니다.</li>
-    <li><b>검증 이력</b>: 1인 개발자의 베타입니다. 저희 수치는 측정값이지, 블라인드 청음 테스트나 외부 리뷰가 아닙니다.</li>
+    <li><b>검증 이력</b>: 아직 베타입니다. 저희 수치는 측정값이지, 블라인드 청음 테스트나 외부 리뷰가 아닙니다.</li>
   </ul>
 
   <h2>앰프 시뮬을 공정하게 비교하는 법</h2>
@@ -99,7 +98,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
-    <p>1인 개발 · DSP부터 UI까지 직접</p>
+    <p>젠트·모던 메탈 기타 앰프 플러그인</p>
     <p class="small"><a href="https://brianshin2004-cpu.github.io/djentforge-site/">English</a> · <a href="https://brianshin2004-cpu.github.io/djentforge-site/ko/">한국어</a> · <a href="https://brianshin2004-cpu.github.io/djentforge-site/ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
     <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS and Logic Pro are trademarks of Apple Inc.</p>
   </div>
