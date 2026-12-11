@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><!-- source only: build removes this -->
+<title>DjentForge — Free Djent Amp Sim Plugin for Mac (VST3 / AU)</title>
+<meta name="description" content="DjentForge is a djent and modern metal guitar amp sim plugin: noise gate, pedals, three amp engines, a measured V30 4x12 cab, dual IR loader and FX. VST3, AU and standalone for Mac. Free beta until Dec 27, 2026.">
+<meta name="theme-color" content="#050506">
+<meta name="google-site-verification" content="ydMak7ZBHDhoFbGcgMoZaReW-yF4eYNGe0WFvrSBOTk">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DjentForge — Free Djent Amp Sim Plugin for Mac">
+<meta property="og:description" content="Gate, pedals, three amp engines, measured V30 4x12 cab, dual IR loader and FX in one plugin. VST3 · AU · Standalone for Mac. Free beta until Dec 27.">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DjentForge","sameAs":["https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ","https://www.instagram.com/forgestudio12/","https://youtu.be/lcfbmwSwCMY"],"applicationCategory":"MultimediaApplication","applicationSubCategory":"Guitar amp simulator plugin","operatingSystem":"macOS 11 or later","softwareVersion":"3.9.1 beta","url":"https://brianshin2004-cpu.github.io/djentforge-site/","downloadUrl":"https://brianshin2004-cpu.github.io/djentforge-site/downloads/DjentForge-3.9.1-Beta-Mac.pkg","image":"https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg","screenshot":"https://brianshin2004-cpu.github.io/djentforge-site/assets/img/2_amp.jpg","description":"Djent and modern metal guitar amp sim plugin: noise gate, pedals, three amp engines, a measured V30 4x12 cab, dual IR loader and FX. VST3, AU and standalone for Mac.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free beta through December 27, 2026"},"featureList":["Noise gate with key filter","Boost and overdrive pedals","Three amp engines with 2-5 preamp stages","Cab model fitted to a measured V30 4x12","Dual IR loader with automatic phase alignment","Oversampling up to 8x","Tuner for extended-range guitars","AU, VST3 and standalone app"]}
+</script>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=3.9.1-5">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="DjentForge">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>DJENTFORGE</span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#features"><span lang="ko">기능</span><span lang="en">Features</span></a>
+      <a href="#sound"><span lang="ko">사운드</span><span lang="en">Sound</span></a>
+      <a href="#presets"><span lang="ko">프리셋</span><span lang="en">Presets</span></a>
+      <a href="#changelog"><span lang="ko">업데이트</span><span lang="en">What's new</span></a>
+      <a href="#faq">FAQ</a>
+      <a href="notes/"><span lang="ko">기술 노트</span><span lang="en">Tech notes</span></a>
+    </nav>
+    <div class="nav-r">
+      <a class="lang" id="langBtn" href="ko/" hreflang="ko">한국어</a>
+      <a class="btn btn-sm btn-w" href="#download"><span lang="ko">다운로드</span><span lang="en">Download</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"><div class="grid"></div><div class="glow"></div></div>
+  <div class="wrap hero-in">
+    <a class="pill pill-hot" href="#beta"><span class="dot"></span><b class="dday" data-dday>D-18</b><span lang="ko">무료 베타 12월 27일 종료</span><span lang="en">Free beta ends Dec 27</span><i>→</i></a>
+    <h1>
+      <span class="h1-kick"><span lang="ko">DjentForge · 젠트·모던 메탈용 무료 기타 앰프 플러그인 (Mac)</span><span lang="en">DjentForge · Free djent amp sim plugin for Mac</span></span>
+      <span lang="ko">지금은 공짜.<br>피드백 한 번이면 <em>평생 내 것.</em></span>
+      <span lang="en">Free right now.<br>Send feedback, <em>keep it forever.</em></span>
+    </h1>
+    <p class="lead">
+      <span lang="ko">젠트·모던 메탈용 기타 앰프 플러그인. 12월 27일까지 무료로 쓰고, 기간 안에 피드백을 보내면 정식 버전 영구 라이선스를 드립니다. 게이트, 페달, 3가지 앰프 엔진, 실측 캐비닛, 듀얼 IR 로더까지 한 화면에.</span>
+      <span lang="en">A djent and modern metal guitar amp sim plugin. Use it free until December 27 — send feedback during the beta and the full version is yours, permanently. Gate, pedals, three amp engines, a measured cabinet and a dual IR loader on one screen.</span>
+    </p>
+    <div class="ab" id="ab">
+      <p class="ab-cap"><span lang="ko">같은 연주. 버튼만 눌러 비교해 보세요.</span><span lang="en">Same take. Flip the switch.</span></p>
+      <div class="ab-row">
+        <button class="ab-play" id="abPlay" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
+        <div class="ab-sw" role="radiogroup" aria-label="A/B">
+          <button type="button" role="radio" aria-checked="false" data-ab="raw-di"><span lang="ko">생 DI</span><span lang="en">Raw DI</span></button>
+          <button type="button" role="radio" aria-checked="true" data-ab="modern-djent-rhythm">DjentForge</button>
+        </div>
+      </div>
+      <div class="ab-bar"><i id="abProg"></i></div>
+      <audio id="abA" preload="none" src="assets/audio/raw-di.m4a"></audio>
+      <audio id="abB" preload="none" src="assets/audio/modern-djent-rhythm.m4a"></audio>
+    </div>
+    <div class="cta">
+      <a class="btn btn-w" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9C5.9 6.8 4 7.9 3 9.8c-2.1 3.6-.5 8.9 1.5 11.8 1 1.4 2.1 3 3.6 3 1.5-.1 2-.9 3.8-.9s2.2.9 3.8.9c1.6 0 2.5-1.4 3.5-2.9 1.1-1.6 1.5-3.2 1.6-3.3-.1 0-3.4-1.3-3.4-5.1zM13.9 5c.8-1 1.4-2.4 1.2-3.8-1.2 0-2.6.8-3.5 1.8-.8.9-1.4 2.3-1.2 3.7 1.3.1 2.7-.7 3.5-1.7z" fill="currentColor"/></svg><span lang="ko">지금 무료로 받기 (Mac)</span><span lang="en">Get it free for Mac</span></a>
+      <a class="btn btn-o" href="#sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span lang="ko">소리 들어보기</span><span lang="en">Hear it</span></a>
+    </div>
+    <ul class="meta">
+      <li>VST3</li><li>AU</li><li><span lang="ko">단독 실행</span><span lang="en">Standalone</span></li><li>Apple Silicon · Intel</li><li><span lang="ko">Apple 공증 완료</span><span lang="en">Notarized by Apple</span></li>
+    </ul>
+    <figure class="hero-shot">
+      <img src="assets/img/2_amp.jpg" width="2000" height="1300" alt="DjentForge amp page: preamp, tone stack and power amp controls" fetchpriority="high">
+    </figure>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats wrap" aria-label="Numbers">
+  <div><b data-count="119">119</b><span lang="ko">파라미터 · 전부 DAW 오토메이션</span><span lang="en">parameters, all automatable</span></div>
+  <div><b data-count="21">21</b><span lang="ko">팩토리 프리셋</span><span lang="en">factory presets</span></div>
+  <div><b data-count="3">3</b><span lang="ko">앰프 엔진</span><span lang="en">amp engines</span></div>
+  <div><b>8x</b><span lang="ko">최대 오버샘플링</span><span lang="en">max oversampling</span></div>
+  <div><b data-count="2">2</b><span lang="ko">IR 슬롯 (A/B 블렌드)</span><span lang="en">IR slots with A/B blend</span></div>
+  <div><b>1.5 MB</b><span lang="ko">설치 파일 (AU + VST3 + 앱)</span><span lang="en">installer (AU + VST3 + app)</span></div>
+</section>
+
+<!-- SIGNAL CHAIN -->
+<section class="sec wrap" id="features">
+  <p class="kicker"><span lang="ko">시그널 체인</span><span lang="en">Signal chain</span></p>
+  <h2><span lang="ko">입력부터 리미터까지, 한 플러그인 안에.</span><span lang="en">Input to limiter, in one plugin.</span></h2>
+  <ol class="chain" aria-label="Signal chain">
+    <li><b>Input</b><span>Auto · 1 · 2 · 1+2</span></li>
+    <li><b>Noise Gate</b><span lang="ko">적응형 오픈</span><span lang="en">adaptive</span></li>
+    <li><b>Overdrive</b><span>Drive · Tone · Bite</span></li>
+    <li><b>Precision Boost</b><span>Tight · Hump · Body</span></li>
+    <li><b>Preamp</b><span lang="ko">2–5단 진공관</span><span lang="en">2–5 tube stages</span></li>
+    <li><b>Tone Stack</b><span>Bass · Mid · Treble</span></li>
+    <li><b>Power Amp</b><span>Presence · Sag</span></li>
+    <li><b>EQ</b><span lang="ko">9밴드 + 파라메트릭 2</span><span lang="en">9-band + 2 parametric</span></li>
+    <li><b>Cab / IR</b><span lang="ko">5종 캡 + IR A/B</span><span lang="en">5 cabs + IR A/B</span></li>
+    <li><b>Resonance</b><span lang="ko">다이내믹 4밴드</span><span lang="en">dynamic 4-band</span></li>
+    <li><b>FX</b><span>Comp · Delay · Reverb · Doubler</span></li>
+    <li><b>Output</b><span>Air · Level · Limiter</span></li>
+  </ol>
+</section>
+
+<!-- INTERFACE TOUR -->
+<section class="sec wrap" id="tour">
+  <p class="kicker"><span lang="ko">인터페이스</span><span lang="en">Interface</span></p>
+  <h2><span lang="ko">신호 순서대로 놓인 여섯 페이지.</span><span lang="en">Six pages, in signal order.</span></h2>
+  <div class="tour">
+    <div class="tabs" role="tablist" aria-label="Pages">
+      <button role="tab" aria-selected="false" data-img="1_gate_boost" data-ko="노이즈 게이트, 오버드라이브, 프리시전 부스트. 부스트의 Tight와 Attack으로 저음 꼬리를 잘라 팜뮤트를 단단하게 만듭니다." data-en="Noise gate, overdrive and precision boost. The boost's Tight and Attack trim the low-end tail so palm mutes stay locked.">Gate + Pedals</button>
+      <button role="tab" aria-selected="true" data-img="2_amp" data-ko="2–5단 프리앰프, 톤스택, 푸시풀 파워앰프. Clarity, Fizz, Definition으로 하이게인에서도 음이 뭉개지지 않게 다듬습니다." data-en="2–5 stage preamp, tone stack and push-pull power amp. Clarity, Fizz and Definition keep high-gain chords from smearing.">Amp</button>
+      <button role="tab" aria-selected="false" data-img="3_eq" data-ko="9밴드 그래픽 EQ에 파라메트릭 2밴드와 로우/하이 컷." data-en="9-band graphic EQ with two parametric bands and low / high cuts.">EQ</button>
+      <button role="tab" aria-selected="false" data-img="4_cab" data-ko="캐비닛 5종과 마이크 위치·거리, Cone Push, Box Resonance. 실시간 공진 억제기의 감쇄량이 바로 보입니다." data-en="Five cabinets with mic position and distance, Cone Push and Box Resonance, plus a live meter for the resonance suppressor.">Cab</button>
+      <button role="tab" aria-selected="false" data-img="5_ir" data-ko="IR 두 개를 블렌드하고 각각의 레벨, 컷, 지연, 극성을 조절합니다. Auto Align으로 두 마이크의 시작점을 맞춥니다." data-en="Blend two IRs with per-slot level, cuts, delay and polarity. Auto Align lines up the onsets of two mics.">IR</button>
+      <button role="tab" aria-selected="false" data-img="6_fx" data-ko="컴프레서, 핑퐁 딜레이, 리버브, 더블러. 녹음 전에 바로 완성된 톤으로." data-en="Compressor, ping-pong delay, reverb and doubler — a finished tone before you hit record.">FX</button>
+    </div>
+    <figure class="tour-shot">
+      <img id="tourImg" src="assets/img/2_amp.jpg" width="2000" height="1300" alt="DjentForge interface" loading="lazy">
+      <figcaption id="tourCap"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- FEATURE CARDS -->
+<section class="sec wrap">
+  <p class="kicker"><span lang="ko">핵심 기능</span><span lang="en">Highlights</span></p>
+  <h2><span lang="ko">측정하고, 고치고, 다시 측정했습니다.</span><span lang="en">Measured, fixed, measured again.</span></h2>
+  <div class="cards">
+    <article class="card big">
+      <span class="tag">NEW 3.9</span>
+      <div>
+      <h3><span lang="ko">실측 V30 4x12 캐비닛</span><span lang="en">Measured V30 4x12 cabinet</span></h3>
+      <p><span lang="ko">Modern 4x12 캐비닛을 실제 V30 4x12 캐비닛을 SM57로 녹음한 임펄스 응답에 맞췄습니다. 1/12옥타브 기준 평균 오차는 1.2 dB이고, 캐비닛 내부 반사음까지 재현합니다. 레퍼런스 IR은 플러그인에 포함되어 있지 않고, 필터 설계에만 사용했습니다.</span><span lang="en">The Modern 4x12 is fitted to an SM57 capture of a real V30-loaded 4x12: 1.2 dB rms error at 1/12-octave resolution, with the box's internal reflections. The reference IR is not shipped — only the fitted filters are.</span></p>
+      </div>
+      <div class="curve" aria-hidden="true">
+        <svg viewBox="0 0 600 160"><defs><linearGradient id="cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><line x1="54.7" x2="54.7" y1="8" y2="142" stroke="#fff" stroke-opacity=".07"/><text x="54.7" y="156" fill="#5d5d67" font-size="10" text-anchor="middle">100</text><line x1="327.4" x2="327.4" y1="8" y2="142" stroke="#fff" stroke-opacity=".07"/><text x="327.4" y="156" fill="#5d5d67" font-size="10" text-anchor="middle">1k</text><line x1="600.0" x2="600.0" y1="8" y2="142" stroke="#fff" stroke-opacity=".07"/><text x="600.0" y="156" fill="#5d5d67" font-size="10" text-anchor="middle">10k</text><line x1="0" x2="600" y1="48.6" y2="48.6" stroke="#fff" stroke-opacity="0.14"/><line x1="0" x2="600" y1="85.1" y2="85.1" stroke="#fff" stroke-opacity="0.05"/><line x1="0" x2="600" y1="121.7" y2="121.7" stroke="#fff" stroke-opacity="0.05"/>
+          <polygon points="0,142 0.0,71.6 28.3,54.8 54.7,27.7 81.1,23.0 110.4,23.8 136.8,23.2 163.2,30.9 190.6,34.7 218.9,37.7 245.3,49.0 272.6,35.7 300.9,42.4 327.4,48.6 353.8,48.2 383.0,58.0 409.4,52.9 435.9,54.2 463.2,58.1 491.5,48.9 517.9,60.2 545.3,96.3 573.6,123.5 600.0,114.0 600,142" fill="url(#cg)"/>
+          <polyline points="0.0,71.6 28.3,54.8 54.7,27.7 81.1,23.0 110.4,23.8 136.8,23.2 163.2,30.9 190.6,34.7 218.9,37.7 245.3,49.0 272.6,35.7 300.9,42.4 327.4,48.6 353.8,48.2 383.0,58.0 409.4,52.9 435.9,54.2 463.2,58.1 491.5,48.9 517.9,60.2 545.3,96.3 573.6,123.5 600.0,114.0" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <polyline points="0.0,70.9 28.3,57.0 54.7,28.1 81.1,23.0 110.4,25.5 136.8,27.7 163.2,29.9 190.6,36.1 218.9,39.1 272.6,36.9 300.9,42.7 327.4,48.6 353.8,50.0 383.0,58.8 409.4,55.5 435.9,55.2 463.2,58.8 491.5,53.0 517.9,63.2 545.3,92.8 573.6,129.0 600.0,114.8" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="4 4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div class="curve-l"><span><i class="ln"></i>DjentForge Modern 4x12</span><span><i class="ln d"></i><span lang="ko">실제 V30 4x12 (SM57)</span><span lang="en">real V30 4x12 (SM57)</span></span><span class="unit"><span lang="ko">1/3옥타브, 1 kHz 기준 dB</span><span lang="en">1/3 octave, dB re 1 kHz</span></span></div>
+      </div>
+    </article>
+    <article class="card">
+      <h3><span lang="ko">위상 자동 정렬 IR 믹스</span><span lang="en">Phase-aligned IR mix</span></h3>
+      <p><span lang="ko">IR을 불러오면 필터 캡과의 시간 차이와 극성을 자동으로 맞춥니다. 둘을 섞어도 고음이 파이지 않습니다.</span><span lang="en">On load, each IR is time- and polarity-matched to the built-in cab, so blending them no longer notches the top end.</span></p>
+    </article>
+    <article class="card">
+      <h3><span lang="ko">다이내믹 공진 억제</span><span lang="en">Dynamic resonance control</span></h3>
+      <p><span lang="ko">팜뮤트의 저음 부밍, 저중역 뭉침, 콘 공진, 피즈처럼 한 대역이 튀어나올 때만 그 대역을 줄입니다. 실제 기타 DI로 기준을 맞췄습니다.</span><span lang="en">Four bands that cut only while one takes over: palm-mute bloom, low-mid build-up, cone peaks, fizz. Thresholds tuned on real guitar DI.</span></p>
+    </article>
+    <article class="card">
+      <h3><span lang="ko">Input Auto</span><span lang="en">Input Auto</span></h3>
+      <p><span lang="ko">한쪽 채널에만 기타가 들어오는 인터페이스 녹음도 자동으로 그 채널을 따라갑니다. "한쪽에서만 소리가 나요"를 없앴습니다.</span><span lang="en">Follows whichever input your guitar is actually on — no more "only one side plays" with a stereo track from a 2-in interface.</span></p>
+    </article>
+    <article class="card">
+      <h3><span lang="ko">3가지 앰프 엔진</span><span lang="en">Three amp engines</span></h3>
+      <p><span lang="ko">Modern 3.0은 진공관 회로를 단계별로 풀어 계산합니다. 예전 세션은 저장할 때의 엔진(Legacy 1.x, Modern 2.2) 그대로 열립니다.</span><span lang="en">Modern 3.0 solves the tube stages numerically. Older sessions reopen on the engine they were saved with (Legacy 1.x, Modern 2.2).</span></p>
+    </article>
+    <article class="card">
+      <h3><span lang="ko">픽업 보이싱 · 튜너</span><span lang="en">Pickup voicing · tuner</span></h3>
+      <p><span lang="ko">험버커로 싱글코일 성격(Mix / Bridge)을 흉내 내고, 내장 튜너로 확장음역 기타의 저음까지 잡습니다.</span><span lang="en">Turn a humbucker toward a single-coil (Mix / Bridge), and tune extended-range low strings with the built-in tuner.</span></p>
+    </article>
+    <article class="card">
+      <h3><span lang="ko">1x–8x 품질 선택</span><span lang="en">1x–8x quality</span></h3>
+      <p><span lang="ko">Eco 1x부터 Ultra 8x까지 오버샘플링을 고릅니다. 품질을 바꿀 때도 클릭 소리 없이 넘어갑니다.</span><span lang="en">Pick Eco 1x to Ultra 8x oversampling; switching fades instead of clicking.</span></p>
+    </article>
+  </div>
+</section>
+
+<!-- SOUND -->
+<section class="sec wrap" id="sound">
+  <p class="kicker"><span lang="ko">사운드</span><span lang="en">Sound</span></p>
+  <h2><span lang="ko">같은 연주, 프리셋만 바꿨습니다.</span><span lang="en">Same take. Only the preset changes.</span></h2>
+  <p class="sub"><span lang="ko">기타 DI 녹음 하나를 각 프리셋에 통과시켰습니다. 후처리는 없고, 비교하기 쉽게 음량만 맞췄습니다(-18 dBFS RMS).</span><span lang="en">One guitar DI take through each factory preset. No post-processing — clips are only level-matched (-18 dBFS RMS) for a fair comparison.</span></p>
+  <div class="player" id="player">
+    <div class="tracks" role="list">
+      <button class="trk" data-src="modern-djent-rhythm" role="listitem"><b>Modern Djent Rhythm</b><span lang="ko">기본 프리셋</span><span lang="en">default preset</span></button>
+      <button class="trk" data-src="thall-8-string" role="listitem"><b>Thall 8-String</b><span lang="ko">초저음 타이트</span><span lang="en">tight extended-range</span></button>
+      <button class="trk" data-src="abyss" role="listitem"><b>Abyss</b><span lang="ko">무겁고 어두운</span><span lang="en">dark and heavy</span></button>
+      <button class="trk" data-src="modern-progressive" role="listitem"><b>Modern Progressive</b><span lang="ko">프로그 리듬</span><span lang="en">prog rhythm</span></button>
+      <button class="trk" data-src="glass-lead" role="listitem"><b>Glass Lead</b><span lang="ko">맑은 리드</span><span lang="en">glassy lead</span></button>
+      <button class="trk" data-src="j-rock-lead" role="listitem"><b>J-Rock Lead</b><span lang="ko">노래하는 리드</span><span lang="en">singing lead</span></button>
+    </div>
+    <div class="deck">
+      <button class="play" id="playBtn" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
+      <div class="deck-main">
+        <div class="deck-top"><b id="nowName">Modern Djent Rhythm</b><span id="nowTime">0:00 / 0:20</span></div>
+        <div class="wave" id="wave" aria-label="Seek"></div>
+      </div>
+    </div>
+    <audio id="audio" preload="none"></audio>
+  </div>
+</section>
+
+<!-- PRESETS -->
+<section class="sec wrap" id="presets">
+  <p class="kicker"><span lang="ko">팩토리 프리셋</span><span lang="en">Factory presets</span></p>
+  <h2><span lang="ko">21개 프리셋, 음량은 서로 맞춰 두었습니다.</span><span lang="en">21 presets, level-matched.</span></h2>
+  <div class="chips" role="group" aria-label="Filter">
+    <button class="chip on" data-f="all"><span lang="ko">전체</span><span lang="en">All</span></button>
+    <button class="chip" data-f="djent">Djent · Metal</button>
+    <button class="chip" data-f="prog">Prog · Ambient</button>
+    <button class="chip" data-f="lead">Lead</button>
+    <button class="chip" data-f="jp">J-Rock · Funk</button>
+    <button class="chip" data-f="etc">Classic · Utility</button>
+  </div>
+  <ul class="presets" id="presetList">
+    <li data-c="djent">Modern Djent Rhythm<i>default</i></li>
+    <li data-c="djent">Thall 8-String</li>
+    <li data-c="djent">Seven-String Chug</li>
+    <li data-c="djent">Razor Bite</li>
+    <li data-c="djent">Precision</li>
+    <li data-c="djent">Technical</li>
+    <li data-c="djent">Abyss</li>
+    <li data-c="djent">Mechanical</li>
+    <li data-c="prog">Modern Progressive</li>
+    <li data-c="prog">Prog Clean-Crunch</li>
+    <li data-c="prog">Ambient Djent</li>
+    <li data-c="prog">Wide Quad-Tracked</li>
+    <li data-c="prog">Fuzzy Polyrhythm</li>
+    <li data-c="lead">Glass Lead</li>
+    <li data-c="lead jp">J-Rock Lead</li>
+    <li data-c="jp">J-Rock Cutting</li>
+    <li data-c="jp">J-Pop Crunch</li>
+    <li data-c="jp">Funk Rhythm Single-Coil</li>
+    <li data-c="jp">Funk Chank Bridge</li>
+    <li data-c="etc">Brown Sound '78</li>
+    <li data-c="etc">Tight &amp; Dry (DI Monitor)</li>
+  </ul>
+</section>
+
+<!-- CHANGELOG -->
+<section class="sec wrap" id="changelog">
+  <p class="kicker"><span lang="ko">업데이트</span><span lang="en">What's new</span></p>
+  <h2>DjentForge 3.9</h2>
+  <div class="log">
+    <div class="log-v"><b>3.9.1 <span lang="ko">베타</span><span lang="en">beta</span></b><span lang="ko">2026년 12월 6일</span><span lang="en">December 6, 2026</span></div>
+    <ul>
+      <li><span lang="ko">베타 테스트용 빌드: 2026년 12월 27일까지 동작하며, 화면 상단에 사용 기한이 표시됩니다</span><span lang="en">Beta test build: works through December 27, 2026, with the end date shown at the top of the window</span></li>
+      <li><span lang="ko">기간이 끝나면 ‘베타 기간 종료’ 화면이 뜨고 소리가 나지 않습니다. 프로젝트의 설정은 그대로 남습니다</span><span lang="en">After that it shows a “beta period has ended” screen and outputs silence. Your projects keep their settings</span></li>
+      <li><span lang="ko">소리는 3.9.0과 같습니다</span><span lang="en">Sound is identical to 3.9.0</span></li>
+    </ul>
+    <div class="log-v"><b>3.9.0</b><span lang="ko">2026년 12월</span><span lang="en">December 2026</span></div>
+    <ul>
+      <li><span lang="ko">Modern 4x12 캐비닛을 실제 V30 4x12 캡처에 맞춰 다시 설계 (반사음 꼬리 포함)</span><span lang="en">Modern 4x12 rebuilt against a real V30 4x12 capture, including its reflection tail</span></li>
+      <li><span lang="ko">Input Auto: 기타가 들어오는 입력을 자동으로 따라감 (새 기본값)</span><span lang="en">Input Auto follows the input your guitar is on (new default)</span></li>
+      <li><span lang="ko">IR Mix를 0–100% 사이에 둘 때 생기던 고음 상쇄를 자동 위상 정렬로 해결</span><span lang="en">IR Mix between 0 and 100 % no longer cancels the top end (automatic phase alignment)</span></li>
+      <li><span lang="ko">IR 꼬리 자르기 개선: 녹음 잡음까지 계산하지 않아 CPU와 IR 로딩 시간 절약</span><span lang="en">Smarter IR tail trim: recording noise is no longer convolved</span></li>
+      <li><span lang="ko">Cab Low/High Cut이 IR에도 적용. IR 100%일 때 효과 없는 노브는 흐리게 표시</span><span lang="en">Cab Low / High Cut now act on IRs; controls with no effect at IR 100 % are dimmed</span></li>
+      <li><span lang="ko">공진 억제기 기준을 실제 기타 DI로 재조정</span><span lang="en">Resonance control re-calibrated on real guitar DI</span></li>
+      <li><span lang="ko">Developer ID 서명 및 Apple 공증</span><span lang="en">Signed with Developer ID and notarized by Apple</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="sec wrap" id="download">
+  <p class="kicker"><span lang="ko">다운로드</span><span lang="en">Download</span></p>
+  <h2><span lang="ko">공개 베타, 지금 받으세요.</span><span lang="en">Get the public beta.</span></h2>
+  <div class="dl">
+    <article class="dl-card main">
+      <div class="dl-h">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9C5.9 6.8 4 7.9 3 9.8c-2.1 3.6-.5 8.9 1.5 11.8 1 1.4 2.1 3 3.6 3 1.5-.1 2-.9 3.8-.9s2.2.9 3.8.9c1.6 0 2.5-1.4 3.5-2.9 1.1-1.6 1.5-3.2 1.6-3.3-.1 0-3.4-1.3-3.4-5.1zM13.9 5c.8-1 1.4-2.4 1.2-3.8-1.2 0-2.6.8-3.5 1.8-.8.9-1.4 2.3-1.2 3.7 1.3.1 2.7-.7 3.5-1.7z" fill="currentColor"/></svg>
+        <div><h3>macOS</h3><p>DjentForge 3.9.1 <span lang="ko">베타</span><span lang="en">beta</span> · .pkg · 1.5 MB</p></div>
+      </div>
+      <ul class="spec">
+        <li><span lang="ko">macOS 11 Big Sur 이상</span><span lang="en">macOS 11 Big Sur or later</span></li>
+        <li><span lang="ko">Apple Silicon · Intel (유니버설)</span><span lang="en">Apple Silicon · Intel (universal)</span></li>
+        <li>AU · VST3 · <span lang="ko">단독 실행 앱</span><span lang="en">standalone app</span></li>
+        <li><span lang="ko">Developer ID 서명 · Apple 공증</span><span lang="en">Developer ID signed · notarized</span></li>
+        <li><span lang="ko">2026년 12월 27일까지 사용 가능</span><span lang="en">Works through December 27, 2026</span></li>
+      </ul>
+      <a class="btn btn-w btn-full" href="downloads/DjentForge-3.9.1-Beta-Mac.pkg" download><span lang="ko">Mac용 다운로드</span><span lang="en">Download for Mac</span></a>
+      <button class="sha" id="shaBtn" type="button" data-sha="f10eb20f8c790bf3d1e270125bb8647ed368e1d667eeb7d6db4d4aa06be4da6a">
+        <span>SHA-256</span><code>f10eb20f…a06be4da6a</code><i lang="ko">복사</i><i lang="en">copy</i>
+      </button>
+    </article>
+    <article class="dl-card off">
+      <div class="dl-h">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm0 13l7.4 1v-7H3zm8.3 1.1L21 21v-8.4h-9.7zm0-15.2v7.2H21V3z" fill="currentColor"/></svg>
+        <div><h3>Windows</h3><p><span lang="ko">준비 중</span><span lang="en">In preparation</span></p></div>
+      </div>
+      <p class="muted"><span lang="ko">Windows 10/11 64비트용 VST3와 단독 실행 앱을 실제 PC에서 검증하는 중입니다. 검증이 끝나면 여기에 올립니다.</span><span lang="en">The Windows 10/11 x64 VST3 and standalone builds are being verified on real PCs. They will appear here once they pass.</span></p>
+      <span class="btn btn-o btn-full disabled" aria-disabled="true"><span lang="ko">곧 공개</span><span lang="en">Coming soon</span></span>
+    </article>
+  </div>
+
+  <div class="beta-note" id="beta">
+    <h3><span lang="ko">베타 테스트 안내</span><span lang="en">About the beta test</span></h3>
+    <ul>
+      <li><b><span lang="ko">기간</span><span lang="en">Period</span></b><span lang="ko">2026년 12월 6일 ~ 12월 27일, 약 3주. 이 기간에만 무료로 쓸 수 있습니다.</span><span lang="en">December 6 – 27, 2026 (about three weeks). Free to use during this period only.</span></li>
+      <li><b><span lang="ko">기간 종료 후</span><span lang="en">Afterwards</span></b><span lang="ko">베타 빌드는 자동으로 ‘베타 기간 종료’ 화면을 띄우고 소리를 내지 않습니다. 프로젝트의 설정은 그대로 남습니다.</span><span lang="en">The beta build automatically shows a “beta period has ended” screen and outputs silence. Your projects keep their settings.</span></li>
+      <li><b><span lang="ko">피드백 혜택</span><span lang="en">Feedback reward</span></b><span lang="ko">기간 안에 신청 폼으로 피드백을 보내 주신 분께는 <em>정식 버전 영구 라이선스</em>를 드립니다. 라이선스는 정식 버전이 나올 때 남겨 주신 이메일로 보내 드립니다.</span><span lang="en">Send feedback through the form during the beta and you get a <em>permanent license for the full version</em>, sent to the email you leave when the full version ships.</span></li>
+    </ul>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener"><span lang="ko">베타 신청 · 피드백 보내기</span><span lang="en">Sign up · send feedback</span></a>
+  </div>
+
+  <div class="steps">
+    <div><b>1</b><p><span lang="ko">받은 <code>DjentForge-3.9.1-Beta-Mac.pkg</code>를 더블클릭해 설치합니다.</span><span lang="en">Double-click <code>DjentForge-3.9.1-Beta-Mac.pkg</code> and follow the installer.</span></p></div>
+    <div><b>2</b><p><span lang="ko">DAW를 다시 실행하면 AU와 VST3 목록에 <b>DjentForge</b>가 나타납니다. Logic은 플러그인을 자동으로 다시 검사합니다.</span><span lang="en">Restart your DAW — <b>DjentForge</b> appears among AU and VST3 plugins. Logic rescans automatically.</span></p></div>
+    <div><b>3</b><p><span lang="ko">DAW 없이 쓰려면 응용 프로그램 폴더의 <b>DjentForge</b> 앱을 열고 오디오 인터페이스를 고릅니다.</span><span lang="en">Without a DAW, open the <b>DjentForge</b> app in Applications and choose your audio interface.</span></p></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec wrap" id="faq">
+  <p class="kicker">FAQ</p>
+  <h2><span lang="ko">자주 묻는 질문</span><span lang="en">Questions</span></h2>
+  <div class="faq">
+    <details><summary><span lang="ko">무료인가요?</span><span lang="en">Is it free?</span></summary><p><span lang="ko">베타 테스트 기간(2026년 12월 27일까지, 약 3주) 동안만 무료입니다. 기간이 끝나면 베타 빌드는 ‘베타 기간 종료’ 화면을 띄우고 소리를 내지 않습니다. 기간 안에 피드백을 보내 주신 분께는 정식 버전 영구 라이선스를 드립니다.</span><span lang="en">It is free during the beta test only (through December 27, 2026, about three weeks). After that the beta build shows a “beta period has ended” screen and outputs silence. Everyone who sends feedback during the beta gets a permanent license for the full version.</span></p></details>
+    <details><summary><span lang="ko">어떤 DAW에서 쓸 수 있나요?</span><span lang="en">Which DAWs work?</span></summary><p><span lang="ko">AU를 지원하는 Logic Pro, GarageBand, 그리고 VST3를 지원하는 대부분의 DAW에서 쓸 수 있습니다. AU 검증(auval)과 VST3 호스트 테스트를 통과했습니다.</span><span lang="en">Logic Pro and GarageBand via AU, and most VST3 hosts. The build passes Apple's AU validation (auval) and our VST3 host test.</span></p></details>
+    <details><summary><span lang="ko">한쪽 스피커에서만 소리가 나요.</span><span lang="en">Sound only comes from one side.</span></summary><p><span lang="ko">하단 GLOBAL의 <b>Input</b>을 <b>Auto</b>로 두세요(3.9 기본값). 2채널 인터페이스에서 한쪽 입력에만 기타를 꽂아도 그 입력을 따라갑니다.</span><span lang="en">Set <b>Input</b> in the GLOBAL bar to <b>Auto</b> (the 3.9 default). It follows whichever input your guitar is on.</span></p></details>
+    <details><summary><span lang="ko">IR 파일을 쓸 수 있나요?</span><span lang="en">Can I load IRs?</span></summary><p><span lang="ko">WAV와 AIFF IR을 최대 10초까지 두 슬롯(A/B)에 불러올 수 있습니다. 샘플레이트가 달라도 자동으로 변환하고, 불러올 때 내장 캡과 위상을 맞춥니다.</span><span lang="en">Load WAV or AIFF IRs up to 10 seconds into two slots (A/B). Sample rates are converted automatically, and each IR is phase-aligned to the built-in cab on load.</span></p></details>
+    <details><summary><span lang="ko">CPU를 많이 써요.</span><span lang="en">CPU usage is high.</span></summary><p><span lang="ko">GLOBAL의 <b>Quality</b>를 High 4x에서 Normal 2x나 Eco 1x로 낮춰 보세요. 녹음과 연주는 낮게, 믹스다운은 높게 쓰는 방법도 있습니다.</span><span lang="en">Lower <b>Quality</b> in the GLOBAL bar from High 4x to Normal 2x or Eco 1x — e.g. low while tracking, higher for the final mix.</span></p></details>
+    <details><summary><span lang="ko">삭제하려면?</span><span lang="en">How do I uninstall?</span></summary><p><span lang="ko">아래 세 항목을 휴지통으로 옮기면 됩니다.</span><span lang="en">Move these three items to the Trash:</span><br><code>/Applications/DjentForge.app</code><br><code>/Library/Audio/Plug-Ins/Components/DjentForge.component</code><br><code>/Library/Audio/Plug-Ins/VST3/DjentForge.vst3</code><br><span lang="ko">사용자 프리셋과 설정은 <code>~/Library/Application Support/DjentForge</code>에 있습니다.</span><span lang="en">User presets and settings live in <code>~/Library/Application Support/DjentForge</code>.</span></p></details>
+    <details><summary><span lang="ko">Windows판은 언제 나오나요?</span><span lang="en">When is Windows coming?</span></summary><p><span lang="ko">빌드는 준비되어 있고, 실제 Windows PC에서 검증하는 중입니다. 검증 전에는 공개하지 않습니다.</span><span lang="en">The build exists and is being verified on real Windows PCs. It won't be published before it passes.</span></p></details>
+  </div>
+</section>
+
+<!-- BETA CTA -->
+<section class="sec wrap">
+  <div class="final">
+    <h2><span lang="ko">당신의 기타로 들려주세요.</span><span lang="en">Play it through your rig.</span></h2>
+    <p><span lang="ko">12월 27일까지 베타를 써 보고 버그와 소리에 대한 의견을 보내 주세요. 피드백을 보내 주신 분께는 정식 버전 영구 라이선스를 드립니다.</span><span lang="en">Try the beta until December 27 and tell us about bugs and tone. Everyone who sends feedback gets a permanent license for the full version.</span></p>
+    <div class="cta">
+      <a class="btn btn-w" href="#download"><span lang="ko">베타 다운로드</span><span lang="en">Download the beta</span></a>
+      <a class="btn btn-o" id="betaLink" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener"><span lang="ko">베타 신청 · 피드백</span><span lang="en">Beta sign-up · feedback</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<div class="sticky" id="sticky" aria-hidden="true">
+  <div class="wrap sticky-in">
+    <span class="sticky-t"><b class="dday" data-dday>D-18</b><span lang="ko">12월 27일까지 무료 · 피드백 주면 영구 라이선스</span><span lang="en">Free until Dec 27 · feedback = permanent license</span></span>
+    <a class="btn btn-sm btn-w" href="#download" tabindex="-1"><span lang="ko">무료 다운로드</span><span lang="en">Download free</span></a>
+  </div>
+</div>
+
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p><span lang="ko">젠트·모던 메탈 기타 앰프 플러그인</span><span lang="en">Djent and modern metal amp sim plugin</span></p>
+    <p><a href="notes/"><span lang="ko">기술 노트 (영문)</span><span lang="en">Tech notes</span></a></p>
+    <p class="small"><a href="">English</a> · <a href="ko/">한국어</a> · <a href="ja/">日本語</a> · <a href="ko/notes/djent-tone-guide/">젠트 톤 가이드</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. <span lang="ko">VST는 Steinberg Media Technologies GmbH의 상표입니다. Mac, macOS, Logic Pro는 Apple Inc.의 상표입니다.</span><span lang="en">VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS and Logic Pro are trademarks of Apple Inc.</span></p>
+  </div>
+</footer>
+
+<script src="main.js?v=3.9.1-5" defer></script>
+</body>
+</html>

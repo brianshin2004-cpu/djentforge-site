@@ -5,18 +5,23 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
 
-  // ---- language (Korean default; English if the browser asks for it or the visitor chose it)
-  const saved = localStorage.getItem('df-lang');
-  // a page can fix its language (ko/ is Korean); the root page follows the browser
-  const initial = saved || root.dataset.default || ((navigator.language || 'en').toLowerCase().startsWith('ko') ? 'ko' : 'en');
+  // ---- language: each page is one language (index.html English, ko/ Korean);
+  // the language button is a plain link to the other page.
+  // Pages without data-default (none today) keep the old in-page toggle.
+  const fixed = root.dataset.default;
+  const langBtn = $('#langBtn');
+  const saved = fixed ? null : localStorage.getItem('df-lang');
+  const initial = fixed || saved || ((navigator.language || 'en').toLowerCase().startsWith('ko') ? 'ko' : 'en');
   const setLang = (l) => {
     root.dataset.lang = l;
     root.lang = l;
-    $('#langBtn').textContent = l === 'ko' ? 'EN' : '한국어';
-    localStorage.setItem('df-lang', l);
+    if (!fixed) {
+      langBtn.textContent = l === 'ko' ? 'EN' : '한국어';
+      localStorage.setItem('df-lang', l);
+    }
     updateTourCaption();
   };
-  $('#langBtn').addEventListener('click', () => setLang(root.dataset.lang === 'ko' ? 'en' : 'ko'));
+  if (!fixed) langBtn.addEventListener('click', () => setLang(root.dataset.lang === 'ko' ? 'en' : 'ko'));
 
   // ---- nav border on scroll
   const nav = $('.nav');

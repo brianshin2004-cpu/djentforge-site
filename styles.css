@@ -61,6 +61,7 @@ html[data-lang="ko"] [lang="en"], html[data-lang="en"] [lang="ko"] { display: no
 .pill i { font-style: normal; color: var(--mu); }
 @keyframes pulse { 50% { opacity: .35; } }
 h1 { font-size: clamp(42px, 7.4vw, 92px); line-height: 1.02; letter-spacing: -.045em; font-weight: 800; margin: 26px 0 0; }
+.hero h1 .h1-kick { display: block; font-size: clamp(14px, 1.5vw, 17px); line-height: 1.4; letter-spacing: .02em; font-weight: 600; color: var(--mu); margin-bottom: 18px; }
 h1 em { font-style: normal; background: linear-gradient(180deg, #fff 20%, #7c7c86); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lead { max-width: 680px; margin: 24px auto 0; color: var(--mu); font-size: clamp(16px, 1.6vw, 19px); }
 .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }

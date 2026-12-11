@@ -8,4 +8,6 @@
 
 This repository holds the static website only.
 
-Site maintenance: after editing `index.html`, run `python3 scripts/build-ko.py` to regenerate `ko/index.html`, and bump the `?v=` on the CSS/JS links.
+Site maintenance: the home page is written once, in both languages, in `home.src.html`. Do not edit `index.html` or `ko/index.html` by hand. After editing `home.src.html`, run `python3 scripts/build-home.py`: it writes `index.html` (English only) and `ko/index.html` (Korean only), so search engines see two different pages instead of two copies. Bump the `?v=` on the CSS/JS links when those files change.
+
+`home.src.html` carries `<meta name="robots" content="noindex">` so the source itself never shows up in search; the build removes that line from the published pages.
