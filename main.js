@@ -75,12 +75,11 @@
   }));
 
   // ---- SHA-256 copy
-  const sha = $('#shaBtn');
-  sha.addEventListener('click', async () => {
+  $$('.sha').forEach((sha) => sha.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(sha.dataset.sha); } catch { /* clipboard unavailable */ }
     sha.classList.add('ok');
     setTimeout(() => sha.classList.remove('ok'), 1600);
-  });
+  }));
 
   // ---- sound demo player
   const audio = $('#audio');

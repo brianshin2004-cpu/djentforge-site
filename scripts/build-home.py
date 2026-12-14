@@ -67,14 +67,14 @@ print('wrote index.html')
 ko = common(src)
 ko = strip_lang(ko, 'en')
 ko = rep1('<html lang="en" data-lang="en">', '<html lang="ko" data-lang="ko" data-default="ko">', ko)
-ko = sub1(r'<title>.*?</title>', '<title>DjentForge — 무료 젠트 기타 앰프 플러그인 (Mac VST3 · AU)</title>', ko)
+ko = sub1(r'<title>.*?</title>', '<title>DjentForge — 무료 젠트 기타 앰프 플러그인 (Mac · Windows VST3 · AU)</title>', ko)
 ko = sub1(r'<meta name="description" content="[^"]*">',
-          '<meta name="description" content="DjentForge는 젠트·모던 메탈을 위한 기타 앰프 플러그인입니다. 노이즈 게이트, 페달, 3가지 앰프 엔진, 실측 V30 4x12 캐비닛, 듀얼 IR 로더, 이펙트. Mac용 VST3 · AU · 단독 실행. 베타 테스트는 2026년 12월 27일까지 무료.">', ko)
+          '<meta name="description" content="DjentForge는 젠트·모던 메탈을 위한 기타 앰프 플러그인입니다. 노이즈 게이트, 페달, 3가지 앰프 엔진, 실측 V30 4x12 캐비닛, 듀얼 IR 로더, 이펙트. Mac용 VST3 · AU · 단독 실행, Windows용 VST3 · 단독 실행. 베타 테스트는 2026년 12월 27일까지 무료.">', ko)
 ko = sub1(r'<meta property="og:description" content="[^"]*">',
-          '<meta property="og:description" content="게이트, 페달, 3가지 앰프 엔진, 실측 V30 4x12 캐비닛, 듀얼 IR 로더, 이펙트를 한 플러그인에. Mac용 VST3 · AU · 단독 실행. 12월 27일까지 무료 베타.">', ko)
+          '<meta property="og:description" content="게이트, 페달, 3가지 앰프 엔진, 실측 V30 4x12 캐비닛, 듀얼 IR 로더, 이펙트를 한 플러그인에. Mac·Windows용 VST3 · AU · 단독 실행. 12월 27일까지 무료 베타.">', ko)
 ko = rep1(f'<meta property="og:url" content="{U}">', f'<meta property="og:url" content="{U}ko/">', ko)
 ko = rep1(f'<link rel="canonical" href="{U}">', f'<link rel="canonical" href="{U}ko/">', ko)
-ko = rep1('<meta property="og:title" content="DjentForge — Free Djent Amp Sim Plugin for Mac">',
+ko = rep1('<meta property="og:title" content="DjentForge — Free Djent Amp Sim Plugin for Mac &amp; Windows">',
           '<meta property="og:title" content="DjentForge — 무료 젠트 기타 앰프 플러그인">', ko)
 # language link points back to the English page
 ko = rep1('<a class="lang" id="langBtn" href="ko/" hreflang="ko">한국어</a>',
