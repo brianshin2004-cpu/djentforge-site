@@ -341,4 +341,5 @@ html[data-lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
 .sticky-t { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #d6d6dc; min-width: 0; }
 .sticky-t > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ended .dday, .ended .sticky { display: none; }
+.sticky-b { display: flex; gap: 8px; flex-shrink: 0; }
 @media (max-width: 640px) { .sticky-t { font-size: 12.5px; } .ab { margin-top: 24px; } }
