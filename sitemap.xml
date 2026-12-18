@@ -89,4 +89,25 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/amp-sim-comparison/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/amp-sim-comparison/"/>
   </url>
+  <url>
+    <loc>https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive/"/>
+  </url>
+  <url>
+    <loc>https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive/"/>
+  </url>
+  <url>
+    <loc>https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive/"/>
+  </url>
 </urlset>

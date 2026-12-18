@@ -84,6 +84,7 @@ ko = rep1('<a href="">English</a>', '<a href="../">English</a>', ko)
 ko = rep1('<a href="ko/">한국어</a>', '<a href="./">한국어</a>', ko)
 ko = rep1('<a href="ja/">日本語</a>', '<a href="../ja/">日本語</a>', ko)
 ko = rep1('<a href="ko/notes/', '<a href="@@KONOTES@@', ko)
+ko = ko.replace('<a href="ko/notes/', '<a href="@@KONOTES@@')  # every Korean note link, not just the first
 # assets and English notes are one folder up
 for a in ('src="assets/', 'href="assets/', 'href="styles.css', 'src="main.js', 'href="downloads/', 'href="notes/'):
     ko = ko.replace(a, a.replace('="', '="../'))

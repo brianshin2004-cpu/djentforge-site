@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DjentForge 오버드라이브의 원리: 원음 블렌드, Tight·Bite, 비대칭 클리핑 | DjentForge</title>
+<meta name="description" content="DjentForge 오버드라이브 페달은 어떻게 동작할까요? 원음이 항상 지나가는 구조, 클리퍼에 들어갈 소리를 고르는 Tight와 Bite, 비대칭 다이오드, Drive·Tone·Level의 범위까지 플러그인 코드로 계산한 수치로 설명합니다.">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DjentForge 오버드라이브의 원리: 원음 블렌드, Tight·Bite, 비대칭 클리핑 | DjentForge">
+<meta property="og:description" content="DjentForge 오버드라이브 페달은 어떻게 동작할까요? 원음이 항상 지나가는 구조, 클리퍼에 들어갈 소리를 고르는 Tight와 Bite, 비대칭 다이오드, Drive·Tone·Level의 범위까지 플러그인 코드로 계산한 수치로 설명합니다.">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive/">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "ko", "headline": "DjentForge 오버드라이브는 어떻게 동작할까", "description": "DjentForge 오버드라이브 페달은 어떻게 동작할까요? 원음이 항상 지나가는 구조, 클리퍼에 들어갈 소리를 고르는 Tight와 Bite, 비대칭 다이오드, Drive·Tone·Level의 범위까지 플러그인 코드로 계산한 수치로 설명합니다.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive/", "about": ["오버드라이브", "기타 오버드라이브 플러그인", "기타 앰프 플러그인", "크런치 톤"]}
+</script>
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../styles.css?v=3.9.1-5">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../#features">기능</a>
+      <a href="../../#sound">사운드</a>
+      <a href="../../../notes/">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../#download">다운로드</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../">DjentForge</a> / 오버드라이브의 원리</p>
+  <h1>DjentForge 오버드라이브는 어떻게 동작할까</h1>
+  <p class="meta">2026년 12월 18일 · DjentForge 3.6부터 들어간 오버드라이브 페달을 실제 수치로 설명합니다</p>
+
+  <div class="tldr">
+    <p><b>요약</b></p>
+    <ul>
+      <li>깨끗한 기타 원음은 항상 그대로 지나갑니다. 필터를 거쳐 증폭한 복사본만 클리핑해서 그 위에 더하기 때문에, 드라이브를 많이 걸어도 피킹 강약이 살아 있습니다.</li>
+      <li><b>Tight</b>와 <b>Bite</b>가 클리퍼에 들어갈 소리를 고릅니다. 저음은 줄이고 2.3&nbsp;kHz 근처의 피킹 어택은 키워서, 코드가 뭉개지지 않고 한 음 한 음 들립니다.</li>
+      <li>클리핑은 살짝 비대칭이라 짝수 배음이 조금 더해져 따뜻하게 들립니다. 클리퍼 앞 9&nbsp;kHz에서 고역을 부드럽게 줄여 지글거리는 소리(피즈)도 막았습니다.</li>
+    </ul>
+  </div>
+
+  <h2>1. 원음은 항상 지나갑니다</h2>
+  <p>많은 디스토션 회로는 신호 전체를 클리핑합니다. 일정 크기를 넘는 부분이 모두 눌리기 때문에 약하게 치든 세게 치든 비슷한 크기로 들리게 됩니다. 우리 오버드라이브는 다이오드를 피드백 경로에 둔 고전적인 옵앰프 오버드라이브 구조를 따릅니다. 출력은 이렇습니다.</p>
+  <p class="eq"><b>출력 = 기타 원음 + 클리핑( Drive × 필터를 거친 기타 신호 )</b></p>
+  <p>원음 쪽은 절대 클리핑되지 않습니다. 세게 치면 클리핑된 소리 위로 원음이 더 커지니까 피킹 어택이 그대로 드러납니다. 그래서 크런치 코드를 쳐도 눌린 벽처럼 들리지 않고 또렷합니다.</p>
+  <figure>
+    <img src="../../../assets/img/notes/od-curve-ko.png" width="1500" height="660" alt="입력 대비 출력 곡선. 클리핑만 하는 곡선은 양쪽에서 약 1.0과 1.4에서 평평해집니다. DjentForge 오버드라이브 곡선은 0 근처에서는 거의 같지만 원음이 더해져 입력이 커질수록 계속 올라갑니다.">
+    <figcaption>그림 1. Drive 5에서의 입력-출력 곡선을 플러그인의 클리퍼 식으로 계산했습니다. 클리핑만 하면(점선) 평평해지지만, 원음을 더하면(실선) 치는 세기를 계속 따라갑니다.</figcaption>
+  </figure>
+
+  <h2>2. Tight와 Bite가 클리핑할 소리를 고릅니다</h2>
+  <p>클리퍼에 들어가기 전에 복사본은 필터 두 개를 지납니다.</p>
+  <ul>
+    <li><b>Tight</b>는 완만한 하이패스입니다(옥타브당 6&nbsp;dB, 60~1000&nbsp;Hz, 기본 320&nbsp;Hz). 저음 현을 세게 치면 저역이 많이 나오는데, 이 저역이 클리핑되면 코드가 뭉개집니다. 기본값에서는 100&nbsp;Hz가 중역보다 약 10.5&nbsp;dB 덜 들어갑니다. 원음에는 이 필터가 걸리지 않으니 코드의 바디는 그대로 남습니다.</li>
+    <li><b>Bite</b>는 2.3&nbsp;kHz를 중심으로 넓게 올리는 EQ입니다. 한 칸에 1.2&nbsp;dB씩, 10에서 약 +12&nbsp;dB까지 올라갑니다. 클리핑이 중저역이 아니라 피킹 어택과 소리의 엣지 쪽에 걸리게 해서, J-POP·J-ROCK 기타에서 자주 듣는 밝고 잘 뚫고 나오는 크런치를 만듭니다.</li>
+  </ul>
+  <figure>
+    <img src="../../../assets/img/notes/od-branch-ko.png" width="1500" height="660" alt="Tight 320 Hz에서 클리퍼로 들어가는 신호의 주파수 응답. 세 곡선 모두 저역으로 갈수록 내려가 100 Hz에서 약 -10.5 dB입니다. Bite 0은 중역이 평평하고, Bite 5는 2.3 kHz 근처에서 약 +5.6 dB, Bite 10은 약 +11.6 dB까지 올라갑니다. 5 kHz 위로는 모두 줄어듭니다.">
+    <figcaption>그림 2. Tight 320&nbsp;Hz에서 Bite를 0, 5, 10으로 놓았을 때 클리퍼로 들어가는 신호입니다.</figcaption>
+  </figure>
+
+  <h2>3. 비대칭 다이오드, 그리고 피즈 방지</h2>
+  <p>클리퍼는 소프트 클리핑입니다(평평하게 자르지 않고 둥글게 눌러 줍니다). 그리고 살짝 비대칭입니다. 다이오드 한 개와 두 개를 마주 놓은 것처럼, 음(-)쪽이 양(+)쪽보다 1.4배 늦게 클리핑됩니다. 대칭 클리핑은 거의 홀수 배음만 만들지만, 비대칭이면 짝수 배음이 더해져 조금 따뜻하게 들립니다. 기타 DI 정도 크기의 220&nbsp;Hz 테스트 신호(Drive 5, Tone 6)로 계산해 보면 2차 배음이 기본음보다 약 41&nbsp;dB 아래에 생깁니다. 대칭으로 클리핑하면 2차 배음은 사실상 없습니다.</p>
+  <p>클리퍼 앞에는 9&nbsp;kHz에서 고역을 완만하게 줄이는 필터가 있습니다. 옵앰프 피드백 경로의 작은 커패시터가 하는 역할입니다. 아주 높은 주파수가 클리퍼로 들어가지 않으니 크런치가 지글거리는 피즈로 변하지 않습니다.</p>
+
+  <h2>4. Drive, Tone, Level</h2>
+  <ul>
+    <li><b>Drive</b>는 클리퍼 앞의 게인입니다. 0에서 6&nbsp;dB(2배), 10에서 40&nbsp;dB(100배)이고, 기본값 5는 23&nbsp;dB(약 14배)입니다.</li>
+    <li><b>Tone</b>은 1.2&nbsp;kHz부터 12&nbsp;kHz까지 움직이는 완만한 하이컷에, 2.5&nbsp;kHz 위를 최대 ±4&nbsp;dB 바꾸는 셸프를 더한 것입니다. 낮추면 둥글고, 올리면 반짝입니다.</li>
+    <li><b>Level</b>은 −12~+12&nbsp;dB입니다. Drive를 올릴 때 생기는 볼륨 차이를 보정해서, 보통의 기타 DI에서는 0&nbsp;dB가 페달을 껐을 때와 비슷한 크기로 들립니다. 그래서 켜고 끄며 공정하게 비교할 수 있습니다.</li>
+  </ul>
+
+  <h2>5. 신호 체인에서의 위치</h2>
+  <p>오버드라이브는 가장 앞, Precision Boost와 앰프 앞에 있습니다. 플러그인 내부의 오버샘플링된 레이트에서 동작하기 때문에 클리핑으로 생긴 배음이 엘리어싱으로 접혀 내려오지 않습니다. 페달을 끄면 아예 처리하지 않으니, 끈 상태의 앰프 소리는 이전과 완전히 같습니다.</p>
+
+  <h2>이렇게 써 보세요</h2>
+  <ul>
+    <li><b>밝은 크런치 단독</b>: Drive 5~6, Tight 350&nbsp;Hz 정도, Bite 6으로 게인 낮은 앰프에. <i>J-Pop Crunch</i> 프리셋이 여기서 시작합니다.</li>
+    <li><b>빠른 커팅</b>: Drive는 낮게(3 정도), Tight 450&nbsp;Hz, Bite 7. 뮤트 스트로크가 또렷하게 들립니다. <i>J-Rock Cutting</i> 프리셋을 참고하세요.</li>
+    <li><b>리드</b>: Drive 7~8을 적당히 걸린 앰프에. <i>J-Rock Lead</i>는 Drive 7.5, Tight 280&nbsp;Hz입니다.</li>
+    <li><b>하이게인용 타이트 부스트</b>: Drive는 낮게, Level은 높게, Tight는 높게. 앰프에 들어가는 저음은 줄고 어택은 늘어납니다. <a class="u" href="../djent-tone-guide/">젠트 톤 가이드</a> 3단계와 같은 원리입니다.</li>
+  </ul>
+  <p>직접 들어 보기: 오버드라이브를 켠 J-Rock Lead 프리셋으로 친 짧은 영상이 <a class="u" href="https://youtube.com/shorts/uWu5O4VvqZY" rel="noopener">유튜브</a>에 있습니다.</p>
+
+  <div class="cta">
+    <p>DjentForge는 젠트·모던 메탈 기타 앰프 플러그인입니다. Mac(AU · VST3 · 단독 실행)과 Windows(VST3 · 단독 실행) 무료 베타는 2026년 12월 27일까지이고, 기간 안에 피드백을 보내 주시면 정식 버전 영구 라이선스를 드립니다.</p>
+    <a class="btn btn-w" href="../../#download">무료 베타 받기</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener">베타 신청 · 피드백</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>젠트·모던 메탈 기타 앰프 플러그인</p>
+    <p class="small"><a href="https://brianshin2004-cpu.github.io/djentforge-site/">English</a> · <a href="https://brianshin2004-cpu.github.io/djentforge-site/ko/">한국어</a> · <a href="https://brianshin2004-cpu.github.io/djentforge-site/ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac and macOS are trademarks of Apple Inc. Windows is a trademark of Microsoft Corporation.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

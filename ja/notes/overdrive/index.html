@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DjentForge オーバードライブの仕組み：原音ブレンド、Tight・Bite、非対称クリップ | DjentForge</title>
+<meta name="description" content="DjentForgeのオーバードライブ・ペダルはどう動くのか。原音が常に通る構造、クリッパーに入る音を選ぶTightとBite、非対称ダイオード、Drive・Tone・Levelの範囲を、プラグインのコードから計算した数値で解説します。">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DjentForge オーバードライブの仕組み：原音ブレンド、Tight・Bite、非対称クリップ | DjentForge">
+<meta property="og:description" content="DjentForgeのオーバードライブ・ペダルはどう動くのか。原音が常に通る構造、クリッパーに入る音を選ぶTightとBite、非対称ダイオード、Drive・Tone・Levelの範囲を、プラグインのコードから計算した数値で解説します。">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive/">
+<meta property="og:locale" content="ja_JP">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "ja", "headline": "DjentForgeのオーバードライブの仕組み", "description": "DjentForgeのオーバードライブ・ペダルはどう動くのか。原音が常に通る構造、クリッパーに入る音を選ぶTightとBite、非対称ダイオード、Drive・Tone・Levelの範囲を、プラグインのコードから計算した数値で解説します。", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive/", "about": ["オーバードライブ", "ギター オーバードライブ プラグイン", "ギター アンプシミュレーター", "クランチ"]}
+</script>
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../styles.css?v=3.9.1-5">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../">DjentForge</a>
+      <a href="../../../#sound">Sound</a>
+      <a href="../../../notes/">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../#download">ダウンロード</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../">DjentForge</a> / オーバードライブの仕組み</p>
+  <h1>DjentForgeのオーバードライブの仕組み</h1>
+  <p class="meta">2026年12月18日 · DjentForge 3.6から搭載したオーバードライブ・ペダルを実際の数値で解説</p>
+
+  <div class="tldr">
+    <p><b>要点</b></p>
+    <ul>
+      <li>ギターの原音は常にそのまま通ります。フィルターを通して増幅したコピーだけをクリップして上に足すので、ドライブを深くしてもピッキングの強弱が残ります。</li>
+      <li><b>Tight</b>と<b>Bite</b>がクリッパーに入る音を選びます。低域を減らし、2.3&nbsp;kHz付近のピッキングのアタックを持ち上げるので、コードがつぶれずに1音ずつ聴こえます。</li>
+      <li>クリップは少しだけ非対称で、偶数次倍音がわずかに加わって温かく聴こえます。クリッパーの手前9&nbsp;kHzで高域をなだらかに落とし、ジリジリしたフィズも防いでいます。</li>
+    </ul>
+  </div>
+
+  <h2>1. 原音は常に通る</h2>
+  <p>多くのディストーション回路は信号全体をクリップします。一定の大きさを超えた部分がすべて押しつぶされるので、弱く弾いても強く弾いても同じくらいの音量になります。私たちのオーバードライブは、ダイオードをフィードバック経路に置いた定番のオペアンプ・オーバードライブの構成にならっています。出力は次のとおりです。</p>
+  <p class="eq"><b>出力 ＝ ギターの原音 ＋ クリップ（ Drive × フィルターを通したギター信号 ）</b></p>
+  <p>原音の側は決してクリップされません。強く弾くと、クリップした音の上で原音が大きくなるので、ピッキングのアタックがそのまま出てきます。だからクランチでコードを弾いても、圧縮された壁のようにならずに輪郭が残ります。</p>
+  <figure>
+    <img src="../../../assets/img/notes/od-curve-ja.png" width="1500" height="660" alt="入力に対する出力の曲線。クリップのみの曲線はプラス側で約1.0、マイナス側で約1.4で平らになります。DjentForgeのオーバードライブの曲線は0付近ではほぼ同じですが、原音が足されるため入力が大きくなっても上がり続けます。">
+    <figcaption>図1. Drive 5での入出力カーブを、プラグインのクリッパーの式で計算しました。クリップのみ（破線）は平らになりますが、原音を足すと（実線）弾く強さに付いてきます。</figcaption>
+  </figure>
+
+  <h2>2. TightとBiteがクリップする音を選ぶ</h2>
+  <p>クリッパーに入る前に、コピーした信号は2つのフィルターを通ります。</p>
+  <ul>
+    <li><b>Tight</b>はなだらかなハイパスです（1オクターブあたり6&nbsp;dB、60〜1000&nbsp;Hz、初期値320&nbsp;Hz）。低音弦を強く弾くと低域がたくさん出て、それがクリップされるとコードがにごります。初期値では100&nbsp;Hzが中域より約10.5&nbsp;dB少なく入ります。原音にはこのフィルターがかからないので、コードの厚みはそのまま残ります。</li>
+    <li><b>Bite</b>は2.3&nbsp;kHzを中心に広く持ち上げるEQです。1目盛りごとに1.2&nbsp;dB、10で約+12&nbsp;dBまで上がります。クリップが中低域ではなくピッキングのアタックと音のエッジにかかるようにして、J-POP・J-ROCKのギターでよく聴く、明るく抜けのいいクランチを作ります。</li>
+  </ul>
+  <figure>
+    <img src="../../../assets/img/notes/od-branch-ja.png" width="1500" height="660" alt="Tight 320 Hzでクリッパーに入る信号の周波数特性。3本とも低域に向かって下がり、100 Hzで約-10.5 dBです。Bite 0は中域が平ら、Bite 5は2.3 kHz付近で約+5.6 dB、Bite 10は約+11.6 dBまで上がります。5 kHzより上はすべて下がります。">
+    <figcaption>図2. Tight 320&nbsp;HzでBiteを0、5、10にしたときにクリッパーに入る信号です。</figcaption>
+  </figure>
+
+  <h2>3. 非対称のダイオードと、フィズ対策</h2>
+  <p>クリッパーはソフトクリップです（平らに切らずに丸く押さえます）。さらに少しだけ非対称で、ダイオード1本と2本を向かい合わせたように、マイナス側がプラス側より1.4倍遅れてクリップします。対称なクリップはほぼ奇数次倍音しか作りませんが、非対称にすると偶数次倍音が加わり、少し温かく聴こえます。ギターDIくらいの大きさの220&nbsp;Hzテスト信号（Drive 5、Tone 6）で計算すると、2次倍音は基音より約41&nbsp;dB下に出ます。対称にクリップすると2次倍音は実質的に出ません。</p>
+  <p>クリッパーの手前には、9&nbsp;kHzで高域をなだらかに落とすフィルターがあります。オペアンプのフィードバック経路にある小さなコンデンサーと同じ役割です。とても高い周波数がクリッパーに入らないので、クランチがジリジリしたフィズに変わりません。</p>
+
+  <h2>4. Drive、Tone、Level</h2>
+  <ul>
+    <li><b>Drive</b>はクリッパー手前のゲインです。0で6&nbsp;dB（2倍）、10で40&nbsp;dB（100倍）、初期値5は23&nbsp;dB（約14倍）です。</li>
+    <li><b>Tone</b>は1.2&nbsp;kHzから12&nbsp;kHzまで動くなだらかなハイカットに、2.5&nbsp;kHz以上を最大±4&nbsp;dB変えるシェルフを組み合わせたものです。下げると丸く、上げるときらびやかになります。</li>
+    <li><b>Level</b>は−12〜+12&nbsp;dBです。Driveを上げたときの音量差を補正しているので、一般的なギターDIなら0&nbsp;dBでペダルをオフにしたときとほぼ同じ音量になります。オン／オフで公平に比べられます。</li>
+  </ul>
+
+  <h2>5. 信号チェーンでの位置</h2>
+  <p>オーバードライブはいちばん前、Precision Boostとアンプの手前にあります。プラグイン内部のオーバーサンプリングしたレートで動くので、クリップで生まれた倍音がエイリアシングとして折り返してきません。ペダルをオフにすると処理そのものを行わないので、オフのときのアンプの音は以前とまったく同じです。</p>
+
+  <h2>使い方の例</h2>
+  <ul>
+    <li><b>明るいクランチ単体</b>：Drive 5〜6、Tight 350&nbsp;Hzくらい、Bite 6で、ゲインの低いアンプへ。<i>J-Pop Crunch</i>プリセットはここから始まります。</li>
+    <li><b>速いカッティング</b>：Driveは低め（3くらい）、Tight 450&nbsp;Hz、Bite 7。ミュートしたストロークがはっきり聴こえます。<i>J-Rock Cutting</i>プリセットを参考に。</li>
+    <li><b>リード</b>：Drive 7〜8を、適度に歪ませたアンプへ。<i>J-Rock Lead</i>はDrive 7.5、Tight 280&nbsp;Hzです。</li>
+    <li><b>ハイゲイン用のタイトなブースト</b>：Driveは低く、Levelは高く、Tightも高く。アンプに入る低域が減ってアタックが増えます。<a class="u" href="../djent-tone-guide/">ジェントの音作りガイド</a>のステップ3と同じ考え方です。</li>
+  </ul>
+  <p>実際の音：オーバードライブをオンにしたJ-Rock Leadプリセットで弾いた短い動画を<a class="u" href="https://youtube.com/shorts/4Qo6elhx794" rel="noopener">YouTube</a>に載せています。</p>
+
+  <div class="cta">
+    <p>DjentForgeはジェント／モダンメタル用ギターアンプシミュレーター プラグインです。Mac（AU · VST3 · スタンドアロン）とWindows（VST3 · スタンドアロン）の無料ベータは2026年12月27日まで。期間中にフィードバックを送ってくれた方には製品版の永久ライセンスを差し上げます。</p>
+    <a class="btn btn-w" href="../../">DjentForge（日本語）</a>
+    <a class="btn btn-o" href="../../#download">無料ベータをダウンロード</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>ジェント／モダンメタル用ギターアンプシミュレーター</p>
+    <p class="small"><a href="https://brianshin2004-cpu.github.io/djentforge-site/">English</a> · <a href="https://brianshin2004-cpu.github.io/djentforge-site/ko/">한국어</a> · <a href="https://brianshin2004-cpu.github.io/djentforge-site/ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac and macOS are trademarks of Apple Inc. Windows is a trademark of Microsoft Corporation.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

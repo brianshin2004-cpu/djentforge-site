@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the DjentForge overdrive works: clean blend, Tight, Bite and asymmetric clipping | DjentForge</title>
+<meta name="description" content="Inside the DjentForge overdrive pedal: why the clean signal always passes, what Tight and Bite feed the clipper, why the diodes are asymmetric, and how Drive, Tone and Level are scaled. Numbers computed from the plugin's own code.">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How the DjentForge overdrive works: clean blend, Tight, Bite and asymmetric clipping | DjentForge">
+<meta property="og:description" content="Inside the DjentForge overdrive pedal: why the clean signal always passes, what Tight and Bite feed the clipper, why the diodes are asymmetric, and how Drive, Tone and Level are scaled. Numbers computed from the plugin's own code.">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive/">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "en", "headline": "How our overdrive works", "description": "Inside the DjentForge overdrive pedal: why the clean signal always passes, what Tight and Bite feed the clipper, why the diodes are asymmetric, and how Drive, Tone and Level are scaled. Numbers computed from the plugin's own code.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive/", "about": ["guitar overdrive", "overdrive pedal plugin", "amp sim plugin", "crunch guitar tone"]}
+</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css?v=3.9.1-5">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../#features">Features</a>
+      <a href="../../#sound">Sound</a>
+      <a href="../">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../">DjentForge</a> / <a href="../">Tech notes</a> / Overdrive</p>
+  <h1>How our overdrive works</h1>
+  <p class="meta">December 18, 2026 · the Overdrive pedal in DjentForge 3.6 and later, explained with its own numbers</p>
+
+  <div class="tldr">
+    <p><b>TL;DR</b></p>
+    <ul>
+      <li>The clean guitar signal always passes through untouched. Only a filtered, amplified copy is clipped and added on top, so your picking dynamics stay audible even with a lot of drive.</li>
+      <li><b>Tight</b> and <b>Bite</b> decide what reaches the clipper: less low end, more pick attack around 2.3&nbsp;kHz. That is why chords stay separated instead of turning into mud.</li>
+      <li>The clipping is slightly asymmetric, which adds a little even-harmonic warmth. A gentle roll-off at 9&nbsp;kHz in front of the clipper keeps it from turning into fizz.</li>
+    </ul>
+  </div>
+
+  <h2>1. The clean signal always passes</h2>
+  <p>Many distortion circuits clip the whole signal: everything above a certain level is flattened, so soft and hard picking end up sounding equally loud. Our overdrive follows the classic op-amp overdrive design with the diodes in the feedback loop instead. The output is</p>
+  <p class="eq"><b>output = clean guitar + clip( Drive × filtered guitar )</b></p>
+  <p>The clean part is never clipped. When you dig in, it gets louder on top of the clipped part, so the attack of each pick stroke still comes through. That is what keeps a crunchy chord articulate rather than a compressed wall.</p>
+  <figure>
+    <img src="../../assets/img/notes/od-curve-en.png" width="1500" height="660" alt="Output versus input level. The clipping-only curve flattens out at about 1.0 on the positive side and 1.4 on the negative side. The DjentForge overdrive curve follows it near zero but keeps rising with the input because the clean signal is added.">
+    <figcaption>Figure 1. Input-to-output curve at Drive 5, computed from the plugin's clipper. Clipping alone (dashed) goes flat; with the clean signal added (solid) the output keeps following how hard you play.</figcaption>
+  </figure>
+
+  <h2>2. Tight and Bite choose what gets clipped</h2>
+  <p>Before the clipper, the copy of the signal passes two filters:</p>
+  <ul>
+    <li><b>Tight</b> is a gentle high-pass (6&nbsp;dB per octave, 60 to 1000&nbsp;Hz, default 320&nbsp;Hz). Low strings hit hard produce a lot of low end, and clipped low end is what makes chords blurry. With the default setting the clipper receives about 10.5&nbsp;dB less at 100&nbsp;Hz than in the midrange. Because the clean signal is not filtered, the chord still keeps its body.</li>
+    <li><b>Bite</b> is a broad boost centered at 2.3&nbsp;kHz, 1.2&nbsp;dB per step (up to about +12&nbsp;dB at 10). It moves the clipping onto the pick attack and the edge of the tone instead of the low mids, which is the bright, cutting crunch common in Japanese pop and rock guitar.</li>
+  </ul>
+  <figure>
+    <img src="../../assets/img/notes/od-branch-en.png" width="1500" height="660" alt="Frequency response of the signal sent to the clipper with Tight at 320 Hz. All three curves fall toward the low end, reaching about minus 10.5 dB at 100 Hz. Bite 0 is flat through the midrange, Bite 5 peaks at about plus 5.6 dB and Bite 10 at about plus 11.6 dB near 2.3 kHz. All roll off above 5 kHz.">
+    <figcaption>Figure 2. What the clipper receives, with Tight at 320&nbsp;Hz and Bite at 0, 5 and 10.</figcaption>
+  </figure>
+
+  <h2>3. Asymmetric diodes, and no fizz</h2>
+  <p>The clipper is soft (it rounds off rather than cutting flat) and slightly asymmetric: the negative half clips 1.4 times later than the positive half, like one diode against two. A symmetric clipper produces almost only odd harmonics. The asymmetry adds even harmonics, heard as a bit of warmth. With a 220&nbsp;Hz test tone at a typical guitar DI level (Drive 5, Tone 6), the 2nd harmonic sits about 41&nbsp;dB below the fundamental. With symmetric clipping it is practically absent.</p>
+  <p>In front of the clipper, a gentle roll-off at 9&nbsp;kHz plays the role of the small capacitor in the op-amp's feedback loop. Very high frequencies are not driven into the clipper, so the crunch does not turn into a buzzing fizz.</p>
+
+  <h2>4. Drive, Tone and Level</h2>
+  <ul>
+    <li><b>Drive</b> sets the gain in front of the clipper, from 6&nbsp;dB (2×) at 0 to 40&nbsp;dB (100×) at 10. The default 5 is 23&nbsp;dB (about 14×).</li>
+    <li><b>Tone</b> is a gentle high cut that moves from 1.2&nbsp;kHz to 12&nbsp;kHz, plus a shelf above 2.5&nbsp;kHz of up to ±4&nbsp;dB. Low settings sound round, high settings glassy.</li>
+    <li><b>Level</b> runs from −12 to +12&nbsp;dB. The volume lost as Drive goes up is compensated, so 0&nbsp;dB plays at roughly the bypassed loudness with a typical guitar DI. Switching the pedal on and off is then a fair comparison.</li>
+  </ul>
+
+  <h2>5. Where it sits in the chain</h2>
+  <p>The overdrive comes first, in front of the Precision Boost and the amp. It runs at the plugin's oversampled rate, so the new harmonics it creates do not fold back down as aliasing. When the pedal is off it is not processed at all, so every amp sounds exactly the same as without it.</p>
+
+  <h2>How to use it</h2>
+  <ul>
+    <li><b>Bright crunch on its own</b>: Drive 5 to 6, Tight around 350&nbsp;Hz, Bite 6, into a low-gain amp. The <i>J-Pop Crunch</i> preset starts here.</li>
+    <li><b>Fast cutting</b>: lower Drive (around 3), more Tight (450&nbsp;Hz) and Bite 7, so muted strokes speak. See <i>J-Rock Cutting</i>.</li>
+    <li><b>Lead</b>: more Drive (7 to 8) into a moderately driven amp. <i>J-Rock Lead</i> uses Drive 7.5 and Tight 280&nbsp;Hz.</li>
+    <li><b>As a tight boost for high gain</b>: Drive low, Level up, Tight high. The amp receives less low end and more attack, the same idea as in step 3 of the <a class="u" href="../tight-djent-rhythm-tone/">tight djent rhythm tone guide</a>.</li>
+  </ul>
+  <p>Hear it: a short take through the J-Rock Lead preset with the overdrive on is on <a class="u" href="https://youtube.com/shorts/E-iyAjPjw0k" rel="noopener">YouTube</a>.</p>
+
+  <div class="cta">
+    <p>DjentForge is a free beta for Mac (AU, VST3, standalone) and Windows (VST3, standalone) through December 27, 2026. Send feedback through the form during the beta and you get a permanent license for the full version.</p>
+    <a class="btn btn-w" href="../../#download">Get the free beta</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>Djent and modern metal amp sim plugin</p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac and macOS are trademarks of Apple Inc. Windows is a trademark of Microsoft Corporation.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
