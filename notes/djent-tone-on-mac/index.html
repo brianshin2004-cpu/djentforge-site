@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Djent Tone on Mac: Logic Pro and GarageBand Amp Sim Setup | DjentForge</title>
+<meta name="description" content="How to get a djent tone on a Mac: install a free amp sim plugin, put it on a Logic Pro or GarageBand track, set the input and buffer, and pick a starting preset.">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Djent tone on Mac: Logic Pro and GarageBand setup">
+<meta property="og:description" content="How to get a djent tone on a Mac: install a free amp sim plugin, put it on a Logic Pro or GarageBand track, set the input and buffer, and pick a starting preset.">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/notes/djent-tone-on-mac/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/djent-tone-on-mac/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/djent-tone-on-mac/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/mac-djent-tone/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/mac-djent-tone/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/djent-tone-on-mac/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "en", "headline": "Djent tone on Mac: Logic Pro and GarageBand setup", "description": "How to get a djent tone on a Mac: install a free amp sim plugin, put it on a Logic Pro or GarageBand track, set the input and buffer, and pick a starting preset.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/notes/djent-tone-on-mac/", "about": ["djent tone", "Logic Pro", "GarageBand", "amp sim plugin", "Mac"]}
+</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css?v=3.9.1-7">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../#features">Features</a>
+      <a href="../../#sound">Sound</a>
+      <a href="../../notes/">Guides & notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../">DjentForge</a> / Guides</p>
+  <h1>Djent tone on Mac: Logic Pro and GarageBand setup</h1>
+  <p class="meta">December 20, 2026 · <a href="../../ko/notes/mac-djent-tone/" hreflang="ko">한국어</a> · <a href="../../ja/notes/mac-djent-tone/" hreflang="ja">日本語</a></p>
+
+  <div class="tldr">
+    <p><b>Short version</b></p>
+    <ul>
+      <li>Install the plugin, then add it to an audio track as an Audio Unit: <b>Audio Units → DjentForge → DjentForge</b>.</li>
+      <li>Record the guitar into the interface's instrument (Hi-Z) input with peaks around −12 to −6&nbsp;dBFS.</li>
+      <li>Use a small buffer (128 samples or less) while you play, a larger one when you mix.</li>
+      <li>Start from the <b>Modern Djent Rhythm</b> preset, or <b>Thall 8-String</b> on an 8-string.</li>
+    </ul>
+  </div>
+
+  <h2>1. Install</h2>
+  <p>The Mac installer puts three things on your system:</p>
+  <ul>
+    <li>the Audio Unit at <code>/Library/Audio/Plug-Ins/Components/DjentForge.component</code> (Logic Pro and GarageBand use this one)</li>
+    <li>the VST3 at <code>/Library/Audio/Plug-Ins/VST3/DjentForge.vst3</code> (for other DAWs)</li>
+    <li>a standalone app in <code>/Applications</code>, if you just want to play without a DAW</li>
+  </ul>
+  <p>It runs on macOS 11 or later, on Apple Silicon and Intel. If your DAW was open during the install, quit and reopen it so it scans the new plugin.</p>
+
+  <h2>2. Put it on a track</h2>
+  <p><b>Logic Pro:</b> create an audio track, set its input to the interface input your guitar is plugged into, and turn on input monitoring on the track. Click an empty Audio FX slot and choose <b>Audio Units → DjentForge → DjentForge</b>.</p>
+  <p><b>GarageBand:</b> create an audio track for a microphone or line input, open Smart Controls, and add the plugin in the Plug-ins area from <b>Audio Units → DjentForge</b>.</p>
+  <p>Put the amp sim first on the track, before any other effects. A DI with EQ or compression already in front of it changes how the gate and amp react.</p>
+
+  <h2>3. Input level and the right input</h2>
+  <p>Record dry and leave headroom: peaks around −12 to −6&nbsp;dBFS on the track are fine. A clipped DI sounds harsh through every amp sim and can't be fixed later.</p>
+  <p>If you hear the guitar on one side only, or not at all, it's usually a mono guitar on one side of a stereo input. Set <b>Input</b> in DjentForge's GLOBAL bar to <b>Auto</b> (the default since 3.9): it follows whichever input carries the guitar.</p>
+
+  <h2>4. Buffer size and CPU</h2>
+  <p>The delay you feel while playing comes mostly from the DAW's audio buffer. In Logic Pro, set the I/O buffer size in the audio settings to 128 samples or less while you record, and raise it for mixing.</p>
+  <p>If the CPU meter climbs, lower <b>Quality</b> in the GLOBAL bar from High 4x to Normal 2x or Eco 1x while tracking, and set it back up before you bounce.</p>
+
+  <h2>5. Pick a starting preset</h2>
+  <table>
+    <tr><th>Preset</th><th>Start here if</th></tr>
+    <tr><td>Modern Djent Rhythm</td><td>you play a 6- or 7-string and want a tight modern rhythm tone (the default patch)</td></tr>
+    <tr><td>Seven-String Chug</td><td>you want a looser, bigger low end on a 7-string</td></tr>
+    <tr><td>Thall 8-String</td><td>you play an 8- or 9-string (see the <a href="../8-9-string-guitar-tone/">8- and 9-string guide</a>)</td></tr>
+    <tr><td>Tight &amp; Dry (DI Monitor)</td><td>you want a dry, close sound to monitor while recording</td></tr>
+  </table>
+  <p>Then follow the <a href="../tight-djent-rhythm-tone/">tight djent rhythm tone checklist</a> for gate, boost, gain, cab and EQ.</p>
+
+  <h2>6. Before you bounce</h2>
+  <ul>
+    <li>Set Quality back to High if you lowered it.</li>
+    <li>Check the output meter: the plugin's output limiter should not be working on every note.</li>
+    <li>Compare against a mix you like at the same loudness. Louder always sounds better, so match levels first.</li>
+  </ul>
+
+  <h2>More guides</h2>
+  <ul>
+    <li><a href="../../notes/8-9-string-guitar-tone/">8- and 9-string guitar tone settings</a></li>
+    <li><a href="../../notes/djent-noise-gate-settings/">Djent noise gate settings</a></li>
+  </ul>
+
+  <div class="cta">
+    <p>DjentForge is a djent and modern metal amp sim plugin. The beta is free through December 27, 2026: AU, VST3 and standalone on Mac (Apple Silicon and Intel), VST3 and standalone on Windows 10/11. Send feedback during the beta and you get a permanent license.</p>
+    <a class="btn btn-w" href="../../#download">Get the free beta</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener" data-goatcounter-click="form-guide-mac-en">Beta sign-up · feedback</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>Djent and modern metal amp sim plugin</p>
+    <p class="small"><a href="../../">English</a> · <a href="../../ko/">한국어</a> · <a href="../../ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS, Logic Pro and GarageBand are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

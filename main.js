@@ -224,4 +224,15 @@
   }
 
   setLang(initial);
+
+  // ---- demo video: load the player only when clicked
+  $$('.yt[data-yt]').forEach((b) => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+    f.title = b.getAttribute('aria-label') || 'Demo video';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    b.replaceChildren(f);
+    b.style.cursor = 'default';
+  }, { once: true }));
 })();

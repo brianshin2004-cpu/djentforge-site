@@ -1,0 +1,609 @@
+#!/usr/bin/env python3
+"""Writes the short search-entry guide pages (3 topics x EN/KO/JA).
+
+Run after editing the text below:  python3 scripts/build-guides.py
+
+Every preset value quoted here comes from the plugin's factory presets
+(DjentForge Source/core/Presets.cpp) and parameter defaults (Source/core/Layout.cpp).
+"""
+import json
+import os
+
+here = os.path.dirname(os.path.abspath(__file__))
+root = os.path.dirname(here)
+U = 'https://brianshin2004-cpu.github.io/djentforge-site/'
+FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform'
+CSS_V = '3.9.1-7'
+DATE = '2026-12-20'
+LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" '
+        'stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" '
+        'stroke-width="2.6" stroke-linecap="round"/></svg>')
+
+# path of each topic in each language (relative to the site root)
+PATHS = {
+    'mac':  {'en': 'notes/djent-tone-on-mac/',          'ko': 'ko/notes/mac-djent-tone/',  'ja': 'ja/notes/mac-djent-tone/'},
+    'ers':  {'en': 'notes/8-9-string-guitar-tone/',     'ko': 'ko/notes/8-9-string-tone/', 'ja': 'ja/notes/8-9-string-tone/'},
+    'gate': {'en': 'notes/djent-noise-gate-settings/',  'ko': 'ko/notes/djent-noise-gate/', 'ja': 'ja/notes/djent-noise-gate/'},
+}
+
+UI = {
+    'en': {'home': '', 'nav': [('#features', 'Features'), ('#sound', 'Sound')], 'notes': ('notes/', 'Guides & notes'),
+           'dl': 'Download', 'crumb': 'Guides', 'date': 'December 20, 2026', 'tldr': 'Short version',
+           'cta': 'DjentForge is a djent and modern metal amp sim plugin. The beta is free through December 27, 2026: AU, VST3 and standalone on Mac (Apple Silicon and Intel), VST3 and standalone on Windows 10/11. Send feedback during the beta and you get a permanent license.',
+           'cta_dl': 'Get the free beta', 'cta_form': 'Beta sign-up · feedback', 'foot': 'Djent and modern metal amp sim plugin',
+           'related': 'More guides'},
+    'ko': {'home': 'ko/', 'nav': [('#features', '기능'), ('#sound', '사운드')], 'notes': ('notes/', 'Tech notes'),
+           'dl': '다운로드', 'crumb': '가이드', 'date': '2026년 12월 20일', 'tldr': '요약',
+           'cta': 'DjentForge는 젠트·모던 메탈용 기타 앰프 플러그인입니다. 2026년 12월 27일까지 무료 베타이고, Mac(AU · VST3 · 단독 실행, Apple Silicon · Intel)과 Windows 10/11(VST3 · 단독 실행)에서 쓸 수 있습니다. 기간 안에 피드백을 보내 주시면 영구 라이선스를 드립니다.',
+           'cta_dl': '무료 베타 받기', 'cta_form': '베타 신청 · 피드백', 'foot': '젠트·모던 메탈용 기타 앰프 플러그인',
+           'related': '다른 가이드'},
+    'ja': {'home': 'ja/', 'nav': [], 'notes': ('notes/', 'Tech notes'),
+           'dl': 'ダウンロード', 'crumb': '音作りガイド', 'date': '2026年12月20日', 'tldr': '要点',
+           'cta': 'DjentForgeはジェント／モダンメタル用のギターアンプシミュレーター プラグインです。2026年12月27日まで無料ベータで、Mac（AU · VST3 · スタンドアロン、Apple Silicon · Intel）とWindows 10/11（VST3 · スタンドアロン）で使えます。期間中にフィードバックを送ってくれた方には永久ライセンスを差し上げます。',
+           'cta_dl': '無料ベータをダウンロード', 'cta_form': 'ベータ申し込み・フィードバック', 'foot': 'ジェント／モダンメタル用ギターアンプシミュレーター',
+           'related': 'ほかのガイド'},
+}
+
+# ---------------------------------------------------------------- page text
+P = {}
+
+P[('mac', 'en')] = dict(
+    title='Djent Tone on Mac: Logic Pro and GarageBand Amp Sim Setup | DjentForge',
+    desc='How to get a djent tone on a Mac: install a free amp sim plugin, put it on a Logic Pro or GarageBand track, set the input and buffer, and pick a starting preset.',
+    h1='Djent tone on Mac: Logic Pro and GarageBand setup',
+    about=['djent tone', 'Logic Pro', 'GarageBand', 'amp sim plugin', 'Mac'],
+    tldr=['Install the plugin, then add it to an audio track as an Audio Unit: <b>Audio Units → DjentForge → DjentForge</b>.',
+          'Record the guitar into the interface\'s instrument (Hi-Z) input with peaks around −12 to −6&nbsp;dBFS.',
+          'Use a small buffer (128 samples or less) while you play, a larger one when you mix.',
+          'Start from the <b>Modern Djent Rhythm</b> preset, or <b>Thall 8-String</b> on an 8-string.'],
+    body='''
+  <h2>1. Install</h2>
+  <p>The Mac installer puts three things on your system:</p>
+  <ul>
+    <li>the Audio Unit at <code>/Library/Audio/Plug-Ins/Components/DjentForge.component</code> (Logic Pro and GarageBand use this one)</li>
+    <li>the VST3 at <code>/Library/Audio/Plug-Ins/VST3/DjentForge.vst3</code> (for other DAWs)</li>
+    <li>a standalone app in <code>/Applications</code>, if you just want to play without a DAW</li>
+  </ul>
+  <p>It runs on macOS 11 or later, on Apple Silicon and Intel. If your DAW was open during the install, quit and reopen it so it scans the new plugin.</p>
+
+  <h2>2. Put it on a track</h2>
+  <p><b>Logic Pro:</b> create an audio track, set its input to the interface input your guitar is plugged into, and turn on input monitoring on the track. Click an empty Audio FX slot and choose <b>Audio Units → DjentForge → DjentForge</b>.</p>
+  <p><b>GarageBand:</b> create an audio track for a microphone or line input, open Smart Controls, and add the plugin in the Plug-ins area from <b>Audio Units → DjentForge</b>.</p>
+  <p>Put the amp sim first on the track, before any other effects. A DI with EQ or compression already in front of it changes how the gate and amp react.</p>
+
+  <h2>3. Input level and the right input</h2>
+  <p>Record dry and leave headroom: peaks around −12 to −6&nbsp;dBFS on the track are fine. A clipped DI sounds harsh through every amp sim and can't be fixed later.</p>
+  <p>If you hear the guitar on one side only, or not at all, it's usually a mono guitar on one side of a stereo input. Set <b>Input</b> in DjentForge's GLOBAL bar to <b>Auto</b> (the default since 3.9): it follows whichever input carries the guitar.</p>
+
+  <h2>4. Buffer size and CPU</h2>
+  <p>The delay you feel while playing comes mostly from the DAW's audio buffer. In Logic Pro, set the I/O buffer size in the audio settings to 128 samples or less while you record, and raise it for mixing.</p>
+  <p>If the CPU meter climbs, lower <b>Quality</b> in the GLOBAL bar from High 4x to Normal 2x or Eco 1x while tracking, and set it back up before you bounce.</p>
+
+  <h2>5. Pick a starting preset</h2>
+  <table>
+    <tr><th>Preset</th><th>Start here if</th></tr>
+    <tr><td>Modern Djent Rhythm</td><td>you play a 6- or 7-string and want a tight modern rhythm tone (the default patch)</td></tr>
+    <tr><td>Seven-String Chug</td><td>you want a looser, bigger low end on a 7-string</td></tr>
+    <tr><td>Thall 8-String</td><td>you play an 8- or 9-string (see the <a href="../8-9-string-guitar-tone/">8- and 9-string guide</a>)</td></tr>
+    <tr><td>Tight &amp; Dry (DI Monitor)</td><td>you want a dry, close sound to monitor while recording</td></tr>
+  </table>
+  <p>Then follow the <a href="../tight-djent-rhythm-tone/">tight djent rhythm tone checklist</a> for gate, boost, gain, cab and EQ.</p>
+
+  <h2>6. Before you bounce</h2>
+  <ul>
+    <li>Set Quality back to High if you lowered it.</li>
+    <li>Check the output meter: the plugin's output limiter should not be working on every note.</li>
+    <li>Compare against a mix you like at the same loudness. Louder always sounds better, so match levels first.</li>
+  </ul>
+''')
+
+P[('mac', 'ko')] = dict(
+    title='맥에서 젠트 톤 만들기: 로직·개러지밴드 앰프 플러그인 세팅 | DjentForge',
+    desc='맥에서 젠트 톤을 만드는 순서. 무료 앰프 플러그인 설치, 로직 프로·개러지밴드 트랙에 넣기, 입력 레벨과 버퍼 설정, 시작 프리셋 고르기까지 정리했습니다.',
+    h1='맥에서 젠트 톤 만들기: 로직 프로·개러지밴드 세팅',
+    about=['젠트 톤', '로직 프로', '개러지밴드', '기타 앰프 플러그인', '맥'],
+    tldr=['설치한 뒤 오디오 트랙에 Audio Unit으로 넣습니다: <b>Audio Units → DjentForge → DjentForge</b>.',
+          '기타는 인터페이스의 악기(Hi-Z) 입력으로, 피크가 −12 ~ −6&nbsp;dBFS 정도가 되게 녹음합니다.',
+          '연주할 때는 버퍼를 128샘플 이하로, 믹스할 때는 크게 둡니다.',
+          '6·7현은 <b>Modern Djent Rhythm</b>, 8현은 <b>Thall 8-String</b> 프리셋에서 시작하세요.'],
+    body='''
+  <h2>1. 설치</h2>
+  <p>맥 설치 파일은 세 가지를 설치합니다.</p>
+  <ul>
+    <li>Audio Unit: <code>/Library/Audio/Plug-Ins/Components/DjentForge.component</code> (로직 프로와 개러지밴드는 이걸 씁니다)</li>
+    <li>VST3: <code>/Library/Audio/Plug-Ins/VST3/DjentForge.vst3</code> (다른 DAW용)</li>
+    <li>단독 실행 앱: <code>/Applications</code> (DAW 없이 연주만 할 때)</li>
+  </ul>
+  <p>macOS 11 이상, Apple Silicon과 Intel에서 돌아갑니다. 설치하는 동안 DAW가 켜져 있었다면 껐다가 다시 열어야 새 플러그인을 찾습니다.</p>
+
+  <h2>2. 트랙에 넣기</h2>
+  <p><b>로직 프로:</b> 오디오 트랙을 만들고, 입력을 기타가 꽂힌 인터페이스 입력으로 고른 뒤 트랙의 입력 모니터링을 켭니다. 비어 있는 Audio FX 슬롯을 누르고 <b>Audio Units → DjentForge → DjentForge</b>를 고릅니다.</p>
+  <p><b>개러지밴드:</b> 마이크·라인 입력용 오디오 트랙을 만들고, 스마트 컨트롤의 플러그인 영역에서 <b>Audio Units → DjentForge</b>를 넣습니다.</p>
+  <p>앰프 플러그인은 트랙의 맨 앞에 둡니다. 앞에 EQ나 컴프레서가 있으면 게이트와 앰프가 반응하는 방식이 달라집니다.</p>
+
+  <h2>3. 입력 레벨과 입력 선택</h2>
+  <p>이펙트 없이 녹음하고 여유를 남기세요. 트랙에서 피크가 −12 ~ −6&nbsp;dBFS면 충분합니다. 찢어진(클리핑된) DI는 어떤 앰프 시뮬을 써도 거칠게 들리고 나중에 고칠 수 없습니다.</p>
+  <p>기타 소리가 한쪽에서만 나거나 안 나면, 보통 모노 기타가 스테레오 입력의 한쪽에만 들어온 경우입니다. DjentForge 하단 GLOBAL의 <b>Input</b>을 <b>Auto</b>(3.9부터 기본값)로 두면 기타가 들어오는 입력을 따라갑니다.</p>
+
+  <h2>4. 버퍼와 CPU</h2>
+  <p>연주할 때 느끼는 지연은 대부분 DAW의 오디오 버퍼에서 생깁니다. 로직 프로에서는 오디오 설정의 I/O 버퍼 크기를 녹음할 때 128샘플 이하로, 믹스할 때는 크게 두세요.</p>
+  <p>CPU가 높게 올라가면 GLOBAL의 <b>Quality</b>를 High 4x에서 Normal 2x나 Eco 1x로 낮춰 녹음하고, 바운스 전에 다시 올리면 됩니다.</p>
+
+  <h2>5. 시작 프리셋 고르기</h2>
+  <table>
+    <tr><th>프리셋</th><th>이럴 때</th></tr>
+    <tr><td>Modern Djent Rhythm</td><td>6·7현으로 타이트한 모던 리듬 톤을 원할 때 (기본 패치)</td></tr>
+    <tr><td>Seven-String Chug</td><td>7현에서 저음을 조금 더 크고 풍성하게</td></tr>
+    <tr><td>Thall 8-String</td><td>8현·9현을 칠 때 (<a href="../8-9-string-tone/">8현·9현 톤 세팅</a> 참고)</td></tr>
+    <tr><td>Tight &amp; Dry (DI Monitor)</td><td>녹음하면서 모니터할 건조하고 가까운 소리</td></tr>
+  </table>
+  <p>그다음 <a href="../djent-tone-guide/">젠트 톤 7단계 체크리스트</a>대로 게이트, 부스트, 게인, 캐비닛, EQ를 맞추세요.</p>
+
+  <h2>6. 바운스 전에</h2>
+  <ul>
+    <li>Quality를 낮췄다면 High로 되돌립니다.</li>
+    <li>출력 미터를 봅니다. 플러그인의 출력 리미터가 매 음마다 걸리고 있으면 안 됩니다.</li>
+    <li>좋아하는 믹스와 같은 크기로 맞춰 비교합니다. 소리가 크면 무조건 좋게 들리니 레벨부터 맞추세요.</li>
+  </ul>
+''')
+
+P[('mac', 'ja')] = dict(
+    title='Macでジェントの音作り：Logic Pro・GarageBandのアンプシミュ設定 | DjentForge',
+    desc='Macでジェントのトーンを作る手順。無料アンプシミュ プラグインのインストール、Logic Pro・GarageBandのトラックへの挿し方、入力レベルとバッファ、最初のプリセット選びまで。',
+    h1='Macでジェントの音作り：Logic Pro・GarageBandの設定',
+    about=['ジェント 音作り', 'Logic Pro', 'GarageBand', 'アンプシミュレーター', 'Mac'],
+    tldr=['インストール後、オーディオトラックにAudio Unitとして挿します：<b>Audio Units → DjentForge → DjentForge</b>。',
+          'ギターはインターフェースの楽器（Hi-Z）入力へ。ピークが−12〜−6&nbsp;dBFSくらいになるように録ります。',
+          '弾くときはバッファを128サンプル以下、ミックスでは大きめに。',
+          '6・7弦は<b>Modern Djent Rhythm</b>、8弦は<b>Thall 8-String</b>から始めましょう。'],
+    body='''
+  <h2>1. インストール</h2>
+  <p>Mac用インストーラーは次の3つを入れます。</p>
+  <ul>
+    <li>Audio Unit：<code>/Library/Audio/Plug-Ins/Components/DjentForge.component</code>（Logic ProとGarageBandはこれを使います）</li>
+    <li>VST3：<code>/Library/Audio/Plug-Ins/VST3/DjentForge.vst3</code>（ほかのDAW用）</li>
+    <li>スタンドアロンアプリ：<code>/Applications</code>（DAWなしで弾くとき）</li>
+  </ul>
+  <p>macOS 11以降、Apple SiliconとIntelで動きます。インストール中にDAWを開いていた場合は、一度終了して開き直すと新しいプラグインが読み込まれます。</p>
+
+  <h2>2. トラックに挿す</h2>
+  <p><b>Logic Pro：</b>オーディオトラックを作り、入力をギターをつないだインターフェースの入力にして、トラックの入力モニタリングをオンにします。空いているAudio FXスロットをクリックし、<b>Audio Units → DjentForge → DjentForge</b>を選びます。</p>
+  <p><b>GarageBand：</b>マイク／ライン入力用のオーディオトラックを作り、スマートコントロールのプラグイン欄で<b>Audio Units → DjentForge</b>を追加します。</p>
+  <p>アンプシミュはトラックの一番最初に置きます。前にEQやコンプがあると、ゲートとアンプの反応が変わります。</p>
+
+  <h2>3. 入力レベルと入力の選択</h2>
+  <p>エフェクトなしで、余裕を残して録りましょう。トラック上でピークが−12〜−6&nbsp;dBFSなら十分です。クリップしたDIはどのアンプシミュでも荒く聞こえ、あとから直せません。</p>
+  <p>片側からしか音が出ない、または音が出ないときは、モノラルのギターがステレオ入力の片側だけに入っていることがほとんどです。DjentForge下部のGLOBALにある<b>Input</b>を<b>Auto</b>（3.9からの初期値）にすると、ギターが入っている入力に自動で合わせます。</p>
+
+  <h2>4. バッファとCPU</h2>
+  <p>弾いていて感じる遅れは、ほとんどがDAWのオーディオバッファから来ます。Logic Proではオーディオ設定のI/Oバッファサイズを、録音中は128サンプル以下、ミックスでは大きめにしましょう。</p>
+  <p>CPUが高いときは、GLOBALの<b>Quality</b>をHigh 4xからNormal 2xかEco 1xに下げて録り、バウンス前に戻します。</p>
+
+  <h2>5. 最初のプリセット</h2>
+  <table>
+    <tr><th>プリセット</th><th>こんなとき</th></tr>
+    <tr><td>Modern Djent Rhythm</td><td>6・7弦でタイトなモダンのリズムトーン（初期パッチ）</td></tr>
+    <tr><td>Seven-String Chug</td><td>7弦で低音を少し大きく太く</td></tr>
+    <tr><td>Thall 8-String</td><td>8弦・9弦を弾くとき（<a href="../8-9-string-tone/">8弦・9弦の音作り</a>を参照）</td></tr>
+    <tr><td>Tight &amp; Dry (DI Monitor)</td><td>録音中にモニターする乾いた近い音</td></tr>
+  </table>
+  <p>そのあとは<a href="../djent-tone-guide/">ジェントの音作り7ステップ</a>の順で、ゲート、ブースト、ゲイン、キャビ、EQを合わせます。</p>
+
+  <h2>6. バウンスの前に</h2>
+  <ul>
+    <li>Qualityを下げていたらHighに戻します。</li>
+    <li>出力メーターを確認します。プラグインの出力リミッターが毎回かかっているのはよくありません。</li>
+    <li>好きなミックスと同じ音量にそろえて比べます。大きい音は必ず良く聞こえるので、まず音量を合わせましょう。</li>
+  </ul>
+''')
+
+THALL_ROWS = [
+    # (control, factory default, Thall 8-String)
+    ('Boost Tight', '450 Hz', '650 Hz'),
+    ('Boost Mid Hump', '5.0 dB', '6.0 dB'),
+    ('Gain', '6.5', '7.6'),
+    ('Gain Stages', '3 Stage', '4 Stage'),
+    ('Tight (amp)', '110 Hz', '140 Hz'),
+    ('Bass', '5.0', '4.2'),
+    ('Mid', '6.0', '7.0'),
+    ('Mid Freq', '700 Hz', '850 Hz'),
+    ('Treble', '6.0', '5.5'),
+    ('Resonance / Freq', '6.0 / 85 Hz', '6.5 / 70 Hz'),
+    ('Gate Threshold', '−58 dB', '−52 dB'),
+    ('Gate Release', '45 ms', '30 ms'),
+    ('Gate Key HPF', '90 Hz', '70 Hz'),
+    ('EQ Low Cut', '40 Hz', '45 Hz'),
+    ('EQ 63 / 500 / 2k', '0 / 0 / 0 dB', '−2 / −2.5 / +1.5 dB'),
+    ('Cab Thump / Freq', '5.5 dB / 95 Hz', '5.0 dB / 80 Hz'),
+]
+
+
+def thall_table(h):
+    rows = ''.join('<tr><td>%s</td><td class="n">%s</td><td class="n">%s</td></tr>' % r for r in THALL_ROWS)
+    return '<div class="tbl"><table>\n    <tr><th>%s</th><th>%s</th><th>Thall 8-String</th></tr>\n    %s\n  </table></div>' % (h[0], h[1], rows)
+
+
+P[('ers', 'en')] = dict(
+    title='8-String and 9-String Guitar Tone Settings for Djent | DjentForge',
+    desc='Keep the low strings of an 8- or 9-string tight: boost Tight, amp Tight, gate key filter, low cut and mids, with the real settings of a free djent preset.',
+    h1='8- and 9-string guitar tone settings',
+    about=['8 string guitar tone', '9 string guitar', 'djent tone', 'extended range guitar', 'amp sim plugin'],
+    tldr=['The low F♯ of an 8-string is about 46&nbsp;Hz, the low C♯ of a 9-string about 35&nbsp;Hz. Distorted at full level, notes that low turn to mud.',
+          'Cut low end <i>before</i> the amp (boost Tight, amp Tight) instead of turning the bass down after it.',
+          'Let the gate hear the low string (a lower key filter), and keep the low cut under the lowest note.',
+          'The <b>Thall 8-String</b> preset does all of this. Its exact values are in the table below.'],
+    body='''
+  <h2>Why low strings get muddy</h2>
+  <p>Distortion doesn't just add harmonics to each note. It also mixes notes and low-end energy together, and the lower and louder the input, the more the result smears. On a 6-string the low E is about 82&nbsp;Hz. An 8-string's low F♯ is about 46&nbsp;Hz and a 9-string's low C♯ about 35&nbsp;Hz, so far more of the signal hitting the amp is sub-bass.</p>
+  <p>That's why "less bass on the amp" rarely fixes it: the mud is already made. The fix is to send less low end <i>into</i> the gain.</p>
+
+  <h2>1. Tighten before the amp</h2>
+  <ul>
+    <li><b>Boost Tight</b> (Precision Boost) cuts the low end that goes into the amp. Thall 8-String sets it to 650&nbsp;Hz, up from 450&nbsp;Hz.</li>
+    <li><b>Tight</b> on the amp does the same inside the preamp: 140&nbsp;Hz instead of 110&nbsp;Hz.</li>
+    <li>Raise these until the low notes stop flubbing on fast palm mutes, then stop. Too far and the riff loses weight.</li>
+  </ul>
+
+  <h2>2. Put the weight back after the gain</h2>
+  <p>The low end you cut before the amp comes back after it, where it no longer muddies the distortion: Resonance in the power amp (Thall: 6.5 at 70&nbsp;Hz) and Cab Thump (5.0&nbsp;dB at 80&nbsp;Hz). Both are tuned lower than the defaults to suit the lower strings.</p>
+
+  <h2>3. Mids: where the note lives</h2>
+  <p>On a low string you hear the pitch mostly from its upper harmonics. Thall 8-String raises Mid to 7.0 and moves Mid Freq up to 850&nbsp;Hz, and cuts 2.5&nbsp;dB at 500&nbsp;Hz on the EQ to keep the low mids from building up.</p>
+  <p>A variation used on a slower, heavier riff: starting from Thall 8-String, Gain down to 5.1, Bass 8.1, Mid 8.6, Mid Freq down to 500&nbsp;Hz, Treble 4.1 and Boost Tone 4.3. Less gain and more low mids, with the tightening before the amp left as it was.</p>
+
+  <h2>4. Gate: let it hear the low string</h2>
+  <p>The gate listens through its own key filter. Thall 8-String lowers <b>Gate Key HPF</b> to 70&nbsp;Hz so the gate hears more of a low note and doesn't close on a held chug. It also uses a higher threshold (−52&nbsp;dB) and a shorter release (30&nbsp;ms) for hard stops. More in the <a href="../djent-noise-gate-settings/">noise gate guide</a>.</p>
+
+  <h2>5. Low cut: under the lowest note</h2>
+  <p>Thall 8-String's EQ Low Cut sits at 45&nbsp;Hz, just under an 8-string's low F♯ (about 46&nbsp;Hz). On a 9-string tuned to low C♯ (about 35&nbsp;Hz), try lowering it to around 30&nbsp;Hz, or leave it and let the bass guitar carry that octave in the mix.</p>
+
+  <h2>6. Tune it</h2>
+  <p>The built-in tuner reads down to a 9-string's low C♯1 (about 34.6&nbsp;Hz). A slightly flat low string sounds like mud even with perfect settings.</p>
+
+  <h2>The Thall 8-String preset, value by value</h2>
+  @@THALL@@
+  <p>Everything not listed is the factory default.</p>
+''')
+
+P[('ers', 'ko')] = dict(
+    title='8현·9현 기타 톤 세팅: 저음이 뭉개지지 않게 (젠트) | DjentForge',
+    desc='8현·9현 기타의 저음을 타이트하게 잡는 세팅. 부스트 Tight, 앰프 Tight, 게이트 키 필터, 로우 컷, 미드를 무료 젠트 프리셋의 실제 값과 함께 정리했습니다.',
+    h1='8현·9현 기타 톤 세팅: 저음이 뭉개지지 않게',
+    about=['8현 기타 톤', '9현 기타', '젠트 톤', '확장음역 기타', '기타 앰프 플러그인'],
+    tldr=['8현의 가장 낮은 F♯은 약 46&nbsp;Hz, 9현의 C♯은 약 35&nbsp;Hz입니다. 이렇게 낮은 음을 크게 찌그러뜨리면 뭉개집니다.',
+          '앰프 뒤에서 베이스를 줄이기보다, 앰프 <i>앞에서</i> 저음을 자르세요 (부스트 Tight, 앰프 Tight).',
+          '게이트가 낮은 줄을 잘 듣게 키 필터를 낮추고, 로우 컷은 가장 낮은 음보다 아래에 둡니다.',
+          '<b>Thall 8-String</b> 프리셋이 이걸 다 해 둔 세팅입니다. 정확한 값은 아래 표에 있습니다.'],
+    body='''
+  <h2>낮은 줄이 뭉개지는 이유</h2>
+  <p>디스토션은 음마다 배음을 더할 뿐 아니라 여러 음과 저음 에너지를 서로 섞습니다. 입력이 낮고 클수록 결과가 더 번집니다. 6현의 가장 낮은 E는 약 82&nbsp;Hz인데, 8현의 F♯은 약 46&nbsp;Hz, 9현의 C♯은 약 35&nbsp;Hz라서 앰프에 들어가는 신호 중 초저역이 훨씬 많습니다.</p>
+  <p>그래서 "앰프 베이스를 줄이기"로는 잘 안 고쳐집니다. 뭉개짐은 이미 만들어졌기 때문입니다. 게인 <i>앞으로</i> 들어가는 저음을 줄여야 합니다.</p>
+
+  <h2>1. 앰프 앞에서 조이기</h2>
+  <ul>
+    <li><b>Boost Tight</b>(프리시전 부스트)는 앰프로 들어가는 소리의 저음을 깎습니다. Thall 8-String은 기본 450&nbsp;Hz에서 650&nbsp;Hz로 올렸습니다.</li>
+    <li>앰프의 <b>Tight</b>도 프리앰프 안에서 같은 일을 합니다: 110&nbsp;Hz 대신 140&nbsp;Hz.</li>
+    <li>빠른 팜뮤트에서 낮은 음이 퍼지지 않을 때까지만 올리세요. 너무 올리면 리프가 가벼워집니다.</li>
+  </ul>
+
+  <h2>2. 무게감은 게인 뒤에서 되돌리기</h2>
+  <p>앰프 앞에서 자른 저음은 디스토션을 흐리지 않는 앰프 뒤에서 되돌립니다. 파워 앰프의 Resonance(Thall: 70&nbsp;Hz에서 6.5)와 Cab Thump(80&nbsp;Hz에서 5.0&nbsp;dB)입니다. 둘 다 낮은 줄에 맞게 기본값보다 낮은 주파수에 맞췄습니다.</p>
+
+  <h2>3. 미드: 음이 들리는 곳</h2>
+  <p>낮은 줄은 음정을 주로 위쪽 배음으로 듣습니다. Thall 8-String은 Mid를 7.0으로 올리고 Mid Freq를 850&nbsp;Hz로 옮겼고, EQ에서 500&nbsp;Hz를 2.5&nbsp;dB 깎아 중저역이 쌓이지 않게 했습니다.</p>
+  <p>느리고 무거운 리프에 쓴 변형도 있습니다. Thall 8-String에서 Gain을 5.1로 내리고, Bass 8.1, Mid 8.6, Mid Freq를 500&nbsp;Hz로 내리고, Treble 4.1, Boost Tone 4.3. 게인은 줄이고 중저역은 늘리되, 앰프 앞에서 조이는 세팅은 그대로 뒀습니다.</p>
+
+  <h2>4. 게이트: 낮은 줄을 듣게</h2>
+  <p>게이트는 자기 키 필터를 거친 소리를 듣고 열고 닫습니다. Thall 8-String은 <b>Gate Key HPF</b>를 70&nbsp;Hz로 낮춰서 게이트가 낮은 음을 더 잘 듣고, 길게 누르는 처그에서 닫히지 않게 했습니다. 끊어 치는 리프를 위해 스레시홀드는 높게(−52&nbsp;dB), 릴리즈는 짧게(30&nbsp;ms) 했습니다. 자세한 건 <a href="../djent-noise-gate/">노이즈 게이트 세팅</a>에 있습니다.</p>
+
+  <h2>5. 로우 컷: 가장 낮은 음보다 아래</h2>
+  <p>Thall 8-String의 EQ Low Cut은 45&nbsp;Hz로, 8현의 F♯(약 46&nbsp;Hz) 바로 아래입니다. 낮은 C♯(약 35&nbsp;Hz)으로 맞춘 9현이라면 30&nbsp;Hz 정도로 내려 보거나, 그대로 두고 그 옥타브는 믹스에서 베이스 기타에 맡기세요.</p>
+
+  <h2>6. 튜닝부터</h2>
+  <p>내장 튜너는 9현의 C♯1(약 34.6&nbsp;Hz)까지 읽습니다. 낮은 줄이 조금만 낮아도 세팅과 상관없이 뭉개져 들립니다.</p>
+
+  <h2>Thall 8-String 프리셋 값 전체</h2>
+  @@THALL@@
+  <p>표에 없는 값은 모두 기본값입니다.</p>
+''')
+
+P[('ers', 'ja')] = dict(
+    title='8弦・9弦ギターの音作り：低音をタイトにする設定（ジェント） | DjentForge',
+    desc='8弦・9弦ギターの低音をタイトにする設定。ブーストのTight、アンプのTight、ゲートのキーフィルター、ローカット、ミッドを、無料ジェント プリセットの実際の値と一緒に解説します。',
+    h1='8弦・9弦ギターの音作り：低音がつぶれない設定',
+    about=['8弦ギター 音作り', '9弦ギター', 'ジェント', '多弦ギター', 'アンプシミュレーター'],
+    tldr=['8弦のいちばん低いF♯は約46&nbsp;Hz、9弦のC♯は約35&nbsp;Hz。これほど低い音を大きく歪ませるとつぶれます。',
+          'アンプの後ろでベースを下げるより、アンプの<i>前で</i>低音を削ります（ブーストTight、アンプTight）。',
+          'ゲートが低い弦をよく聞けるようにキーフィルターを下げ、ローカットは最低音より下に置きます。',
+          '<b>Thall 8-String</b>プリセットがこれを全部やっています。正確な値は下の表にあります。'],
+    body='''
+  <h2>低い弦がつぶれる理由</h2>
+  <p>歪みは音ごとに倍音を足すだけでなく、複数の音や低音のエネルギーを混ぜ合わせます。入力が低く大きいほど、にじみます。6弦の最低音Eは約82&nbsp;Hzですが、8弦のF♯は約46&nbsp;Hz、9弦のC♯は約35&nbsp;Hzなので、アンプに入る信号のうち超低域がずっと多くなります。</p>
+  <p>だから「アンプのベースを下げる」ではあまり直りません。つぶれはもう起きているからです。ゲインの<i>前に</i>入る低音を減らします。</p>
+
+  <h2>1. アンプの前で締める</h2>
+  <ul>
+    <li><b>Boost Tight</b>（プレシジョン・ブースト）はアンプに入る音の低域を削ります。Thall 8-Stringは初期値450&nbsp;Hzから650&nbsp;Hzに上げています。</li>
+    <li>アンプの<b>Tight</b>もプリアンプの中で同じ働きをします：110&nbsp;Hzではなく140&nbsp;Hz。</li>
+    <li>速いブリッジミュートで低い音がぼやけなくなるところまで上げたら止めます。上げすぎるとリフが軽くなります。</li>
+  </ul>
+
+  <h2>2. 重さはゲインの後ろで戻す</h2>
+  <p>アンプの前で削った低音は、歪みを濁さないアンプの後ろで戻します。パワーアンプのResonance（Thall：70&nbsp;Hzで6.5）とCab Thump（80&nbsp;Hzで5.0&nbsp;dB）です。どちらも低い弦に合わせて初期値より低い周波数にしています。</p>
+
+  <h2>3. ミッド：音程が聞こえるところ</h2>
+  <p>低い弦の音程は、おもに上の倍音で聞こえます。Thall 8-StringはMidを7.0に上げてMid Freqを850&nbsp;Hzに移し、EQで500&nbsp;Hzを2.5&nbsp;dB削って中低域がたまらないようにしています。</p>
+  <p>遅く重いリフで使った変化形もあります。Thall 8-StringからGainを5.1に下げ、Bass 8.1、Mid 8.6、Mid Freqを500&nbsp;Hzに下げ、Treble 4.1、Boost Tone 4.3。ゲインを減らして中低域を増やし、アンプの前で締める設定はそのままです。</p>
+
+  <h2>4. ゲート：低い弦を聞かせる</h2>
+  <p>ゲートは自分のキーフィルターを通した音を聞いて開閉します。Thall 8-Stringは<b>Gate Key HPF</b>を70&nbsp;Hzに下げ、ゲートが低い音をよく聞けるようにして、伸ばした刻みの途中で閉じないようにしています。止めの多いリフ向けに、スレッショルドは高め（−52&nbsp;dB）、リリースは短め（30&nbsp;ms）です。詳しくは<a href="../djent-noise-gate/">ノイズゲート設定</a>へ。</p>
+
+  <h2>5. ローカット：最低音より下に</h2>
+  <p>Thall 8-StringのEQ Low Cutは45&nbsp;Hzで、8弦のF♯（約46&nbsp;Hz）のすぐ下です。低いC♯（約35&nbsp;Hz）に合わせた9弦なら、30&nbsp;Hzくらいまで下げてみるか、そのままにしてそのオクターブはミックスでベースに任せましょう。</p>
+
+  <h2>6. まずチューニング</h2>
+  <p>内蔵チューナーは9弦のC♯1（約34.6&nbsp;Hz）まで読めます。低い弦が少し低いだけで、設定に関係なくつぶれて聞こえます。</p>
+
+  <h2>Thall 8-Stringプリセットの値</h2>
+  @@THALL@@
+  <p>表にない値はすべて初期値です。</p>
+''')
+
+GATE_ROWS = [
+    # (control, range, default, what it does) per language is in the text; values here
+    ('Threshold', '−96 … 0 dB', '−58 dB'),
+    ('Attack', '0.05 … 20 ms', '0.3 ms'),
+    ('Hold', '0 … 250 ms', '12 ms'),
+    ('Release', '1 … 600 ms', '45 ms'),
+    ('Range', '−100 … 0 dB', '−90 dB'),
+    ('Key HPF', '20 … 1000 Hz', '90 Hz'),
+    ('Post Amp', 'On / Off', 'On'),
+]
+GATE_PRESETS = [
+    ('Modern Djent Rhythm', '−58 dB', '45 ms', '90 Hz'),
+    ('Thall 8-String', '−52 dB', '30 ms', '70 Hz'),
+    ('Seven-String Chug', '−60 dB', '45 ms', '90 Hz'),
+    ('Tight &amp; Dry (DI Monitor)', '−58 dB', '20 ms (Hold 5 ms)', '90 Hz'),
+    ('Glass Lead', '−66 dB', '120 ms', '90 Hz'),
+]
+
+
+def gate_tables(h1, h2):
+    a = ''.join('<tr><td>%s</td><td class="n">%s</td><td class="n">%s</td></tr>' % r for r in GATE_ROWS)
+    b = ''.join('<tr><td>%s</td><td class="n">%s</td><td class="n">%s</td><td class="n">%s</td></tr>' % r for r in GATE_PRESETS)
+    return ('<div class="tbl"><table>\n    <tr><th>%s</th><th>%s</th><th>%s</th></tr>\n    %s\n  </table></div>' % (h1[0], h1[1], h1[2], a),
+            '<div class="tbl"><table>\n    <tr><th>%s</th><th>Threshold</th><th>Release</th><th>Key HPF</th></tr>\n    %s\n  </table></div>' % (h2, b))
+
+
+P[('gate', 'en')] = dict(
+    title='Djent Noise Gate Settings: Threshold, Release and Key Filter | DjentForge',
+    desc='How to set a noise gate for djent and stop-start metal riffs: threshold, hold, release, range and key filter, step by step, with the gate values of real presets.',
+    h1='Djent noise gate settings',
+    about=['djent noise gate', 'noise gate settings', 'metal guitar', 'amp sim plugin'],
+    tldr=['In djent the silence between chugs is part of the riff, so the gate matters as much as the amp.',
+          'Gate the clean DI <i>before</i> the gain, and apply the same gate again after the amp so its hiss stops too.',
+          'Set the threshold with the guitar silent, then check it against a held note. Short release for stops, longer for leads.',
+          'A start: threshold −58&nbsp;dB, release 45&nbsp;ms (DjentForge\'s defaults). Hard stops: −52&nbsp;dB and 30&nbsp;ms.'],
+    body='''
+  <h2>Where the gate goes</h2>
+  <p>High gain raises the noise along with the guitar. A gate placed after the distortion has to tell a quiet note tail from loud hiss, which is hard. A gate placed before it hears the clean DI, where the gap between playing and silence is much clearer.</p>
+  <p>DjentForge's gate listens to the clean DI and applies the same opening and closing before the amp and, with <b>Post Amp</b> on (the default), again after the amp. That's the usual djent setup: a gate keyed from the DI.</p>
+
+  <h2>1. Threshold</h2>
+  <ol>
+    <li>Hold the strings still and turn the threshold up until the hiss between notes disappears.</li>
+    <li>Play a sustained note or chord and let it ring. If the gate chops the end off, turn the threshold back down a few dB.</li>
+    <li>Play your fastest palm-muted part. Every hit should open the gate. If quiet hits get swallowed, lower the threshold.</li>
+  </ol>
+
+  <h2>2. Release and hold</h2>
+  <p>Release is how fast the gate closes once you stop. For stop-start rhythm, short: 20–45&nbsp;ms. For leads and ringing chords, longer: the Glass Lead preset uses 120&nbsp;ms. Hold keeps the gate open a moment before the release starts. Raise it if the gate flutters on a decaying note.</p>
+
+  <h2>3. Key filter (Key HPF)</h2>
+  <p>The key filter is a high-pass on what the gate <i>hears</i>, not on what you hear. Higher, and the gate reacts more to pick attack and less to low-end rumble or the other strings ringing. Lower, and it hears more of the low strings, which keeps it from closing on a long low chug. On 8- and 9-strings, go lower: Thall 8-String uses 70&nbsp;Hz.</p>
+
+  <h2>4. Range and attack</h2>
+  <p>Range is how far the gate turns the sound down when it's closed. −90&nbsp;dB is near silence. If the gaps sound unnaturally dead, try something like −30&nbsp;dB. Attack can usually stay at the default 0.3&nbsp;ms: longer softens the pick.</p>
+
+  <h2>Every control, with its range</h2>
+  @@GATE1@@
+
+  <h2>Gate settings in the presets</h2>
+  @@GATE2@@
+  <p>For the rest of the chain, see the <a href="../tight-djent-rhythm-tone/">tight djent rhythm tone checklist</a>.</p>
+''')
+
+P[('gate', 'ko')] = dict(
+    title='젠트 노이즈 게이트 세팅: 스레시홀드·릴리즈·키 필터 | DjentForge',
+    desc='젠트처럼 끊어 치는 메탈 리프에 맞는 노이즈 게이트 세팅. 스레시홀드, 홀드, 릴리즈, 레인지, 키 필터를 순서대로, 실제 프리셋의 게이트 값과 함께 정리했습니다.',
+    h1='젠트 노이즈 게이트 세팅',
+    about=['노이즈 게이트 세팅', '젠트', '메탈 기타', '기타 앰프 플러그인'],
+    tldr=['젠트에서는 처그 사이의 무음도 리프의 일부라서, 게이트가 앰프만큼 중요합니다.',
+          '게인 <i>앞에서</i> 깨끗한 DI를 게이트하고, 같은 게이트를 앰프 뒤에도 한 번 더 걸어 앰프 잡음까지 끊습니다.',
+          '스레시홀드는 기타를 쉬게 한 상태에서 맞추고, 길게 울리는 음으로 확인합니다. 끊는 리프는 릴리즈 짧게, 리드는 길게.',
+          '시작점: 스레시홀드 −58&nbsp;dB, 릴리즈 45&nbsp;ms (DjentForge 기본값). 딱 끊기는 리프: −52&nbsp;dB, 30&nbsp;ms.'],
+    body='''
+  <h2>게이트는 어디에</h2>
+  <p>게인을 많이 올리면 기타와 함께 잡음도 커집니다. 디스토션 뒤에 있는 게이트는 작은 음의 꼬리와 큰 잡음을 구분해야 해서 어렵습니다. 디스토션 앞의 게이트는 깨끗한 DI를 듣기 때문에 연주와 무음의 차이가 훨씬 분명합니다.</p>
+  <p>DjentForge의 게이트는 깨끗한 DI를 듣고, 같은 열림·닫힘을 앰프 앞에 걸고, <b>Post Amp</b>가 켜져 있으면(기본값) 앰프 뒤에도 한 번 더 겁니다. DI를 키로 쓰는 게이트, 젠트에서 흔히 쓰는 방식입니다.</p>
+
+  <h2>1. 스레시홀드</h2>
+  <ol>
+    <li>줄을 손으로 잡아 소리를 멈추고, 음 사이의 잡음이 없어질 때까지 스레시홀드를 올립니다.</li>
+    <li>음이나 코드를 길게 울려 봅니다. 끝이 잘리면 스레시홀드를 몇 dB 내립니다.</li>
+    <li>가장 빠른 팜뮤트 부분을 쳐 봅니다. 모든 타격에 게이트가 열려야 합니다. 작은 타격이 묻히면 스레시홀드를 내립니다.</li>
+  </ol>
+
+  <h2>2. 릴리즈와 홀드</h2>
+  <p>릴리즈는 연주를 멈춘 뒤 게이트가 닫히는 속도입니다. 끊어 치는 리듬은 짧게(20~45&nbsp;ms), 리드나 울리는 코드는 길게 둡니다. Glass Lead 프리셋은 120&nbsp;ms입니다. 홀드는 릴리즈가 시작되기 전에 게이트를 잠깐 열어 둡니다. 줄어드는 음에서 게이트가 떨리듯 열렸다 닫혔다 하면 올리세요.</p>
+
+  <h2>3. 키 필터 (Key HPF)</h2>
+  <p>키 필터는 내가 듣는 소리가 아니라 게이트가 <i>듣는</i> 소리에 거는 하이패스입니다. 높이면 게이트가 피킹 어택에 더 반응하고, 저음 울림이나 다른 줄의 울림에는 덜 반응합니다. 낮추면 낮은 줄을 더 잘 들어서, 길게 누르는 낮은 처그에서 닫히지 않습니다. 8현·9현이면 낮추세요. Thall 8-String은 70&nbsp;Hz입니다.</p>
+
+  <h2>4. 레인지와 어택</h2>
+  <p>레인지는 게이트가 닫혔을 때 소리를 얼마나 줄일지입니다. −90&nbsp;dB면 거의 무음입니다. 사이가 너무 죽은 것처럼 들리면 −30&nbsp;dB 정도로 해 보세요. 어택은 보통 기본값 0.3&nbsp;ms로 두면 됩니다. 길게 하면 피킹이 부드러워집니다.</p>
+
+  <h2>모든 노브와 범위</h2>
+  @@GATE1@@
+
+  <h2>프리셋의 게이트 값</h2>
+  @@GATE2@@
+  <p>나머지 신호 순서는 <a href="../djent-tone-guide/">젠트 톤 7단계 체크리스트</a>를 보세요.</p>
+''')
+
+P[('gate', 'ja')] = dict(
+    title='ジェントのノイズゲート設定：スレッショルド・リリース・キーフィルター | DjentForge',
+    desc='ジェントのように刻んで止めるメタルのリフに合うノイズゲートの設定。スレッショルド、ホールド、リリース、レンジ、キーフィルターを順番に、実際のプリセットの値と一緒に解説します。',
+    h1='ジェントのノイズゲート設定',
+    about=['ノイズゲート 設定', 'ジェント', 'メタル ギター', 'アンプシミュレーター'],
+    tldr=['ジェントでは刻みの間の無音もリフの一部なので、ゲートはアンプと同じくらい大事です。',
+          'ゲインの<i>前で</i>クリーンなDIにゲートをかけ、同じゲートをアンプの後ろにもかけてアンプのノイズも止めます。',
+          'スレッショルドはギターを止めた状態で合わせ、伸ばした音で確認します。止めるリフはリリース短め、リードは長め。',
+          '出発点：スレッショルド−58&nbsp;dB、リリース45&nbsp;ms（DjentForgeの初期値）。ピタッと止めるなら−52&nbsp;dB、30&nbsp;ms。'],
+    body='''
+  <h2>ゲートはどこに置くか</h2>
+  <p>ゲインを上げると、ギターと一緒にノイズも大きくなります。歪みの後ろにあるゲートは、小さな音の余韻と大きなノイズを見分けなければならず難しくなります。歪みの前のゲートはクリーンなDIを聞くので、弾いているときと無音の差がずっとはっきりしています。</p>
+  <p>DjentForgeのゲートはクリーンなDIを聞き、同じ開閉をアンプの前にかけ、<b>Post Amp</b>がオン（初期値）ならアンプの後ろにももう一度かけます。DIをキーにしたゲート、ジェントでよく使われるやり方です。</p>
+
+  <h2>1. スレッショルド</h2>
+  <ol>
+    <li>弦を押さえて音を止め、音の間のノイズが消えるまでスレッショルドを上げます。</li>
+    <li>音やコードを長く鳴らします。最後が切れるなら、スレッショルドを数dB下げます。</li>
+    <li>いちばん速いブリッジミュートの部分を弾きます。すべての音でゲートが開くはずです。小さい音が消えるならスレッショルドを下げます。</li>
+  </ol>
+
+  <h2>2. リリースとホールド</h2>
+  <p>リリースは弾くのをやめてからゲートが閉じる速さです。止めの多いリズムは短く（20〜45&nbsp;ms）、リードや鳴らすコードは長くします。Glass Leadプリセットは120&nbsp;msです。ホールドはリリースが始まる前にゲートを少し開けておきます。減衰する音でゲートがパタパタ開閉するなら上げましょう。</p>
+
+  <h2>3. キーフィルター（Key HPF）</h2>
+  <p>キーフィルターは、聞こえる音ではなくゲートが<i>聞く</i>音にかけるハイパスです。上げるとピッキングのアタックによく反応し、低音の響きやほかの弦の鳴りには反応しにくくなります。下げると低い弦をよく聞くので、長く伸ばす低い刻みで閉じません。8弦・9弦なら下げましょう。Thall 8-Stringは70&nbsp;Hzです。</p>
+
+  <h2>4. レンジとアタック</h2>
+  <p>レンジは閉じたときにどれだけ音を下げるかです。−90&nbsp;dBならほぼ無音。間が死んだように聞こえるなら−30&nbsp;dBくらいを試してください。アタックはふつう初期値0.3&nbsp;msのままで大丈夫です。長くするとピッキングが柔らかくなります。</p>
+
+  <h2>すべてのつまみと範囲</h2>
+  @@GATE1@@
+
+  <h2>プリセットのゲート値</h2>
+  @@GATE2@@
+  <p>ほかの部分は<a href="../djent-tone-guide/">ジェントの音作り7ステップ</a>を見てください。</p>
+''')
+
+TABLE_HEADS = {
+    'en': {'thall': ('Control', 'Default'), 'gate1': ('Control', 'Range', 'Default'), 'gate2': 'Preset'},
+    'ko': {'thall': ('노브', '기본값'), 'gate1': ('노브', '범위', '기본값'), 'gate2': '프리셋'},
+    'ja': {'thall': ('つまみ', '初期値'), 'gate1': ('つまみ', '範囲', '初期値'), 'gate2': 'プリセット'},
+}
+TOPIC_ORDER = ['mac', 'ers', 'gate']
+
+
+def rel(frm, to):
+    """relative link from page path frm (a folder) to site path to"""
+    depth = frm.count('/')
+    return '../' * depth + to
+
+
+def page(topic, lang):
+    d = P[(topic, lang)]
+    ui = UI[lang]
+    path = PATHS[topic][lang]
+    up = '../' * path.count('/')
+    home = up + ui['home']
+    body = d['body']
+    th = TABLE_HEADS[lang]
+    body = body.replace('@@THALL@@', thall_table(th['thall']))
+    g1, g2 = gate_tables(th['gate1'], th['gate2'])
+    body = body.replace('@@GATE1@@', g1).replace('@@GATE2@@', g2)
+    alts = ''.join('<link rel="alternate" hreflang="%s" href="%s%s">\n' % (l, U, PATHS[topic][l]) for l in ('en', 'ko', 'ja'))
+    alts += '<link rel="alternate" hreflang="x-default" href="%s%s">\n' % (U, PATHS[topic]['en'])
+    ld = {"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": lang, "headline": d['h1'],
+          "description": d['desc'], "datePublished": DATE, "dateModified": DATE,
+          "image": U + "assets/img/og.jpg",
+          "author": {"@type": "Organization", "name": "DjentForge", "url": U},
+          "publisher": {"@type": "Organization", "name": "DjentForge"},
+          "mainEntityOfPage": U + path, "about": d['about']}
+    other = {'en': 'English', 'ko': '한국어', 'ja': '日本語'}
+    langlinks = ' · '.join('<a href="%s%s" hreflang="%s">%s</a>' % (up, PATHS[topic][l], l, other[l]) for l in ('en', 'ko', 'ja') if l != lang)
+    nav = ''.join('      <a href="%s%s">%s</a>\n' % (home, h, t) for h, t in ui['nav'])
+    nav += '      <a href="%s%s">%s</a>\n' % (up, ui['notes'][0], ui['notes'][1])
+    tldr = ''.join('      <li>%s</li>\n' % x for x in d['tldr'])
+    related = ''.join('    <li><a href="%s%s">%s</a></li>\n' % (up, PATHS[t][lang], P[(t, lang)]['h1']) for t in TOPIC_ORDER if t != topic)
+    foot_links = ('<a href="%s">English</a> · <a href="%sko/">한국어</a> · <a href="%sja/">日本語</a> · '
+                  '<a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · '
+                  '<a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a>') % (up, up, up)
+    return f'''<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{d['title']}</title>
+<meta name="description" content="{d['desc']}">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{d['h1']}">
+<meta property="og:description" content="{d['desc']}">
+<meta property="og:image" content="{U}assets/img/og.jpg">
+<meta property="og:url" content="{U}{path}">
+<link rel="canonical" href="{U}{path}">
+{alts}<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{json.dumps(ld, ensure_ascii=False)}
+</script>
+<link rel="icon" href="{up}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{up}styles.css?v={CSS_V}">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="{home}" aria-label="DjentForge">{LOGO}<span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+{nav}    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="{home}#download">{ui['dl']}</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="{home}">DjentForge</a> / {ui['crumb']}</p>
+  <h1>{d['h1']}</h1>
+  <p class="meta">{ui['date']} · {langlinks}</p>
+
+  <div class="tldr">
+    <p><b>{ui['tldr']}</b></p>
+    <ul>
+{tldr}    </ul>
+  </div>
+{body}
+  <h2>{ui['related']}</h2>
+  <ul>
+{related}  </ul>
+
+  <div class="cta">
+    <p>{ui['cta']}</p>
+    <a class="btn btn-w" href="{home}#download">{ui['cta_dl']}</a>
+    <a class="btn btn-o" href="{FORM}" target="_blank" rel="noopener" data-goatcounter-click="form-guide-{topic}-{lang}">{ui['cta_form']}</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="{home}">{LOGO}<span>DJENTFORGE</span></a>
+    <p>{ui['foot']}</p>
+    <p class="small">{foot_links}</p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS, Logic Pro and GarageBand are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
+'''
+
+
+for topic in TOPIC_ORDER:
+    for lang in ('en', 'ko', 'ja'):
+        out = os.path.join(root, PATHS[topic][lang], 'index.html')
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, 'w', encoding='utf-8').write(page(topic, lang))
+        print('wrote', PATHS[topic][lang])

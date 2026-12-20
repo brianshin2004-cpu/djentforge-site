@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>맥에서 젠트 톤 만들기: 로직·개러지밴드 앰프 플러그인 세팅 | DjentForge</title>
+<meta name="description" content="맥에서 젠트 톤을 만드는 순서. 무료 앰프 플러그인 설치, 로직 프로·개러지밴드 트랙에 넣기, 입력 레벨과 버퍼 설정, 시작 프리셋 고르기까지 정리했습니다.">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="맥에서 젠트 톤 만들기: 로직 프로·개러지밴드 세팅">
+<meta property="og:description" content="맥에서 젠트 톤을 만드는 순서. 무료 앰프 플러그인 설치, 로직 프로·개러지밴드 트랙에 넣기, 입력 레벨과 버퍼 설정, 시작 프리셋 고르기까지 정리했습니다.">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/mac-djent-tone/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/mac-djent-tone/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/djent-tone-on-mac/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/mac-djent-tone/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/mac-djent-tone/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/djent-tone-on-mac/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "ko", "headline": "맥에서 젠트 톤 만들기: 로직 프로·개러지밴드 세팅", "description": "맥에서 젠트 톤을 만드는 순서. 무료 앰프 플러그인 설치, 로직 프로·개러지밴드 트랙에 넣기, 입력 레벨과 버퍼 설정, 시작 프리셋 고르기까지 정리했습니다.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/mac-djent-tone/", "about": ["젠트 톤", "로직 프로", "개러지밴드", "기타 앰프 플러그인", "맥"]}
+</script>
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../styles.css?v=3.9.1-7">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../../ko/" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../ko/#features">기능</a>
+      <a href="../../../ko/#sound">사운드</a>
+      <a href="../../../notes/">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../../ko/#download">다운로드</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../../ko/">DjentForge</a> / 가이드</p>
+  <h1>맥에서 젠트 톤 만들기: 로직 프로·개러지밴드 세팅</h1>
+  <p class="meta">2026년 12월 20일 · <a href="../../../notes/djent-tone-on-mac/" hreflang="en">English</a> · <a href="../../../ja/notes/mac-djent-tone/" hreflang="ja">日本語</a></p>
+
+  <div class="tldr">
+    <p><b>요약</b></p>
+    <ul>
+      <li>설치한 뒤 오디오 트랙에 Audio Unit으로 넣습니다: <b>Audio Units → DjentForge → DjentForge</b>.</li>
+      <li>기타는 인터페이스의 악기(Hi-Z) 입력으로, 피크가 −12 ~ −6&nbsp;dBFS 정도가 되게 녹음합니다.</li>
+      <li>연주할 때는 버퍼를 128샘플 이하로, 믹스할 때는 크게 둡니다.</li>
+      <li>6·7현은 <b>Modern Djent Rhythm</b>, 8현은 <b>Thall 8-String</b> 프리셋에서 시작하세요.</li>
+    </ul>
+  </div>
+
+  <h2>1. 설치</h2>
+  <p>맥 설치 파일은 세 가지를 설치합니다.</p>
+  <ul>
+    <li>Audio Unit: <code>/Library/Audio/Plug-Ins/Components/DjentForge.component</code> (로직 프로와 개러지밴드는 이걸 씁니다)</li>
+    <li>VST3: <code>/Library/Audio/Plug-Ins/VST3/DjentForge.vst3</code> (다른 DAW용)</li>
+    <li>단독 실행 앱: <code>/Applications</code> (DAW 없이 연주만 할 때)</li>
+  </ul>
+  <p>macOS 11 이상, Apple Silicon과 Intel에서 돌아갑니다. 설치하는 동안 DAW가 켜져 있었다면 껐다가 다시 열어야 새 플러그인을 찾습니다.</p>
+
+  <h2>2. 트랙에 넣기</h2>
+  <p><b>로직 프로:</b> 오디오 트랙을 만들고, 입력을 기타가 꽂힌 인터페이스 입력으로 고른 뒤 트랙의 입력 모니터링을 켭니다. 비어 있는 Audio FX 슬롯을 누르고 <b>Audio Units → DjentForge → DjentForge</b>를 고릅니다.</p>
+  <p><b>개러지밴드:</b> 마이크·라인 입력용 오디오 트랙을 만들고, 스마트 컨트롤의 플러그인 영역에서 <b>Audio Units → DjentForge</b>를 넣습니다.</p>
+  <p>앰프 플러그인은 트랙의 맨 앞에 둡니다. 앞에 EQ나 컴프레서가 있으면 게이트와 앰프가 반응하는 방식이 달라집니다.</p>
+
+  <h2>3. 입력 레벨과 입력 선택</h2>
+  <p>이펙트 없이 녹음하고 여유를 남기세요. 트랙에서 피크가 −12 ~ −6&nbsp;dBFS면 충분합니다. 찢어진(클리핑된) DI는 어떤 앰프 시뮬을 써도 거칠게 들리고 나중에 고칠 수 없습니다.</p>
+  <p>기타 소리가 한쪽에서만 나거나 안 나면, 보통 모노 기타가 스테레오 입력의 한쪽에만 들어온 경우입니다. DjentForge 하단 GLOBAL의 <b>Input</b>을 <b>Auto</b>(3.9부터 기본값)로 두면 기타가 들어오는 입력을 따라갑니다.</p>
+
+  <h2>4. 버퍼와 CPU</h2>
+  <p>연주할 때 느끼는 지연은 대부분 DAW의 오디오 버퍼에서 생깁니다. 로직 프로에서는 오디오 설정의 I/O 버퍼 크기를 녹음할 때 128샘플 이하로, 믹스할 때는 크게 두세요.</p>
+  <p>CPU가 높게 올라가면 GLOBAL의 <b>Quality</b>를 High 4x에서 Normal 2x나 Eco 1x로 낮춰 녹음하고, 바운스 전에 다시 올리면 됩니다.</p>
+
+  <h2>5. 시작 프리셋 고르기</h2>
+  <table>
+    <tr><th>프리셋</th><th>이럴 때</th></tr>
+    <tr><td>Modern Djent Rhythm</td><td>6·7현으로 타이트한 모던 리듬 톤을 원할 때 (기본 패치)</td></tr>
+    <tr><td>Seven-String Chug</td><td>7현에서 저음을 조금 더 크고 풍성하게</td></tr>
+    <tr><td>Thall 8-String</td><td>8현·9현을 칠 때 (<a href="../8-9-string-tone/">8현·9현 톤 세팅</a> 참고)</td></tr>
+    <tr><td>Tight &amp; Dry (DI Monitor)</td><td>녹음하면서 모니터할 건조하고 가까운 소리</td></tr>
+  </table>
+  <p>그다음 <a href="../djent-tone-guide/">젠트 톤 7단계 체크리스트</a>대로 게이트, 부스트, 게인, 캐비닛, EQ를 맞추세요.</p>
+
+  <h2>6. 바운스 전에</h2>
+  <ul>
+    <li>Quality를 낮췄다면 High로 되돌립니다.</li>
+    <li>출력 미터를 봅니다. 플러그인의 출력 리미터가 매 음마다 걸리고 있으면 안 됩니다.</li>
+    <li>좋아하는 믹스와 같은 크기로 맞춰 비교합니다. 소리가 크면 무조건 좋게 들리니 레벨부터 맞추세요.</li>
+  </ul>
+
+  <h2>다른 가이드</h2>
+  <ul>
+    <li><a href="../../../ko/notes/8-9-string-tone/">8현·9현 기타 톤 세팅: 저음이 뭉개지지 않게</a></li>
+    <li><a href="../../../ko/notes/djent-noise-gate/">젠트 노이즈 게이트 세팅</a></li>
+  </ul>
+
+  <div class="cta">
+    <p>DjentForge는 젠트·모던 메탈용 기타 앰프 플러그인입니다. 2026년 12월 27일까지 무료 베타이고, Mac(AU · VST3 · 단독 실행, Apple Silicon · Intel)과 Windows 10/11(VST3 · 단독 실행)에서 쓸 수 있습니다. 기간 안에 피드백을 보내 주시면 영구 라이선스를 드립니다.</p>
+    <a class="btn btn-w" href="../../../ko/#download">무료 베타 받기</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener" data-goatcounter-click="form-guide-mac-ko">베타 신청 · 피드백</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../../ko/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>젠트·모던 메탈용 기타 앰프 플러그인</p>
+    <p class="small"><a href="../../../">English</a> · <a href="../../../ko/">한국어</a> · <a href="../../../ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS, Logic Pro and GarageBand are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

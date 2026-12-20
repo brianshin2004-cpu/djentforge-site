@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macでジェントの音作り：Logic Pro・GarageBandのアンプシミュ設定 | DjentForge</title>
+<meta name="description" content="Macでジェントのトーンを作る手順。無料アンプシミュ プラグインのインストール、Logic Pro・GarageBandのトラックへの挿し方、入力レベルとバッファ、最初のプリセット選びまで。">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Macでジェントの音作り：Logic Pro・GarageBandの設定">
+<meta property="og:description" content="Macでジェントのトーンを作る手順。無料アンプシミュ プラグインのインストール、Logic Pro・GarageBandのトラックへの挿し方、入力レベルとバッファ、最初のプリセット選びまで。">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/mac-djent-tone/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/mac-djent-tone/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/djent-tone-on-mac/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/mac-djent-tone/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/mac-djent-tone/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/djent-tone-on-mac/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "ja", "headline": "Macでジェントの音作り：Logic Pro・GarageBandの設定", "description": "Macでジェントのトーンを作る手順。無料アンプシミュ プラグインのインストール、Logic Pro・GarageBandのトラックへの挿し方、入力レベルとバッファ、最初のプリセット選びまで。", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/mac-djent-tone/", "about": ["ジェント 音作り", "Logic Pro", "GarageBand", "アンプシミュレーター", "Mac"]}
+</script>
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../styles.css?v=3.9.1-7">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../../ja/" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../notes/">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../../ja/#download">ダウンロード</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../../ja/">DjentForge</a> / 音作りガイド</p>
+  <h1>Macでジェントの音作り：Logic Pro・GarageBandの設定</h1>
+  <p class="meta">2026年12月20日 · <a href="../../../notes/djent-tone-on-mac/" hreflang="en">English</a> · <a href="../../../ko/notes/mac-djent-tone/" hreflang="ko">한국어</a></p>
+
+  <div class="tldr">
+    <p><b>要点</b></p>
+    <ul>
+      <li>インストール後、オーディオトラックにAudio Unitとして挿します：<b>Audio Units → DjentForge → DjentForge</b>。</li>
+      <li>ギターはインターフェースの楽器（Hi-Z）入力へ。ピークが−12〜−6&nbsp;dBFSくらいになるように録ります。</li>
+      <li>弾くときはバッファを128サンプル以下、ミックスでは大きめに。</li>
+      <li>6・7弦は<b>Modern Djent Rhythm</b>、8弦は<b>Thall 8-String</b>から始めましょう。</li>
+    </ul>
+  </div>
+
+  <h2>1. インストール</h2>
+  <p>Mac用インストーラーは次の3つを入れます。</p>
+  <ul>
+    <li>Audio Unit：<code>/Library/Audio/Plug-Ins/Components/DjentForge.component</code>（Logic ProとGarageBandはこれを使います）</li>
+    <li>VST3：<code>/Library/Audio/Plug-Ins/VST3/DjentForge.vst3</code>（ほかのDAW用）</li>
+    <li>スタンドアロンアプリ：<code>/Applications</code>（DAWなしで弾くとき）</li>
+  </ul>
+  <p>macOS 11以降、Apple SiliconとIntelで動きます。インストール中にDAWを開いていた場合は、一度終了して開き直すと新しいプラグインが読み込まれます。</p>
+
+  <h2>2. トラックに挿す</h2>
+  <p><b>Logic Pro：</b>オーディオトラックを作り、入力をギターをつないだインターフェースの入力にして、トラックの入力モニタリングをオンにします。空いているAudio FXスロットをクリックし、<b>Audio Units → DjentForge → DjentForge</b>を選びます。</p>
+  <p><b>GarageBand：</b>マイク／ライン入力用のオーディオトラックを作り、スマートコントロールのプラグイン欄で<b>Audio Units → DjentForge</b>を追加します。</p>
+  <p>アンプシミュはトラックの一番最初に置きます。前にEQやコンプがあると、ゲートとアンプの反応が変わります。</p>
+
+  <h2>3. 入力レベルと入力の選択</h2>
+  <p>エフェクトなしで、余裕を残して録りましょう。トラック上でピークが−12〜−6&nbsp;dBFSなら十分です。クリップしたDIはどのアンプシミュでも荒く聞こえ、あとから直せません。</p>
+  <p>片側からしか音が出ない、または音が出ないときは、モノラルのギターがステレオ入力の片側だけに入っていることがほとんどです。DjentForge下部のGLOBALにある<b>Input</b>を<b>Auto</b>（3.9からの初期値）にすると、ギターが入っている入力に自動で合わせます。</p>
+
+  <h2>4. バッファとCPU</h2>
+  <p>弾いていて感じる遅れは、ほとんどがDAWのオーディオバッファから来ます。Logic Proではオーディオ設定のI/Oバッファサイズを、録音中は128サンプル以下、ミックスでは大きめにしましょう。</p>
+  <p>CPUが高いときは、GLOBALの<b>Quality</b>をHigh 4xからNormal 2xかEco 1xに下げて録り、バウンス前に戻します。</p>
+
+  <h2>5. 最初のプリセット</h2>
+  <table>
+    <tr><th>プリセット</th><th>こんなとき</th></tr>
+    <tr><td>Modern Djent Rhythm</td><td>6・7弦でタイトなモダンのリズムトーン（初期パッチ）</td></tr>
+    <tr><td>Seven-String Chug</td><td>7弦で低音を少し大きく太く</td></tr>
+    <tr><td>Thall 8-String</td><td>8弦・9弦を弾くとき（<a href="../8-9-string-tone/">8弦・9弦の音作り</a>を参照）</td></tr>
+    <tr><td>Tight &amp; Dry (DI Monitor)</td><td>録音中にモニターする乾いた近い音</td></tr>
+  </table>
+  <p>そのあとは<a href="../djent-tone-guide/">ジェントの音作り7ステップ</a>の順で、ゲート、ブースト、ゲイン、キャビ、EQを合わせます。</p>
+
+  <h2>6. バウンスの前に</h2>
+  <ul>
+    <li>Qualityを下げていたらHighに戻します。</li>
+    <li>出力メーターを確認します。プラグインの出力リミッターが毎回かかっているのはよくありません。</li>
+    <li>好きなミックスと同じ音量にそろえて比べます。大きい音は必ず良く聞こえるので、まず音量を合わせましょう。</li>
+  </ul>
+
+  <h2>ほかのガイド</h2>
+  <ul>
+    <li><a href="../../../ja/notes/8-9-string-tone/">8弦・9弦ギターの音作り：低音がつぶれない設定</a></li>
+    <li><a href="../../../ja/notes/djent-noise-gate/">ジェントのノイズゲート設定</a></li>
+  </ul>
+
+  <div class="cta">
+    <p>DjentForgeはジェント／モダンメタル用のギターアンプシミュレーター プラグインです。2026年12月27日まで無料ベータで、Mac（AU · VST3 · スタンドアロン、Apple Silicon · Intel）とWindows 10/11（VST3 · スタンドアロン）で使えます。期間中にフィードバックを送ってくれた方には永久ライセンスを差し上げます。</p>
+    <a class="btn btn-w" href="../../../ja/#download">無料ベータをダウンロード</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener" data-goatcounter-click="form-guide-mac-ja">ベータ申し込み・フィードバック</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../../ja/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>ジェント／モダンメタル用ギターアンプシミュレーター</p>
+    <p class="small"><a href="../../../">English</a> · <a href="../../../ko/">한국어</a> · <a href="../../../ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS, Logic Pro and GarageBand are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

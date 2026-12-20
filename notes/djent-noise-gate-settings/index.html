@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Djent Noise Gate Settings: Threshold, Release and Key Filter | DjentForge</title>
+<meta name="description" content="How to set a noise gate for djent and stop-start metal riffs: threshold, hold, release, range and key filter, step by step, with the gate values of real presets.">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Djent noise gate settings">
+<meta property="og:description" content="How to set a noise gate for djent and stop-start metal riffs: threshold, hold, release, range and key filter, step by step, with the gate values of real presets.">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/notes/djent-noise-gate-settings/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/djent-noise-gate-settings/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/djent-noise-gate-settings/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/djent-noise-gate/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/djent-noise-gate/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/djent-noise-gate-settings/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "en", "headline": "Djent noise gate settings", "description": "How to set a noise gate for djent and stop-start metal riffs: threshold, hold, release, range and key filter, step by step, with the gate values of real presets.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/notes/djent-noise-gate-settings/", "about": ["djent noise gate", "noise gate settings", "metal guitar", "amp sim plugin"]}
+</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css?v=3.9.1-7">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../#features">Features</a>
+      <a href="../../#sound">Sound</a>
+      <a href="../../notes/">Guides & notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../">DjentForge</a> / Guides</p>
+  <h1>Djent noise gate settings</h1>
+  <p class="meta">December 20, 2026 · <a href="../../ko/notes/djent-noise-gate/" hreflang="ko">한국어</a> · <a href="../../ja/notes/djent-noise-gate/" hreflang="ja">日本語</a></p>
+
+  <div class="tldr">
+    <p><b>Short version</b></p>
+    <ul>
+      <li>In djent the silence between chugs is part of the riff, so the gate matters as much as the amp.</li>
+      <li>Gate the clean DI <i>before</i> the gain, and apply the same gate again after the amp so its hiss stops too.</li>
+      <li>Set the threshold with the guitar silent, then check it against a held note. Short release for stops, longer for leads.</li>
+      <li>A start: threshold −58&nbsp;dB, release 45&nbsp;ms (DjentForge's defaults). Hard stops: −52&nbsp;dB and 30&nbsp;ms.</li>
+    </ul>
+  </div>
+
+  <h2>Where the gate goes</h2>
+  <p>High gain raises the noise along with the guitar. A gate placed after the distortion has to tell a quiet note tail from loud hiss, which is hard. A gate placed before it hears the clean DI, where the gap between playing and silence is much clearer.</p>
+  <p>DjentForge's gate listens to the clean DI and applies the same opening and closing before the amp and, with <b>Post Amp</b> on (the default), again after the amp. That's the usual djent setup: a gate keyed from the DI.</p>
+
+  <h2>1. Threshold</h2>
+  <ol>
+    <li>Hold the strings still and turn the threshold up until the hiss between notes disappears.</li>
+    <li>Play a sustained note or chord and let it ring. If the gate chops the end off, turn the threshold back down a few dB.</li>
+    <li>Play your fastest palm-muted part. Every hit should open the gate. If quiet hits get swallowed, lower the threshold.</li>
+  </ol>
+
+  <h2>2. Release and hold</h2>
+  <p>Release is how fast the gate closes once you stop. For stop-start rhythm, short: 20–45&nbsp;ms. For leads and ringing chords, longer: the Glass Lead preset uses 120&nbsp;ms. Hold keeps the gate open a moment before the release starts. Raise it if the gate flutters on a decaying note.</p>
+
+  <h2>3. Key filter (Key HPF)</h2>
+  <p>The key filter is a high-pass on what the gate <i>hears</i>, not on what you hear. Higher, and the gate reacts more to pick attack and less to low-end rumble or the other strings ringing. Lower, and it hears more of the low strings, which keeps it from closing on a long low chug. On 8- and 9-strings, go lower: Thall 8-String uses 70&nbsp;Hz.</p>
+
+  <h2>4. Range and attack</h2>
+  <p>Range is how far the gate turns the sound down when it's closed. −90&nbsp;dB is near silence. If the gaps sound unnaturally dead, try something like −30&nbsp;dB. Attack can usually stay at the default 0.3&nbsp;ms: longer softens the pick.</p>
+
+  <h2>Every control, with its range</h2>
+  <div class="tbl"><table>
+    <tr><th>Control</th><th>Range</th><th>Default</th></tr>
+    <tr><td>Threshold</td><td class="n">−96 … 0 dB</td><td class="n">−58 dB</td></tr><tr><td>Attack</td><td class="n">0.05 … 20 ms</td><td class="n">0.3 ms</td></tr><tr><td>Hold</td><td class="n">0 … 250 ms</td><td class="n">12 ms</td></tr><tr><td>Release</td><td class="n">1 … 600 ms</td><td class="n">45 ms</td></tr><tr><td>Range</td><td class="n">−100 … 0 dB</td><td class="n">−90 dB</td></tr><tr><td>Key HPF</td><td class="n">20 … 1000 Hz</td><td class="n">90 Hz</td></tr><tr><td>Post Amp</td><td class="n">On / Off</td><td class="n">On</td></tr>
+  </table></div>
+
+  <h2>Gate settings in the presets</h2>
+  <div class="tbl"><table>
+    <tr><th>Preset</th><th>Threshold</th><th>Release</th><th>Key HPF</th></tr>
+    <tr><td>Modern Djent Rhythm</td><td class="n">−58 dB</td><td class="n">45 ms</td><td class="n">90 Hz</td></tr><tr><td>Thall 8-String</td><td class="n">−52 dB</td><td class="n">30 ms</td><td class="n">70 Hz</td></tr><tr><td>Seven-String Chug</td><td class="n">−60 dB</td><td class="n">45 ms</td><td class="n">90 Hz</td></tr><tr><td>Tight &amp; Dry (DI Monitor)</td><td class="n">−58 dB</td><td class="n">20 ms (Hold 5 ms)</td><td class="n">90 Hz</td></tr><tr><td>Glass Lead</td><td class="n">−66 dB</td><td class="n">120 ms</td><td class="n">90 Hz</td></tr>
+  </table></div>
+  <p>For the rest of the chain, see the <a href="../tight-djent-rhythm-tone/">tight djent rhythm tone checklist</a>.</p>
+
+  <h2>More guides</h2>
+  <ul>
+    <li><a href="../../notes/djent-tone-on-mac/">Djent tone on Mac: Logic Pro and GarageBand setup</a></li>
+    <li><a href="../../notes/8-9-string-guitar-tone/">8- and 9-string guitar tone settings</a></li>
+  </ul>
+
+  <div class="cta">
+    <p>DjentForge is a djent and modern metal amp sim plugin. The beta is free through December 27, 2026: AU, VST3 and standalone on Mac (Apple Silicon and Intel), VST3 and standalone on Windows 10/11. Send feedback during the beta and you get a permanent license.</p>
+    <a class="btn btn-w" href="../../#download">Get the free beta</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener" data-goatcounter-click="form-guide-gate-en">Beta sign-up · feedback</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>Djent and modern metal amp sim plugin</p>
+    <p class="small"><a href="../../">English</a> · <a href="../../ko/">한국어</a> · <a href="../../ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS, Logic Pro and GarageBand are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

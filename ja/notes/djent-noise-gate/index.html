@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ジェントのノイズゲート設定：スレッショルド・リリース・キーフィルター | DjentForge</title>
+<meta name="description" content="ジェントのように刻んで止めるメタルのリフに合うノイズゲートの設定。スレッショルド、ホールド、リリース、レンジ、キーフィルターを順番に、実際のプリセットの値と一緒に解説します。">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ジェントのノイズゲート設定">
+<meta property="og:description" content="ジェントのように刻んで止めるメタルのリフに合うノイズゲートの設定。スレッショルド、ホールド、リリース、レンジ、キーフィルターを順番に、実際のプリセットの値と一緒に解説します。">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/djent-noise-gate/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/djent-noise-gate/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/djent-noise-gate-settings/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/djent-noise-gate/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/djent-noise-gate/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/djent-noise-gate-settings/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "ja", "headline": "ジェントのノイズゲート設定", "description": "ジェントのように刻んで止めるメタルのリフに合うノイズゲートの設定。スレッショルド、ホールド、リリース、レンジ、キーフィルターを順番に、実際のプリセットの値と一緒に解説します。", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/djent-noise-gate/", "about": ["ノイズゲート 設定", "ジェント", "メタル ギター", "アンプシミュレーター"]}
+</script>
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../styles.css?v=3.9.1-7">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../../ja/" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../notes/">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../../ja/#download">ダウンロード</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../../ja/">DjentForge</a> / 音作りガイド</p>
+  <h1>ジェントのノイズゲート設定</h1>
+  <p class="meta">2026年12月20日 · <a href="../../../notes/djent-noise-gate-settings/" hreflang="en">English</a> · <a href="../../../ko/notes/djent-noise-gate/" hreflang="ko">한국어</a></p>
+
+  <div class="tldr">
+    <p><b>要点</b></p>
+    <ul>
+      <li>ジェントでは刻みの間の無音もリフの一部なので、ゲートはアンプと同じくらい大事です。</li>
+      <li>ゲインの<i>前で</i>クリーンなDIにゲートをかけ、同じゲートをアンプの後ろにもかけてアンプのノイズも止めます。</li>
+      <li>スレッショルドはギターを止めた状態で合わせ、伸ばした音で確認します。止めるリフはリリース短め、リードは長め。</li>
+      <li>出発点：スレッショルド−58&nbsp;dB、リリース45&nbsp;ms（DjentForgeの初期値）。ピタッと止めるなら−52&nbsp;dB、30&nbsp;ms。</li>
+    </ul>
+  </div>
+
+  <h2>ゲートはどこに置くか</h2>
+  <p>ゲインを上げると、ギターと一緒にノイズも大きくなります。歪みの後ろにあるゲートは、小さな音の余韻と大きなノイズを見分けなければならず難しくなります。歪みの前のゲートはクリーンなDIを聞くので、弾いているときと無音の差がずっとはっきりしています。</p>
+  <p>DjentForgeのゲートはクリーンなDIを聞き、同じ開閉をアンプの前にかけ、<b>Post Amp</b>がオン（初期値）ならアンプの後ろにももう一度かけます。DIをキーにしたゲート、ジェントでよく使われるやり方です。</p>
+
+  <h2>1. スレッショルド</h2>
+  <ol>
+    <li>弦を押さえて音を止め、音の間のノイズが消えるまでスレッショルドを上げます。</li>
+    <li>音やコードを長く鳴らします。最後が切れるなら、スレッショルドを数dB下げます。</li>
+    <li>いちばん速いブリッジミュートの部分を弾きます。すべての音でゲートが開くはずです。小さい音が消えるならスレッショルドを下げます。</li>
+  </ol>
+
+  <h2>2. リリースとホールド</h2>
+  <p>リリースは弾くのをやめてからゲートが閉じる速さです。止めの多いリズムは短く（20〜45&nbsp;ms）、リードや鳴らすコードは長くします。Glass Leadプリセットは120&nbsp;msです。ホールドはリリースが始まる前にゲートを少し開けておきます。減衰する音でゲートがパタパタ開閉するなら上げましょう。</p>
+
+  <h2>3. キーフィルター（Key HPF）</h2>
+  <p>キーフィルターは、聞こえる音ではなくゲートが<i>聞く</i>音にかけるハイパスです。上げるとピッキングのアタックによく反応し、低音の響きやほかの弦の鳴りには反応しにくくなります。下げると低い弦をよく聞くので、長く伸ばす低い刻みで閉じません。8弦・9弦なら下げましょう。Thall 8-Stringは70&nbsp;Hzです。</p>
+
+  <h2>4. レンジとアタック</h2>
+  <p>レンジは閉じたときにどれだけ音を下げるかです。−90&nbsp;dBならほぼ無音。間が死んだように聞こえるなら−30&nbsp;dBくらいを試してください。アタックはふつう初期値0.3&nbsp;msのままで大丈夫です。長くするとピッキングが柔らかくなります。</p>
+
+  <h2>すべてのつまみと範囲</h2>
+  <div class="tbl"><table>
+    <tr><th>つまみ</th><th>範囲</th><th>初期値</th></tr>
+    <tr><td>Threshold</td><td class="n">−96 … 0 dB</td><td class="n">−58 dB</td></tr><tr><td>Attack</td><td class="n">0.05 … 20 ms</td><td class="n">0.3 ms</td></tr><tr><td>Hold</td><td class="n">0 … 250 ms</td><td class="n">12 ms</td></tr><tr><td>Release</td><td class="n">1 … 600 ms</td><td class="n">45 ms</td></tr><tr><td>Range</td><td class="n">−100 … 0 dB</td><td class="n">−90 dB</td></tr><tr><td>Key HPF</td><td class="n">20 … 1000 Hz</td><td class="n">90 Hz</td></tr><tr><td>Post Amp</td><td class="n">On / Off</td><td class="n">On</td></tr>
+  </table></div>
+
+  <h2>プリセットのゲート値</h2>
+  <div class="tbl"><table>
+    <tr><th>プリセット</th><th>Threshold</th><th>Release</th><th>Key HPF</th></tr>
+    <tr><td>Modern Djent Rhythm</td><td class="n">−58 dB</td><td class="n">45 ms</td><td class="n">90 Hz</td></tr><tr><td>Thall 8-String</td><td class="n">−52 dB</td><td class="n">30 ms</td><td class="n">70 Hz</td></tr><tr><td>Seven-String Chug</td><td class="n">−60 dB</td><td class="n">45 ms</td><td class="n">90 Hz</td></tr><tr><td>Tight &amp; Dry (DI Monitor)</td><td class="n">−58 dB</td><td class="n">20 ms (Hold 5 ms)</td><td class="n">90 Hz</td></tr><tr><td>Glass Lead</td><td class="n">−66 dB</td><td class="n">120 ms</td><td class="n">90 Hz</td></tr>
+  </table></div>
+  <p>ほかの部分は<a href="../djent-tone-guide/">ジェントの音作り7ステップ</a>を見てください。</p>
+
+  <h2>ほかのガイド</h2>
+  <ul>
+    <li><a href="../../../ja/notes/mac-djent-tone/">Macでジェントの音作り：Logic Pro・GarageBandの設定</a></li>
+    <li><a href="../../../ja/notes/8-9-string-tone/">8弦・9弦ギターの音作り：低音がつぶれない設定</a></li>
+  </ul>
+
+  <div class="cta">
+    <p>DjentForgeはジェント／モダンメタル用のギターアンプシミュレーター プラグインです。2026年12月27日まで無料ベータで、Mac（AU · VST3 · スタンドアロン、Apple Silicon · Intel）とWindows 10/11（VST3 · スタンドアロン）で使えます。期間中にフィードバックを送ってくれた方には永久ライセンスを差し上げます。</p>
+    <a class="btn btn-w" href="../../../ja/#download">無料ベータをダウンロード</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener" data-goatcounter-click="form-guide-gate-ja">ベータ申し込み・フィードバック</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../../ja/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>ジェント／モダンメタル用ギターアンプシミュレーター</p>
+    <p class="small"><a href="../../../">English</a> · <a href="../../../ko/">한국어</a> · <a href="../../../ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS, Logic Pro and GarageBand are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

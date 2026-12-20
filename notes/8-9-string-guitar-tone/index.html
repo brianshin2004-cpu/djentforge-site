@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8-String and 9-String Guitar Tone Settings for Djent | DjentForge</title>
+<meta name="description" content="Keep the low strings of an 8- or 9-string tight: boost Tight, amp Tight, gate key filter, low cut and mids, with the real settings of a free djent preset.">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="8- and 9-string guitar tone settings">
+<meta property="og:description" content="Keep the low strings of an 8- or 9-string tight: boost Tight, amp Tight, gate key filter, low cut and mids, with the real settings of a free djent preset.">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/notes/8-9-string-guitar-tone/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/8-9-string-guitar-tone/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/8-9-string-guitar-tone/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/8-9-string-tone/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/8-9-string-tone/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/8-9-string-guitar-tone/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "en", "headline": "8- and 9-string guitar tone settings", "description": "Keep the low strings of an 8- or 9-string tight: boost Tight, amp Tight, gate key filter, low cut and mids, with the real settings of a free djent preset.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/notes/8-9-string-guitar-tone/", "about": ["8 string guitar tone", "9 string guitar", "djent tone", "extended range guitar", "amp sim plugin"]}
+</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css?v=3.9.1-7">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../#features">Features</a>
+      <a href="../../#sound">Sound</a>
+      <a href="../../notes/">Guides & notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../">DjentForge</a> / Guides</p>
+  <h1>8- and 9-string guitar tone settings</h1>
+  <p class="meta">December 20, 2026 · <a href="../../ko/notes/8-9-string-tone/" hreflang="ko">한국어</a> · <a href="../../ja/notes/8-9-string-tone/" hreflang="ja">日本語</a></p>
+
+  <div class="tldr">
+    <p><b>Short version</b></p>
+    <ul>
+      <li>The low F♯ of an 8-string is about 46&nbsp;Hz, the low C♯ of a 9-string about 35&nbsp;Hz. Distorted at full level, notes that low turn to mud.</li>
+      <li>Cut low end <i>before</i> the amp (boost Tight, amp Tight) instead of turning the bass down after it.</li>
+      <li>Let the gate hear the low string (a lower key filter), and keep the low cut under the lowest note.</li>
+      <li>The <b>Thall 8-String</b> preset does all of this. Its exact values are in the table below.</li>
+    </ul>
+  </div>
+
+  <h2>Why low strings get muddy</h2>
+  <p>Distortion doesn't just add harmonics to each note. It also mixes notes and low-end energy together, and the lower and louder the input, the more the result smears. On a 6-string the low E is about 82&nbsp;Hz. An 8-string's low F♯ is about 46&nbsp;Hz and a 9-string's low C♯ about 35&nbsp;Hz, so far more of the signal hitting the amp is sub-bass.</p>
+  <p>That's why "less bass on the amp" rarely fixes it: the mud is already made. The fix is to send less low end <i>into</i> the gain.</p>
+
+  <h2>1. Tighten before the amp</h2>
+  <ul>
+    <li><b>Boost Tight</b> (Precision Boost) cuts the low end that goes into the amp. Thall 8-String sets it to 650&nbsp;Hz, up from 450&nbsp;Hz.</li>
+    <li><b>Tight</b> on the amp does the same inside the preamp: 140&nbsp;Hz instead of 110&nbsp;Hz.</li>
+    <li>Raise these until the low notes stop flubbing on fast palm mutes, then stop. Too far and the riff loses weight.</li>
+  </ul>
+
+  <h2>2. Put the weight back after the gain</h2>
+  <p>The low end you cut before the amp comes back after it, where it no longer muddies the distortion: Resonance in the power amp (Thall: 6.5 at 70&nbsp;Hz) and Cab Thump (5.0&nbsp;dB at 80&nbsp;Hz). Both are tuned lower than the defaults to suit the lower strings.</p>
+
+  <h2>3. Mids: where the note lives</h2>
+  <p>On a low string you hear the pitch mostly from its upper harmonics. Thall 8-String raises Mid to 7.0 and moves Mid Freq up to 850&nbsp;Hz, and cuts 2.5&nbsp;dB at 500&nbsp;Hz on the EQ to keep the low mids from building up.</p>
+  <p>A variation used on a slower, heavier riff: starting from Thall 8-String, Gain down to 5.1, Bass 8.1, Mid 8.6, Mid Freq down to 500&nbsp;Hz, Treble 4.1 and Boost Tone 4.3. Less gain and more low mids, with the tightening before the amp left as it was.</p>
+
+  <h2>4. Gate: let it hear the low string</h2>
+  <p>The gate listens through its own key filter. Thall 8-String lowers <b>Gate Key HPF</b> to 70&nbsp;Hz so the gate hears more of a low note and doesn't close on a held chug. It also uses a higher threshold (−52&nbsp;dB) and a shorter release (30&nbsp;ms) for hard stops. More in the <a href="../djent-noise-gate-settings/">noise gate guide</a>.</p>
+
+  <h2>5. Low cut: under the lowest note</h2>
+  <p>Thall 8-String's EQ Low Cut sits at 45&nbsp;Hz, just under an 8-string's low F♯ (about 46&nbsp;Hz). On a 9-string tuned to low C♯ (about 35&nbsp;Hz), try lowering it to around 30&nbsp;Hz, or leave it and let the bass guitar carry that octave in the mix.</p>
+
+  <h2>6. Tune it</h2>
+  <p>The built-in tuner reads down to a 9-string's low C♯1 (about 34.6&nbsp;Hz). A slightly flat low string sounds like mud even with perfect settings.</p>
+
+  <h2>The Thall 8-String preset, value by value</h2>
+  <div class="tbl"><table>
+    <tr><th>Control</th><th>Default</th><th>Thall 8-String</th></tr>
+    <tr><td>Boost Tight</td><td class="n">450 Hz</td><td class="n">650 Hz</td></tr><tr><td>Boost Mid Hump</td><td class="n">5.0 dB</td><td class="n">6.0 dB</td></tr><tr><td>Gain</td><td class="n">6.5</td><td class="n">7.6</td></tr><tr><td>Gain Stages</td><td class="n">3 Stage</td><td class="n">4 Stage</td></tr><tr><td>Tight (amp)</td><td class="n">110 Hz</td><td class="n">140 Hz</td></tr><tr><td>Bass</td><td class="n">5.0</td><td class="n">4.2</td></tr><tr><td>Mid</td><td class="n">6.0</td><td class="n">7.0</td></tr><tr><td>Mid Freq</td><td class="n">700 Hz</td><td class="n">850 Hz</td></tr><tr><td>Treble</td><td class="n">6.0</td><td class="n">5.5</td></tr><tr><td>Resonance / Freq</td><td class="n">6.0 / 85 Hz</td><td class="n">6.5 / 70 Hz</td></tr><tr><td>Gate Threshold</td><td class="n">−58 dB</td><td class="n">−52 dB</td></tr><tr><td>Gate Release</td><td class="n">45 ms</td><td class="n">30 ms</td></tr><tr><td>Gate Key HPF</td><td class="n">90 Hz</td><td class="n">70 Hz</td></tr><tr><td>EQ Low Cut</td><td class="n">40 Hz</td><td class="n">45 Hz</td></tr><tr><td>EQ 63 / 500 / 2k</td><td class="n">0 / 0 / 0 dB</td><td class="n">−2 / −2.5 / +1.5 dB</td></tr><tr><td>Cab Thump / Freq</td><td class="n">5.5 dB / 95 Hz</td><td class="n">5.0 dB / 80 Hz</td></tr>
+  </table></div>
+  <p>Everything not listed is the factory default.</p>
+
+  <h2>More guides</h2>
+  <ul>
+    <li><a href="../../notes/djent-tone-on-mac/">Djent tone on Mac: Logic Pro and GarageBand setup</a></li>
+    <li><a href="../../notes/djent-noise-gate-settings/">Djent noise gate settings</a></li>
+  </ul>
+
+  <div class="cta">
+    <p>DjentForge is a djent and modern metal amp sim plugin. The beta is free through December 27, 2026: AU, VST3 and standalone on Mac (Apple Silicon and Intel), VST3 and standalone on Windows 10/11. Send feedback during the beta and you get a permanent license.</p>
+    <a class="btn btn-w" href="../../#download">Get the free beta</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener" data-goatcounter-click="form-guide-ers-en">Beta sign-up · feedback</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>Djent and modern metal amp sim plugin</p>
+    <p class="small"><a href="../../">English</a> · <a href="../../ko/">한국어</a> · <a href="../../ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS, Logic Pro and GarageBand are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

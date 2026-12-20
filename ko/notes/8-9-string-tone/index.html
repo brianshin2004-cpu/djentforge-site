@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8현·9현 기타 톤 세팅: 저음이 뭉개지지 않게 (젠트) | DjentForge</title>
+<meta name="description" content="8현·9현 기타의 저음을 타이트하게 잡는 세팅. 부스트 Tight, 앰프 Tight, 게이트 키 필터, 로우 컷, 미드를 무료 젠트 프리셋의 실제 값과 함께 정리했습니다.">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="8현·9현 기타 톤 세팅: 저음이 뭉개지지 않게">
+<meta property="og:description" content="8현·9현 기타의 저음을 타이트하게 잡는 세팅. 부스트 Tight, 앰프 Tight, 게이트 키 필터, 로우 컷, 미드를 무료 젠트 프리셋의 실제 값과 함께 정리했습니다.">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/8-9-string-tone/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/8-9-string-tone/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/8-9-string-guitar-tone/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/8-9-string-tone/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/8-9-string-tone/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/8-9-string-guitar-tone/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "ko", "headline": "8현·9현 기타 톤 세팅: 저음이 뭉개지지 않게", "description": "8현·9현 기타의 저음을 타이트하게 잡는 세팅. 부스트 Tight, 앰프 Tight, 게이트 키 필터, 로우 컷, 미드를 무료 젠트 프리셋의 실제 값과 함께 정리했습니다.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/8-9-string-tone/", "about": ["8현 기타 톤", "9현 기타", "젠트 톤", "확장음역 기타", "기타 앰프 플러그인"]}
+</script>
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../styles.css?v=3.9.1-7">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../../ko/" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../ko/#features">기능</a>
+      <a href="../../../ko/#sound">사운드</a>
+      <a href="../../../notes/">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../../ko/#download">다운로드</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../../ko/">DjentForge</a> / 가이드</p>
+  <h1>8현·9현 기타 톤 세팅: 저음이 뭉개지지 않게</h1>
+  <p class="meta">2026년 12월 20일 · <a href="../../../notes/8-9-string-guitar-tone/" hreflang="en">English</a> · <a href="../../../ja/notes/8-9-string-tone/" hreflang="ja">日本語</a></p>
+
+  <div class="tldr">
+    <p><b>요약</b></p>
+    <ul>
+      <li>8현의 가장 낮은 F♯은 약 46&nbsp;Hz, 9현의 C♯은 약 35&nbsp;Hz입니다. 이렇게 낮은 음을 크게 찌그러뜨리면 뭉개집니다.</li>
+      <li>앰프 뒤에서 베이스를 줄이기보다, 앰프 <i>앞에서</i> 저음을 자르세요 (부스트 Tight, 앰프 Tight).</li>
+      <li>게이트가 낮은 줄을 잘 듣게 키 필터를 낮추고, 로우 컷은 가장 낮은 음보다 아래에 둡니다.</li>
+      <li><b>Thall 8-String</b> 프리셋이 이걸 다 해 둔 세팅입니다. 정확한 값은 아래 표에 있습니다.</li>
+    </ul>
+  </div>
+
+  <h2>낮은 줄이 뭉개지는 이유</h2>
+  <p>디스토션은 음마다 배음을 더할 뿐 아니라 여러 음과 저음 에너지를 서로 섞습니다. 입력이 낮고 클수록 결과가 더 번집니다. 6현의 가장 낮은 E는 약 82&nbsp;Hz인데, 8현의 F♯은 약 46&nbsp;Hz, 9현의 C♯은 약 35&nbsp;Hz라서 앰프에 들어가는 신호 중 초저역이 훨씬 많습니다.</p>
+  <p>그래서 "앰프 베이스를 줄이기"로는 잘 안 고쳐집니다. 뭉개짐은 이미 만들어졌기 때문입니다. 게인 <i>앞으로</i> 들어가는 저음을 줄여야 합니다.</p>
+
+  <h2>1. 앰프 앞에서 조이기</h2>
+  <ul>
+    <li><b>Boost Tight</b>(프리시전 부스트)는 앰프로 들어가는 소리의 저음을 깎습니다. Thall 8-String은 기본 450&nbsp;Hz에서 650&nbsp;Hz로 올렸습니다.</li>
+    <li>앰프의 <b>Tight</b>도 프리앰프 안에서 같은 일을 합니다: 110&nbsp;Hz 대신 140&nbsp;Hz.</li>
+    <li>빠른 팜뮤트에서 낮은 음이 퍼지지 않을 때까지만 올리세요. 너무 올리면 리프가 가벼워집니다.</li>
+  </ul>
+
+  <h2>2. 무게감은 게인 뒤에서 되돌리기</h2>
+  <p>앰프 앞에서 자른 저음은 디스토션을 흐리지 않는 앰프 뒤에서 되돌립니다. 파워 앰프의 Resonance(Thall: 70&nbsp;Hz에서 6.5)와 Cab Thump(80&nbsp;Hz에서 5.0&nbsp;dB)입니다. 둘 다 낮은 줄에 맞게 기본값보다 낮은 주파수에 맞췄습니다.</p>
+
+  <h2>3. 미드: 음이 들리는 곳</h2>
+  <p>낮은 줄은 음정을 주로 위쪽 배음으로 듣습니다. Thall 8-String은 Mid를 7.0으로 올리고 Mid Freq를 850&nbsp;Hz로 옮겼고, EQ에서 500&nbsp;Hz를 2.5&nbsp;dB 깎아 중저역이 쌓이지 않게 했습니다.</p>
+  <p>느리고 무거운 리프에 쓴 변형도 있습니다. Thall 8-String에서 Gain을 5.1로 내리고, Bass 8.1, Mid 8.6, Mid Freq를 500&nbsp;Hz로 내리고, Treble 4.1, Boost Tone 4.3. 게인은 줄이고 중저역은 늘리되, 앰프 앞에서 조이는 세팅은 그대로 뒀습니다.</p>
+
+  <h2>4. 게이트: 낮은 줄을 듣게</h2>
+  <p>게이트는 자기 키 필터를 거친 소리를 듣고 열고 닫습니다. Thall 8-String은 <b>Gate Key HPF</b>를 70&nbsp;Hz로 낮춰서 게이트가 낮은 음을 더 잘 듣고, 길게 누르는 처그에서 닫히지 않게 했습니다. 끊어 치는 리프를 위해 스레시홀드는 높게(−52&nbsp;dB), 릴리즈는 짧게(30&nbsp;ms) 했습니다. 자세한 건 <a href="../djent-noise-gate/">노이즈 게이트 세팅</a>에 있습니다.</p>
+
+  <h2>5. 로우 컷: 가장 낮은 음보다 아래</h2>
+  <p>Thall 8-String의 EQ Low Cut은 45&nbsp;Hz로, 8현의 F♯(약 46&nbsp;Hz) 바로 아래입니다. 낮은 C♯(약 35&nbsp;Hz)으로 맞춘 9현이라면 30&nbsp;Hz 정도로 내려 보거나, 그대로 두고 그 옥타브는 믹스에서 베이스 기타에 맡기세요.</p>
+
+  <h2>6. 튜닝부터</h2>
+  <p>내장 튜너는 9현의 C♯1(약 34.6&nbsp;Hz)까지 읽습니다. 낮은 줄이 조금만 낮아도 세팅과 상관없이 뭉개져 들립니다.</p>
+
+  <h2>Thall 8-String 프리셋 값 전체</h2>
+  <div class="tbl"><table>
+    <tr><th>노브</th><th>기본값</th><th>Thall 8-String</th></tr>
+    <tr><td>Boost Tight</td><td class="n">450 Hz</td><td class="n">650 Hz</td></tr><tr><td>Boost Mid Hump</td><td class="n">5.0 dB</td><td class="n">6.0 dB</td></tr><tr><td>Gain</td><td class="n">6.5</td><td class="n">7.6</td></tr><tr><td>Gain Stages</td><td class="n">3 Stage</td><td class="n">4 Stage</td></tr><tr><td>Tight (amp)</td><td class="n">110 Hz</td><td class="n">140 Hz</td></tr><tr><td>Bass</td><td class="n">5.0</td><td class="n">4.2</td></tr><tr><td>Mid</td><td class="n">6.0</td><td class="n">7.0</td></tr><tr><td>Mid Freq</td><td class="n">700 Hz</td><td class="n">850 Hz</td></tr><tr><td>Treble</td><td class="n">6.0</td><td class="n">5.5</td></tr><tr><td>Resonance / Freq</td><td class="n">6.0 / 85 Hz</td><td class="n">6.5 / 70 Hz</td></tr><tr><td>Gate Threshold</td><td class="n">−58 dB</td><td class="n">−52 dB</td></tr><tr><td>Gate Release</td><td class="n">45 ms</td><td class="n">30 ms</td></tr><tr><td>Gate Key HPF</td><td class="n">90 Hz</td><td class="n">70 Hz</td></tr><tr><td>EQ Low Cut</td><td class="n">40 Hz</td><td class="n">45 Hz</td></tr><tr><td>EQ 63 / 500 / 2k</td><td class="n">0 / 0 / 0 dB</td><td class="n">−2 / −2.5 / +1.5 dB</td></tr><tr><td>Cab Thump / Freq</td><td class="n">5.5 dB / 95 Hz</td><td class="n">5.0 dB / 80 Hz</td></tr>
+  </table></div>
+  <p>표에 없는 값은 모두 기본값입니다.</p>
+
+  <h2>다른 가이드</h2>
+  <ul>
+    <li><a href="../../../ko/notes/mac-djent-tone/">맥에서 젠트 톤 만들기: 로직 프로·개러지밴드 세팅</a></li>
+    <li><a href="../../../ko/notes/djent-noise-gate/">젠트 노이즈 게이트 세팅</a></li>
+  </ul>
+
+  <div class="cta">
+    <p>DjentForge는 젠트·모던 메탈용 기타 앰프 플러그인입니다. 2026년 12월 27일까지 무료 베타이고, Mac(AU · VST3 · 단독 실행, Apple Silicon · Intel)과 Windows 10/11(VST3 · 단독 실행)에서 쓸 수 있습니다. 기간 안에 피드백을 보내 주시면 영구 라이선스를 드립니다.</p>
+    <a class="btn btn-w" href="../../../ko/#download">무료 베타 받기</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener" data-goatcounter-click="form-guide-ers-ko">베타 신청 · 피드백</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../../ko/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>젠트·모던 메탈용 기타 앰프 플러그인</p>
+    <p class="small"><a href="../../../">English</a> · <a href="../../../ko/">한국어</a> · <a href="../../../ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS, Logic Pro and GarageBand are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

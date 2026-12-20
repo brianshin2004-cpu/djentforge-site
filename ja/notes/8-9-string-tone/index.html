@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8弦・9弦ギターの音作り：低音をタイトにする設定（ジェント） | DjentForge</title>
+<meta name="description" content="8弦・9弦ギターの低音をタイトにする設定。ブーストのTight、アンプのTight、ゲートのキーフィルター、ローカット、ミッドを、無料ジェント プリセットの実際の値と一緒に解説します。">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="8弦・9弦ギターの音作り：低音がつぶれない設定">
+<meta property="og:description" content="8弦・9弦ギターの低音をタイトにする設定。ブーストのTight、アンプのTight、ゲートのキーフィルター、ローカット、ミッドを、無料ジェント プリセットの実際の値と一緒に解説します。">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/8-9-string-tone/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/8-9-string-tone/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/8-9-string-guitar-tone/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/8-9-string-tone/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/8-9-string-tone/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/8-9-string-guitar-tone/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "ja", "headline": "8弦・9弦ギターの音作り：低音がつぶれない設定", "description": "8弦・9弦ギターの低音をタイトにする設定。ブーストのTight、アンプのTight、ゲートのキーフィルター、ローカット、ミッドを、無料ジェント プリセットの実際の値と一緒に解説します。", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/8-9-string-tone/", "about": ["8弦ギター 音作り", "9弦ギター", "ジェント", "多弦ギター", "アンプシミュレーター"]}
+</script>
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../styles.css?v=3.9.1-7">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../../ja/" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../notes/">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../../ja/#download">ダウンロード</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../../ja/">DjentForge</a> / 音作りガイド</p>
+  <h1>8弦・9弦ギターの音作り：低音がつぶれない設定</h1>
+  <p class="meta">2026年12月20日 · <a href="../../../notes/8-9-string-guitar-tone/" hreflang="en">English</a> · <a href="../../../ko/notes/8-9-string-tone/" hreflang="ko">한국어</a></p>
+
+  <div class="tldr">
+    <p><b>要点</b></p>
+    <ul>
+      <li>8弦のいちばん低いF♯は約46&nbsp;Hz、9弦のC♯は約35&nbsp;Hz。これほど低い音を大きく歪ませるとつぶれます。</li>
+      <li>アンプの後ろでベースを下げるより、アンプの<i>前で</i>低音を削ります（ブーストTight、アンプTight）。</li>
+      <li>ゲートが低い弦をよく聞けるようにキーフィルターを下げ、ローカットは最低音より下に置きます。</li>
+      <li><b>Thall 8-String</b>プリセットがこれを全部やっています。正確な値は下の表にあります。</li>
+    </ul>
+  </div>
+
+  <h2>低い弦がつぶれる理由</h2>
+  <p>歪みは音ごとに倍音を足すだけでなく、複数の音や低音のエネルギーを混ぜ合わせます。入力が低く大きいほど、にじみます。6弦の最低音Eは約82&nbsp;Hzですが、8弦のF♯は約46&nbsp;Hz、9弦のC♯は約35&nbsp;Hzなので、アンプに入る信号のうち超低域がずっと多くなります。</p>
+  <p>だから「アンプのベースを下げる」ではあまり直りません。つぶれはもう起きているからです。ゲインの<i>前に</i>入る低音を減らします。</p>
+
+  <h2>1. アンプの前で締める</h2>
+  <ul>
+    <li><b>Boost Tight</b>（プレシジョン・ブースト）はアンプに入る音の低域を削ります。Thall 8-Stringは初期値450&nbsp;Hzから650&nbsp;Hzに上げています。</li>
+    <li>アンプの<b>Tight</b>もプリアンプの中で同じ働きをします：110&nbsp;Hzではなく140&nbsp;Hz。</li>
+    <li>速いブリッジミュートで低い音がぼやけなくなるところまで上げたら止めます。上げすぎるとリフが軽くなります。</li>
+  </ul>
+
+  <h2>2. 重さはゲインの後ろで戻す</h2>
+  <p>アンプの前で削った低音は、歪みを濁さないアンプの後ろで戻します。パワーアンプのResonance（Thall：70&nbsp;Hzで6.5）とCab Thump（80&nbsp;Hzで5.0&nbsp;dB）です。どちらも低い弦に合わせて初期値より低い周波数にしています。</p>
+
+  <h2>3. ミッド：音程が聞こえるところ</h2>
+  <p>低い弦の音程は、おもに上の倍音で聞こえます。Thall 8-StringはMidを7.0に上げてMid Freqを850&nbsp;Hzに移し、EQで500&nbsp;Hzを2.5&nbsp;dB削って中低域がたまらないようにしています。</p>
+  <p>遅く重いリフで使った変化形もあります。Thall 8-StringからGainを5.1に下げ、Bass 8.1、Mid 8.6、Mid Freqを500&nbsp;Hzに下げ、Treble 4.1、Boost Tone 4.3。ゲインを減らして中低域を増やし、アンプの前で締める設定はそのままです。</p>
+
+  <h2>4. ゲート：低い弦を聞かせる</h2>
+  <p>ゲートは自分のキーフィルターを通した音を聞いて開閉します。Thall 8-Stringは<b>Gate Key HPF</b>を70&nbsp;Hzに下げ、ゲートが低い音をよく聞けるようにして、伸ばした刻みの途中で閉じないようにしています。止めの多いリフ向けに、スレッショルドは高め（−52&nbsp;dB）、リリースは短め（30&nbsp;ms）です。詳しくは<a href="../djent-noise-gate/">ノイズゲート設定</a>へ。</p>
+
+  <h2>5. ローカット：最低音より下に</h2>
+  <p>Thall 8-StringのEQ Low Cutは45&nbsp;Hzで、8弦のF♯（約46&nbsp;Hz）のすぐ下です。低いC♯（約35&nbsp;Hz）に合わせた9弦なら、30&nbsp;Hzくらいまで下げてみるか、そのままにしてそのオクターブはミックスでベースに任せましょう。</p>
+
+  <h2>6. まずチューニング</h2>
+  <p>内蔵チューナーは9弦のC♯1（約34.6&nbsp;Hz）まで読めます。低い弦が少し低いだけで、設定に関係なくつぶれて聞こえます。</p>
+
+  <h2>Thall 8-Stringプリセットの値</h2>
+  <div class="tbl"><table>
+    <tr><th>つまみ</th><th>初期値</th><th>Thall 8-String</th></tr>
+    <tr><td>Boost Tight</td><td class="n">450 Hz</td><td class="n">650 Hz</td></tr><tr><td>Boost Mid Hump</td><td class="n">5.0 dB</td><td class="n">6.0 dB</td></tr><tr><td>Gain</td><td class="n">6.5</td><td class="n">7.6</td></tr><tr><td>Gain Stages</td><td class="n">3 Stage</td><td class="n">4 Stage</td></tr><tr><td>Tight (amp)</td><td class="n">110 Hz</td><td class="n">140 Hz</td></tr><tr><td>Bass</td><td class="n">5.0</td><td class="n">4.2</td></tr><tr><td>Mid</td><td class="n">6.0</td><td class="n">7.0</td></tr><tr><td>Mid Freq</td><td class="n">700 Hz</td><td class="n">850 Hz</td></tr><tr><td>Treble</td><td class="n">6.0</td><td class="n">5.5</td></tr><tr><td>Resonance / Freq</td><td class="n">6.0 / 85 Hz</td><td class="n">6.5 / 70 Hz</td></tr><tr><td>Gate Threshold</td><td class="n">−58 dB</td><td class="n">−52 dB</td></tr><tr><td>Gate Release</td><td class="n">45 ms</td><td class="n">30 ms</td></tr><tr><td>Gate Key HPF</td><td class="n">90 Hz</td><td class="n">70 Hz</td></tr><tr><td>EQ Low Cut</td><td class="n">40 Hz</td><td class="n">45 Hz</td></tr><tr><td>EQ 63 / 500 / 2k</td><td class="n">0 / 0 / 0 dB</td><td class="n">−2 / −2.5 / +1.5 dB</td></tr><tr><td>Cab Thump / Freq</td><td class="n">5.5 dB / 95 Hz</td><td class="n">5.0 dB / 80 Hz</td></tr>
+  </table></div>
+  <p>表にない値はすべて初期値です。</p>
+
+  <h2>ほかのガイド</h2>
+  <ul>
+    <li><a href="../../../ja/notes/mac-djent-tone/">Macでジェントの音作り：Logic Pro・GarageBandの設定</a></li>
+    <li><a href="../../../ja/notes/djent-noise-gate/">ジェントのノイズゲート設定</a></li>
+  </ul>
+
+  <div class="cta">
+    <p>DjentForgeはジェント／モダンメタル用のギターアンプシミュレーター プラグインです。2026年12月27日まで無料ベータで、Mac（AU · VST3 · スタンドアロン、Apple Silicon · Intel）とWindows 10/11（VST3 · スタンドアロン）で使えます。期間中にフィードバックを送ってくれた方には永久ライセンスを差し上げます。</p>
+    <a class="btn btn-w" href="../../../ja/#download">無料ベータをダウンロード</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener" data-goatcounter-click="form-guide-ers-ja">ベータ申し込み・フィードバック</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../../ja/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>ジェント／モダンメタル用ギターアンプシミュレーター</p>
+    <p class="small"><a href="../../../">English</a> · <a href="../../../ko/">한국어</a> · <a href="../../../ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS, Logic Pro and GarageBand are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

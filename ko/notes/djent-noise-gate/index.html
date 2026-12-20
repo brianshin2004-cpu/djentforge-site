@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>젠트 노이즈 게이트 세팅: 스레시홀드·릴리즈·키 필터 | DjentForge</title>
+<meta name="description" content="젠트처럼 끊어 치는 메탈 리프에 맞는 노이즈 게이트 세팅. 스레시홀드, 홀드, 릴리즈, 레인지, 키 필터를 순서대로, 실제 프리셋의 게이트 값과 함께 정리했습니다.">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="젠트 노이즈 게이트 세팅">
+<meta property="og:description" content="젠트처럼 끊어 치는 메탈 리프에 맞는 노이즈 게이트 세팅. 스레시홀드, 홀드, 릴리즈, 레인지, 키 필터를 순서대로, 실제 프리셋의 게이트 값과 함께 정리했습니다.">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/djent-noise-gate/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/djent-noise-gate/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/djent-noise-gate-settings/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/djent-noise-gate/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/djent-noise-gate/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/djent-noise-gate-settings/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "ko", "headline": "젠트 노이즈 게이트 세팅", "description": "젠트처럼 끊어 치는 메탈 리프에 맞는 노이즈 게이트 세팅. 스레시홀드, 홀드, 릴리즈, 레인지, 키 필터를 순서대로, 실제 프리셋의 게이트 값과 함께 정리했습니다.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/djent-noise-gate/", "about": ["노이즈 게이트 세팅", "젠트", "메탈 기타", "기타 앰프 플러그인"]}
+</script>
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../styles.css?v=3.9.1-7">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../../ko/" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../ko/#features">기능</a>
+      <a href="../../../ko/#sound">사운드</a>
+      <a href="../../../notes/">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../../ko/#download">다운로드</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../../ko/">DjentForge</a> / 가이드</p>
+  <h1>젠트 노이즈 게이트 세팅</h1>
+  <p class="meta">2026년 12월 20일 · <a href="../../../notes/djent-noise-gate-settings/" hreflang="en">English</a> · <a href="../../../ja/notes/djent-noise-gate/" hreflang="ja">日本語</a></p>
+
+  <div class="tldr">
+    <p><b>요약</b></p>
+    <ul>
+      <li>젠트에서는 처그 사이의 무음도 리프의 일부라서, 게이트가 앰프만큼 중요합니다.</li>
+      <li>게인 <i>앞에서</i> 깨끗한 DI를 게이트하고, 같은 게이트를 앰프 뒤에도 한 번 더 걸어 앰프 잡음까지 끊습니다.</li>
+      <li>스레시홀드는 기타를 쉬게 한 상태에서 맞추고, 길게 울리는 음으로 확인합니다. 끊는 리프는 릴리즈 짧게, 리드는 길게.</li>
+      <li>시작점: 스레시홀드 −58&nbsp;dB, 릴리즈 45&nbsp;ms (DjentForge 기본값). 딱 끊기는 리프: −52&nbsp;dB, 30&nbsp;ms.</li>
+    </ul>
+  </div>
+
+  <h2>게이트는 어디에</h2>
+  <p>게인을 많이 올리면 기타와 함께 잡음도 커집니다. 디스토션 뒤에 있는 게이트는 작은 음의 꼬리와 큰 잡음을 구분해야 해서 어렵습니다. 디스토션 앞의 게이트는 깨끗한 DI를 듣기 때문에 연주와 무음의 차이가 훨씬 분명합니다.</p>
+  <p>DjentForge의 게이트는 깨끗한 DI를 듣고, 같은 열림·닫힘을 앰프 앞에 걸고, <b>Post Amp</b>가 켜져 있으면(기본값) 앰프 뒤에도 한 번 더 겁니다. DI를 키로 쓰는 게이트, 젠트에서 흔히 쓰는 방식입니다.</p>
+
+  <h2>1. 스레시홀드</h2>
+  <ol>
+    <li>줄을 손으로 잡아 소리를 멈추고, 음 사이의 잡음이 없어질 때까지 스레시홀드를 올립니다.</li>
+    <li>음이나 코드를 길게 울려 봅니다. 끝이 잘리면 스레시홀드를 몇 dB 내립니다.</li>
+    <li>가장 빠른 팜뮤트 부분을 쳐 봅니다. 모든 타격에 게이트가 열려야 합니다. 작은 타격이 묻히면 스레시홀드를 내립니다.</li>
+  </ol>
+
+  <h2>2. 릴리즈와 홀드</h2>
+  <p>릴리즈는 연주를 멈춘 뒤 게이트가 닫히는 속도입니다. 끊어 치는 리듬은 짧게(20~45&nbsp;ms), 리드나 울리는 코드는 길게 둡니다. Glass Lead 프리셋은 120&nbsp;ms입니다. 홀드는 릴리즈가 시작되기 전에 게이트를 잠깐 열어 둡니다. 줄어드는 음에서 게이트가 떨리듯 열렸다 닫혔다 하면 올리세요.</p>
+
+  <h2>3. 키 필터 (Key HPF)</h2>
+  <p>키 필터는 내가 듣는 소리가 아니라 게이트가 <i>듣는</i> 소리에 거는 하이패스입니다. 높이면 게이트가 피킹 어택에 더 반응하고, 저음 울림이나 다른 줄의 울림에는 덜 반응합니다. 낮추면 낮은 줄을 더 잘 들어서, 길게 누르는 낮은 처그에서 닫히지 않습니다. 8현·9현이면 낮추세요. Thall 8-String은 70&nbsp;Hz입니다.</p>
+
+  <h2>4. 레인지와 어택</h2>
+  <p>레인지는 게이트가 닫혔을 때 소리를 얼마나 줄일지입니다. −90&nbsp;dB면 거의 무음입니다. 사이가 너무 죽은 것처럼 들리면 −30&nbsp;dB 정도로 해 보세요. 어택은 보통 기본값 0.3&nbsp;ms로 두면 됩니다. 길게 하면 피킹이 부드러워집니다.</p>
+
+  <h2>모든 노브와 범위</h2>
+  <div class="tbl"><table>
+    <tr><th>노브</th><th>범위</th><th>기본값</th></tr>
+    <tr><td>Threshold</td><td class="n">−96 … 0 dB</td><td class="n">−58 dB</td></tr><tr><td>Attack</td><td class="n">0.05 … 20 ms</td><td class="n">0.3 ms</td></tr><tr><td>Hold</td><td class="n">0 … 250 ms</td><td class="n">12 ms</td></tr><tr><td>Release</td><td class="n">1 … 600 ms</td><td class="n">45 ms</td></tr><tr><td>Range</td><td class="n">−100 … 0 dB</td><td class="n">−90 dB</td></tr><tr><td>Key HPF</td><td class="n">20 … 1000 Hz</td><td class="n">90 Hz</td></tr><tr><td>Post Amp</td><td class="n">On / Off</td><td class="n">On</td></tr>
+  </table></div>
+
+  <h2>프리셋의 게이트 값</h2>
+  <div class="tbl"><table>
+    <tr><th>프리셋</th><th>Threshold</th><th>Release</th><th>Key HPF</th></tr>
+    <tr><td>Modern Djent Rhythm</td><td class="n">−58 dB</td><td class="n">45 ms</td><td class="n">90 Hz</td></tr><tr><td>Thall 8-String</td><td class="n">−52 dB</td><td class="n">30 ms</td><td class="n">70 Hz</td></tr><tr><td>Seven-String Chug</td><td class="n">−60 dB</td><td class="n">45 ms</td><td class="n">90 Hz</td></tr><tr><td>Tight &amp; Dry (DI Monitor)</td><td class="n">−58 dB</td><td class="n">20 ms (Hold 5 ms)</td><td class="n">90 Hz</td></tr><tr><td>Glass Lead</td><td class="n">−66 dB</td><td class="n">120 ms</td><td class="n">90 Hz</td></tr>
+  </table></div>
+  <p>나머지 신호 순서는 <a href="../djent-tone-guide/">젠트 톤 7단계 체크리스트</a>를 보세요.</p>
+
+  <h2>다른 가이드</h2>
+  <ul>
+    <li><a href="../../../ko/notes/mac-djent-tone/">맥에서 젠트 톤 만들기: 로직 프로·개러지밴드 세팅</a></li>
+    <li><a href="../../../ko/notes/8-9-string-tone/">8현·9현 기타 톤 세팅: 저음이 뭉개지지 않게</a></li>
+  </ul>
+
+  <div class="cta">
+    <p>DjentForge는 젠트·모던 메탈용 기타 앰프 플러그인입니다. 2026년 12월 27일까지 무료 베타이고, Mac(AU · VST3 · 단독 실행, Apple Silicon · Intel)과 Windows 10/11(VST3 · 단독 실행)에서 쓸 수 있습니다. 기간 안에 피드백을 보내 주시면 영구 라이선스를 드립니다.</p>
+    <a class="btn btn-w" href="../../../ko/#download">무료 베타 받기</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener" data-goatcounter-click="form-guide-gate-ko">베타 신청 · 피드백</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../../ko/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>젠트·모던 메탈용 기타 앰프 플러그인</p>
+    <p class="small"><a href="../../../">English</a> · <a href="../../../ko/">한국어</a> · <a href="../../../ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS, Logic Pro and GarageBand are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
