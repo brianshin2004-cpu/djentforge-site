@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overdrive Settings Guide: Drive, Tone, Level, Tight, Bite | DjentForge</title>
+<meta name="description" content="Overdrive settings for crunch, cutting rhythm, lead and a tight boost into high gain, with what each knob value really does, computed from the pedal's code.">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Overdrive settings: Drive, Tone and Level for each use">
+<meta property="og:description" content="Overdrive settings for crunch, cutting rhythm, lead and a tight boost into high gain, with what each knob value really does, computed from the pedal's code.">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive-settings/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive-settings/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive-settings/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive-settings/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive-settings/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive-settings/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "en", "headline": "Overdrive settings: Drive, Tone and Level for each use", "description": "Overdrive settings for crunch, cutting rhythm, lead and a tight boost into high gain, with what each knob value really does, computed from the pedal's code.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive-settings/", "about": ["overdrive settings", "guitar overdrive", "crunch tone", "boost", "amp sim plugin"]}
+</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css?v=3.9.1-7">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../#features">Features</a>
+      <a href="../../#sound">Sound</a>
+      <a href="../../notes/">Guides & notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../">DjentForge</a> / Guides</p>
+  <h1>Overdrive settings: Drive, Tone and Level for each use</h1>
+  <p class="meta">December 22, 2026 · <a href="../../ko/notes/overdrive-settings/" hreflang="ko">한국어</a> · <a href="../../ja/notes/overdrive-settings/" hreflang="ja">日本語</a></p>
+
+  <div class="tldr">
+    <p><b>Short version</b></p>
+    <ul>
+      <li>Decide the job first: does the pedal <b>make</b> the crunch (amp gain low), or <b>push</b> a high-gain amp (Drive low, Level high)?</li>
+      <li>Up to Drive 3 it stays almost clean (under 3% distortion); about 10% at 5 and 27% at 7.5. Start rhythm at 3 to 5.5, lead at 7 to 8.</li>
+      <li>Tight only cuts lows in the part that gets clipped. At 350&nbsp;Hz the open low E goes in about 13&nbsp;dB lower, so chords don't smear.</li>
+      <li>Level 0&nbsp;dB plays at about the bypassed loudness. Leave it at 0 when you compare on and off.</li>
+    </ul>
+  </div>
+
+  <h2>1. First decide: make the sound, or push the amp?</h2>
+  <p>There are two ways to use an overdrive.</p>
+  <ul>
+    <li><b>The pedal makes the sound</b>: keep the amp gain low, around 2.5 to 4.5, and get the crunch from the pedal's Drive. This is the bright, open-chord J-pop and J-rock guitar sound.</li>
+    <li><b>The pedal pushes the amp</b>: in front of an amp that already has plenty of gain, set Drive near 0 and Level high. The pedal stays nearly clean and only trims lows and lifts upper mids on the way in. Palm mutes tighten up.</li>
+  </ul>
+  <p>Raising both Drive and amp Gain to do both jobs at once is how tones turn to mush. Raise one or the other.</p>
+
+  <h2>2. What each knob value really does</h2>
+  <div class="tbl"><table>
+    <tr><th>Knob</th><th>Value</th><th>What actually changes</th></tr>
+    <tr><td>Drive</td><td>0 / 3 / 5 / 7.5 / 10</td><td>gain in front of the clipper: 6 / 16 / 23 / 32 / 40&nbsp;dB. Distortion (THD) on a 220&nbsp;Hz test tone: 0.2 / 2.8 / 10 / 27 / 37%</td></tr>
+    <tr><td>Tone</td><td>5 / 6 / 7</td><td>high cut at 3.8 / 4.8 / 6.0&nbsp;kHz, shelf above 2.5&nbsp;kHz of 0 / +0.8 / +1.6&nbsp;dB</td></tr>
+    <tr><td>Tight</td><td>280 / 350 / 450 / 600&nbsp;Hz</td><td>the open low E (82&nbsp;Hz) goes into the clipper 11 / 13 / 15 / 17&nbsp;dB lower. The clean signal is not cut</td></tr>
+    <tr><td>Bite</td><td>0 / 5 / 10</td><td>+0 / +6 / +12&nbsp;dB around 2.3&nbsp;kHz (1.2&nbsp;dB per step)</td></tr>
+    <tr><td>Level</td><td>−12 to +12&nbsp;dB</td><td>at 0&nbsp;dB a typical guitar DI plays at about the bypassed loudness</td></tr>
+    </table></div>
+  <p>Distortion figures come from running a 220&nbsp;Hz sine at guitar-DI level (Tone 6, Bite 5, Tight 320&nbsp;Hz) through the plugin's overdrive code. Real chords and picking give different numbers, but it shows how much dirtier each step of Drive gets.</p>
+
+  <h2>3. Starting points by use</h2>
+  <div class="tbl"><table>
+    <tr><th>Use</th><th>Drive</th><th>Tone</th><th>Level</th><th>Tight</th><th>Bite</th><th>Amp Gain</th></tr>
+    <tr><td>Bright crunch (J-Pop Crunch)</td><td>5.5</td><td>6.5</td><td>+4</td><td>350</td><td>6</td><td>3.6</td></tr>
+    <tr><td>16th-note cutting (J-Rock Cutting)</td><td>3</td><td>7</td><td>+3</td><td>450</td><td>7</td><td>2.6</td></tr>
+    <tr><td>Lead (J-Rock Lead)</td><td>7.5</td><td>6</td><td>+3</td><td>280</td><td>5</td><td>4.5</td></tr>
+    <tr><td>Tight boost into high gain*</td><td>0–1</td><td>6</td><td>+6</td><td>700</td><td>5</td><td>unchanged</td></tr>
+    </table></div>
+  <p>The first three rows are the real values of presets that ship with DjentForge. Load one and move only Drive a step or two: that's the quickest way in.</p>
+  <p>* The high-gain boost is not a preset; it's a starting point checked with the same calculation. At Drive 1, Tight 700&nbsp;Hz and Level +6 the pedal itself stays at about 0.1% distortion, and the open low E (82&nbsp;Hz) reaches the amp about 10&nbsp;dB below 1&nbsp;kHz. The djent presets do this job with the separate Precision Boost, so try both.</p>
+
+  <h2>4. Tight works less the harder you play</h2>
+  <p>Tight filters only the copy that gets clipped. At high Drive that copy is clipped almost all the time, so its level is squashed, and the low-end difference Tight made gets squashed with it.</p>
+  <p>With the J-Rock Lead values (Drive 7.5, Tight 280&nbsp;Hz), 82&nbsp;Hz sits about 11.5&nbsp;dB below 1&nbsp;kHz when you play very softly, but only about 2&nbsp;dB below at guitar-DI level. In the same calculation J-Rock Cutting (Drive 3, Tight 450&nbsp;Hz) keeps about 12&nbsp;dB at DI level.</p>
+  <p>So <b>if a high-Drive lead gets boomy</b>, dropping Drive a step or lowering the amp's Bass does more than raising Tight.</p>
+
+  <h2>5. Common mistakes</h2>
+  <ul>
+    <li><b>Hearing louder as better</b>: louder almost always sounds better. Compare on and off at Level 0&nbsp;dB, then raise it only as far as you need.</li>
+    <li><b>Tone too high</b>: at Tone 7 the high cut opens to about 6&nbsp;kHz and the top end rises 1.6&nbsp;dB. With single coils or a bright cab, around 6 is less harsh.</li>
+    <li><b>Bite and amp Presence both maxed</b>: both lift the pick attack. If you raise one, leave the other near its default.</li>
+    <li><b>Same Tight on a 7- or 8-string</b>: lower strings send more low end into the clipper. If the low strings smear, try Tight at 450 to 600&nbsp;Hz. The clean signal is never cut, so it gets less thin than you'd expect.</li>
+  </ul>
+  <p>How the pedal works inside is in <a href="../overdrive/">How our overdrive works</a>; the full chain through amp and cab is in the <a href="../tight-djent-rhythm-tone/">tight djent rhythm tone checklist</a>. A short clip of the J-Rock Lead preset is on <a href="https://youtube.com/shorts/E-iyAjPjw0k" rel="noopener">YouTube</a>.</p>
+
+  <h2>More guides</h2>
+  <ul>
+    <li><a href="../../notes/djent-tone-on-mac/">Djent tone on Mac: Logic Pro and GarageBand setup</a></li>
+    <li><a href="../../notes/8-9-string-guitar-tone/">8- and 9-string guitar tone settings</a></li>
+    <li><a href="../../notes/djent-noise-gate-settings/">Djent noise gate settings</a></li>
+  </ul>
+
+  <div class="cta">
+    <p>DjentForge is a djent and modern metal amp sim plugin. The beta is free through December 27, 2026: AU, VST3 and standalone on Mac (Apple Silicon and Intel), VST3 and standalone on Windows 10/11. Send feedback during the beta and you get a permanent license.</p>
+    <a class="btn btn-w" href="../../#download">Get the free beta</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener" data-goatcounter-click="form-guide-od-en">Beta sign-up · feedback</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>Djent and modern metal amp sim plugin</p>
+    <p class="small"><a href="../../">English</a> · <a href="../../ko/">한국어</a> · <a href="../../ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS, Logic Pro and GarageBand are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

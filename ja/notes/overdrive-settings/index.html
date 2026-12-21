@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>オーバードライブの設定：Drive・Tone・Level・Tight・Biteの用途別の値 | DjentForge</title>
+<meta name="description" content="ギターのオーバードライブ設定を、クランチ、カッティング、リード、ハイゲイン前のブーストに分けてまとめました。つまみの値ごとに実際に変わるゲインと周波数を、プラグインのコードで計算した数値で示します。">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="オーバードライブの設定：用途別のDrive・Tone・Level">
+<meta property="og:description" content="ギターのオーバードライブ設定を、クランチ、カッティング、リード、ハイゲイン前のブーストに分けてまとめました。つまみの値ごとに実際に変わるゲインと周波数を、プラグインのコードで計算した数値で示します。">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive-settings/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive-settings/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive-settings/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive-settings/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive-settings/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive-settings/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "ja", "headline": "オーバードライブの設定：用途別のDrive・Tone・Level", "description": "ギターのオーバードライブ設定を、クランチ、カッティング、リード、ハイゲイン前のブーストに分けてまとめました。つまみの値ごとに実際に変わるゲインと周波数を、プラグインのコードで計算した数値で示します。", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive-settings/", "about": ["オーバードライブ 設定", "ギター オーバードライブ", "クランチ", "ブースト", "アンプシミュレーター"]}
+</script>
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../styles.css?v=3.9.1-7">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../../ja/" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../notes/">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../../ja/#download">ダウンロード</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../../ja/">DjentForge</a> / 音作りガイド</p>
+  <h1>オーバードライブの設定：用途別のDrive・Tone・Level</h1>
+  <p class="meta">2026年12月22日 · <a href="../../../notes/overdrive-settings/" hreflang="en">English</a> · <a href="../../../ko/notes/overdrive-settings/" hreflang="ko">한국어</a></p>
+
+  <div class="tldr">
+    <p><b>要点</b></p>
+    <ul>
+      <li>まず役割を決めます。ペダルでクランチを<b>作る</b>のか（アンプのゲインは低め）、ハイゲインのアンプを<b>押す</b>のか（Driveは低く、Levelは高く）。</li>
+      <li>Drive 3まではほぼクリーン（歪み率3%未満）、5で約10%、7.5で約27%です。リズムは3〜5.5、リードは7〜8から始めてください。</li>
+      <li>Tightはクリップされる側の低音だけを減らします。350&nbsp;Hzなら6弦開放が約13&nbsp;dB小さく入り、コードが潰れません。</li>
+      <li>Level 0&nbsp;dBはペダルを切ったときとほぼ同じ音量です。オン・オフで比べるときはLevelを0にしてください。</li>
+    </ul>
+  </div>
+
+  <h2>1. まず決めること：音を作るか、アンプを押すか</h2>
+  <p>オーバードライブの使い方は大きく2つです。</p>
+  <ul>
+    <li><b>ペダルが音を作る</b>：アンプのゲインは2.5〜4.5くらいに下げ、ペダルのDriveでクランチを作ります。明るくコードが分離するJ-POP・J-ROCKのギターはこの方法です。</li>
+    <li><b>ペダルがアンプを押す</b>：すでにゲインが高いアンプの前で、Driveはほぼ0、Levelは高めにします。ペダルはほぼクリーンなまま、低音を減らして中高域を上げてアンプに送るだけです。ブリッジミュートが締まります。</li>
+  </ul>
+  <p>両方を一度にやろうとしてDriveとアンプのGainを両方上げると、音が潰れます。どちらか一方だけ上げてください。</p>
+
+  <h2>2. つまみの値ごとに実際に変わるもの</h2>
+  <div class="tbl"><table>
+    <tr><th>つまみ</th><th>値</th><th>実際に変わるもの</th></tr>
+    <tr><td>Drive</td><td>0 / 3 / 5 / 7.5 / 10</td><td>クリッパー前のゲイン 6 / 16 / 23 / 32 / 40&nbsp;dB。220&nbsp;Hzのテスト信号での歪み率（THD）0.2 / 2.8 / 10 / 27 / 37%</td></tr>
+    <tr><td>Tone</td><td>5 / 6 / 7</td><td>ハイカット 3.8 / 4.8 / 6.0&nbsp;kHz、2.5&nbsp;kHzより上のシェルフ 0 / +0.8 / +1.6&nbsp;dB</td></tr>
+    <tr><td>Tight</td><td>280 / 350 / 450 / 600&nbsp;Hz</td><td>クリップされる側で6弦開放（82&nbsp;Hz）が11 / 13 / 15 / 17&nbsp;dB小さく入る。原音は削らない</td></tr>
+    <tr><td>Bite</td><td>0 / 5 / 10</td><td>2.3&nbsp;kHz中心で+0 / +6 / +12&nbsp;dB（1目盛り1.2&nbsp;dB）</td></tr>
+    <tr><td>Level</td><td>−12〜+12&nbsp;dB</td><td>0&nbsp;dBなら一般的なギターDIでペダルを切ったときとほぼ同じ音量</td></tr>
+    </table></div>
+  <p>歪み率は、ギターDIくらいの大きさの220&nbsp;Hzのサイン波（Tone 6、Bite 5、Tight 320&nbsp;Hz）をプラグインのオーバードライブのコードに通して計算しました。実際のコードやピッキングでは数値が変わりますが、Driveを1目盛り上げるとどれだけ歪むかの目安になります。</p>
+
+  <h2>3. 用途別のスタート値</h2>
+  <div class="tbl"><table>
+    <tr><th>用途</th><th>Drive</th><th>Tone</th><th>Level</th><th>Tight</th><th>Bite</th><th>アンプGain</th></tr>
+    <tr><td>明るいクランチ（J-Pop Crunch）</td><td>5.5</td><td>6.5</td><td>+4</td><td>350</td><td>6</td><td>3.6</td></tr>
+    <tr><td>16分カッティング（J-Rock Cutting）</td><td>3</td><td>7</td><td>+3</td><td>450</td><td>7</td><td>2.6</td></tr>
+    <tr><td>リード（J-Rock Lead）</td><td>7.5</td><td>6</td><td>+3</td><td>280</td><td>5</td><td>4.5</td></tr>
+    <tr><td>ハイゲイン前のタイトブースト*</td><td>0〜1</td><td>6</td><td>+6</td><td>700</td><td>5</td><td>そのまま</td></tr>
+    </table></div>
+  <p>上の3行はDjentForgeに入っているプリセットの実際の値です。プリセットを読み込んで、Driveだけを1〜2目盛り動かすのが一番早いです。</p>
+  <p>* ハイゲイン用のブーストはプリセットではなく、同じ計算で確かめたスタート値です。Drive 1、Tight 700&nbsp;Hz、Level +6なら、ペダル自体の歪み率は約0.1%でほぼクリーン、アンプに入る6弦開放（82&nbsp;Hz）は1&nbsp;kHzより約10&nbsp;dB低くなります。ジェント用のプリセットはこの役割を別のPrecision Boostでやっているので、両方を比べてみてください。</p>
+
+  <h2>4. 強く弾くほどTightは効きにくくなります</h2>
+  <p>Tightはクリップされるコピーにだけかかるフィルターです。Driveが高いとコピーはほぼ常にクリップされて大きさが潰れるので、強く弾くほどTightで減らした低音の差も一緒に潰れて小さくなります。</p>
+  <p>J-Rock Leadの値（Drive 7.5、Tight 280&nbsp;Hz）で計算すると、とても弱く弾くときは82&nbsp;Hzが1&nbsp;kHzより約11.5&nbsp;dB小さいのに、ギターDIくらいの大きさでは約2&nbsp;dBの差しかありません。同じ計算でJ-Rock Cutting（Drive 3、Tight 450&nbsp;Hz）はDIの大きさでも約12&nbsp;dBの差を保ちます。</p>
+  <p>なので、<b>Driveを上げたリードで低音がボワつくとき</b>は、Tightを上げるよりDriveを1目盛り下げるか、アンプのBassを下げるほうが効きます。</p>
+
+  <h2>5. よくある失敗</h2>
+  <ul>
+    <li><b>大きくなった音量を良い音と勘違いする</b>：音は大きいほどたいてい良く聞こえます。Level 0&nbsp;dBでオン・オフを比べてから、必要な分だけ上げてください。</li>
+    <li><b>Toneを上げすぎる</b>：Tone 7ではハイカットが約6&nbsp;kHzまで開き、高域が1.6&nbsp;dB上がります。シングルコイルや明るいキャビネットでは6前後のほうが耳に痛くありません。</li>
+    <li><b>BiteとアンプのPresenceを両方最大にする</b>：どちらもピッキングのアタックを上げるつまみです。片方を上げたら、もう片方は初期値付近にしてください。</li>
+    <li><b>7弦・8弦でTightをそのままにする</b>：弦が低くなるほどクリッパーに入る低音が増えます。低音弦が潰れるならTightを450〜600&nbsp;Hzに上げてみてください。原音は削られないので、思ったほど細くなりません。</li>
+  </ul>
+  <p>ペダルの中の仕組みは<a href="../overdrive/">DjentForgeのオーバードライブの仕組み</a>に、アンプとキャビネットまでの順番は<a href="../djent-tone-guide/">ジェントの音作り7ステップ</a>にあります。J-Rock Leadプリセットで弾いた短い動画は<a href="https://youtube.com/shorts/4Qo6elhx794" rel="noopener">YouTube</a>で聴けます。</p>
+
+  <h2>ほかのガイド</h2>
+  <ul>
+    <li><a href="../../../ja/notes/mac-djent-tone/">Macでジェントの音作り：Logic Pro・GarageBandの設定</a></li>
+    <li><a href="../../../ja/notes/8-9-string-tone/">8弦・9弦ギターの音作り：低音がつぶれない設定</a></li>
+    <li><a href="../../../ja/notes/djent-noise-gate/">ジェントのノイズゲート設定</a></li>
+  </ul>
+
+  <div class="cta">
+    <p>DjentForgeはジェント／モダンメタル用のギターアンプシミュレーター プラグインです。2026年12月27日まで無料ベータで、Mac（AU · VST3 · スタンドアロン、Apple Silicon · Intel）とWindows 10/11（VST3 · スタンドアロン）で使えます。期間中にフィードバックを送ってくれた方には永久ライセンスを差し上げます。</p>
+    <a class="btn btn-w" href="../../../ja/#download">無料ベータをダウンロード</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener" data-goatcounter-click="form-guide-od-ja">ベータ申し込み・フィードバック</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../../ja/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>ジェント／モダンメタル用ギターアンプシミュレーター</p>
+    <p class="small"><a href="../../../">English</a> · <a href="../../../ko/">한국어</a> · <a href="../../../ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS, Logic Pro and GarageBand are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

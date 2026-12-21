@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the short search-entry guide pages (3 topics x EN/KO/JA).
+"""Writes the short search-entry guide pages (4 topics x EN/KO/JA).
 
 Run after editing the text below:  python3 scripts/build-guides.py
 
@@ -24,7 +24,11 @@ PATHS = {
     'mac':  {'en': 'notes/djent-tone-on-mac/',          'ko': 'ko/notes/mac-djent-tone/',  'ja': 'ja/notes/mac-djent-tone/'},
     'ers':  {'en': 'notes/8-9-string-guitar-tone/',     'ko': 'ko/notes/8-9-string-tone/', 'ja': 'ja/notes/8-9-string-tone/'},
     'gate': {'en': 'notes/djent-noise-gate-settings/',  'ko': 'ko/notes/djent-noise-gate/', 'ja': 'ja/notes/djent-noise-gate/'},
+    'od':   {'en': 'notes/overdrive-settings/',         'ko': 'ko/notes/overdrive-settings/', 'ja': 'ja/notes/overdrive-settings/'},
 }
+
+# topics published on a later day than DATE
+TOPIC_DATE = {'od': ('2026-12-22', {'en': 'December 22, 2026', 'ko': '2026년 12월 22일', 'ja': '2026年12月22日'})}
 
 UI = {
     'en': {'home': '', 'nav': [('#features', 'Features'), ('#sound', 'Sound')], 'notes': ('notes/', 'Guides & notes'),
@@ -489,12 +493,196 @@ P[('gate', 'ja')] = dict(
   <p>ほかの部分は<a href="../djent-tone-guide/">ジェントの音作り7ステップ</a>を見てください。</p>
 ''')
 
+
+# ---------------------------------------------------------------- overdrive settings (2026-12-22)
+# Numbers below were computed by running the plugin's own Source/DSP/Overdrive.h on test sines at
+# 48 kHz (small signal = 0.02 peak; "DI level" = 0.2 peak, the level testOverdrive uses). Preset values
+# from Source/core/Presets.cpp (J-Pop Crunch, J-Rock Cutting, J-Rock Lead). The high-gain boost row is
+# not a factory preset: it is a starting point checked with the same calculation.
+
+def tbl(head, rows):
+    h = ''.join('<th>%s</th>' % x for x in head)
+    r = ''.join('<tr>' + ''.join('<td>%s</td>' % x for x in row) + '</tr>\n    ' for row in rows)
+    return '<div class="tbl"><table>\n    <tr>%s</tr>\n    %s</table></div>' % (h, r)
+
+OD_KNOBS = {
+    'ko': (('노브', '값', '실제로 바뀌는 것'), [
+        ('Drive', '0 / 3 / 5 / 7.5 / 10', '클리퍼 앞 게인 6 / 16 / 23 / 32 / 40&nbsp;dB. 220&nbsp;Hz 테스트 신호의 왜곡률(THD) 0.2 / 2.8 / 10 / 27 / 37%'),
+        ('Tone', '5 / 6 / 7', '하이컷 3.8 / 4.8 / 6.0&nbsp;kHz, 2.5&nbsp;kHz 위 셸프 0 / +0.8 / +1.6&nbsp;dB'),
+        ('Tight', '280 / 350 / 450 / 600&nbsp;Hz', '클리핑되는 쪽에서 6번줄 개방(82&nbsp;Hz)이 11 / 13 / 15 / 17&nbsp;dB 덜 들어감. 원음은 깎지 않음'),
+        ('Bite', '0 / 5 / 10', '2.3&nbsp;kHz 중심 +0 / +6 / +12&nbsp;dB (한 칸 1.2&nbsp;dB)'),
+        ('Level', '−12 ~ +12&nbsp;dB', '0&nbsp;dB면 보통 기타 DI에서 페달을 껐을 때와 비슷한 크기'),
+    ]),
+    'en': (('Knob', 'Value', 'What actually changes'), [
+        ('Drive', '0 / 3 / 5 / 7.5 / 10', 'gain in front of the clipper: 6 / 16 / 23 / 32 / 40&nbsp;dB. Distortion (THD) on a 220&nbsp;Hz test tone: 0.2 / 2.8 / 10 / 27 / 37%'),
+        ('Tone', '5 / 6 / 7', 'high cut at 3.8 / 4.8 / 6.0&nbsp;kHz, shelf above 2.5&nbsp;kHz of 0 / +0.8 / +1.6&nbsp;dB'),
+        ('Tight', '280 / 350 / 450 / 600&nbsp;Hz', 'the open low E (82&nbsp;Hz) goes into the clipper 11 / 13 / 15 / 17&nbsp;dB lower. The clean signal is not cut'),
+        ('Bite', '0 / 5 / 10', '+0 / +6 / +12&nbsp;dB around 2.3&nbsp;kHz (1.2&nbsp;dB per step)'),
+        ('Level', '−12 to +12&nbsp;dB', 'at 0&nbsp;dB a typical guitar DI plays at about the bypassed loudness'),
+    ]),
+    'ja': (('つまみ', '値', '実際に変わるもの'), [
+        ('Drive', '0 / 3 / 5 / 7.5 / 10', 'クリッパー前のゲイン 6 / 16 / 23 / 32 / 40&nbsp;dB。220&nbsp;Hzのテスト信号での歪み率（THD）0.2 / 2.8 / 10 / 27 / 37%'),
+        ('Tone', '5 / 6 / 7', 'ハイカット 3.8 / 4.8 / 6.0&nbsp;kHz、2.5&nbsp;kHzより上のシェルフ 0 / +0.8 / +1.6&nbsp;dB'),
+        ('Tight', '280 / 350 / 450 / 600&nbsp;Hz', 'クリップされる側で6弦開放（82&nbsp;Hz）が11 / 13 / 15 / 17&nbsp;dB小さく入る。原音は削らない'),
+        ('Bite', '0 / 5 / 10', '2.3&nbsp;kHz中心で+0 / +6 / +12&nbsp;dB（1目盛り1.2&nbsp;dB）'),
+        ('Level', '−12〜+12&nbsp;dB', '0&nbsp;dBなら一般的なギターDIでペダルを切ったときとほぼ同じ音量'),
+    ]),
+}
+
+OD_USES = {
+    'ko': (('용도', 'Drive', 'Tone', 'Level', 'Tight', 'Bite', '앰프 Gain'), [
+        ('밝은 크런치 (J-Pop Crunch)', '5.5', '6.5', '+4', '350', '6', '3.6'),
+        ('16비트 커팅 (J-Rock Cutting)', '3', '7', '+3', '450', '7', '2.6'),
+        ('리드 (J-Rock Lead)', '7.5', '6', '+3', '280', '5', '4.5'),
+        ('하이게인 앞 타이트 부스트*', '0~1', '6', '+6', '700', '5', '그대로'),
+    ]),
+    'en': (('Use', 'Drive', 'Tone', 'Level', 'Tight', 'Bite', 'Amp Gain'), [
+        ('Bright crunch (J-Pop Crunch)', '5.5', '6.5', '+4', '350', '6', '3.6'),
+        ('16th-note cutting (J-Rock Cutting)', '3', '7', '+3', '450', '7', '2.6'),
+        ('Lead (J-Rock Lead)', '7.5', '6', '+3', '280', '5', '4.5'),
+        ('Tight boost into high gain*', '0–1', '6', '+6', '700', '5', 'unchanged'),
+    ]),
+    'ja': (('用途', 'Drive', 'Tone', 'Level', 'Tight', 'Bite', 'アンプGain'), [
+        ('明るいクランチ（J-Pop Crunch）', '5.5', '6.5', '+4', '350', '6', '3.6'),
+        ('16分カッティング（J-Rock Cutting）', '3', '7', '+3', '450', '7', '2.6'),
+        ('リード（J-Rock Lead）', '7.5', '6', '+3', '280', '5', '4.5'),
+        ('ハイゲイン前のタイトブースト*', '0〜1', '6', '+6', '700', '5', 'そのまま'),
+    ]),
+}
+
+P[('od', 'ko')] = dict(
+    title='오버드라이브 세팅 가이드: Drive·Tone·Level·Tight·Bite 상황별 값 | DjentForge',
+    desc='기타 오버드라이브 세팅을 크런치, 커팅, 리드, 하이게인 부스트로 나눠 정리했습니다. 노브 값마다 실제로 바뀌는 게인과 주파수를 플러그인 코드로 계산한 수치로 보여 줍니다.',
+    h1='오버드라이브 세팅 가이드: 상황별 Drive·Tone·Level 값',
+    about=['오버드라이브 세팅', '기타 오버드라이브', '크런치 톤', '부스트', '기타 앰프 플러그인'],
+    tldr=['먼저 역할을 정합니다. 페달로 크런치를 <b>만들</b> 건지(앰프 게인 낮게), 하이게인 앰프를 <b>밀어 줄</b> 건지(Drive 낮게, Level 높게).',
+          'Drive 3까지는 거의 깨끗하고(왜곡률 3% 미만), 5에서 약 10%, 7.5에서 약 27%입니다. 리듬은 3~5.5, 리드는 7~8이 시작점입니다.',
+          'Tight는 클리핑되는 쪽의 저음만 줄입니다. 350&nbsp;Hz면 6번줄 개방이 약 13&nbsp;dB 덜 들어가서 코드가 뭉개지지 않습니다.',
+          'Level 0&nbsp;dB는 페달을 껐을 때와 비슷한 크기입니다. 켜고 끄며 비교할 때는 Level부터 0으로 두세요.'],
+    body='''
+  <h2>1. 먼저 정할 것: 소리를 만드나, 앰프를 밀어 주나</h2>
+  <p>오버드라이브를 쓰는 방법은 크게 두 가지입니다.</p>
+  <ul>
+    <li><b>페달이 소리를 만든다</b>: 앰프 게인은 2.5~4.5 정도로 낮게 두고, 페달의 Drive로 크런치를 만듭니다. 밝고 코드가 잘 갈라지는 J-POP·J-ROCK 기타가 이 방식입니다.</li>
+    <li><b>페달이 앰프를 밀어 준다</b>: 이미 게인이 높은 앰프 앞에서 Drive는 거의 0, Level은 높게 둡니다. 페달은 거의 깨끗하게 저음을 줄이고 중고역을 올려 앰프에 보내는 역할만 합니다. 팜뮤트가 단단해집니다.</li>
+  </ul>
+  <p>두 역할을 한 번에 하려고 Drive와 앰프 Gain을 둘 다 높이면 소리가 뭉개집니다. 둘 중 하나만 높이세요.</p>
+
+  <h2>2. 노브 값마다 실제로 바뀌는 것</h2>
+  @@ODKNOBS@@
+  <p>왜곡률은 기타 DI 정도 크기의 220&nbsp;Hz 사인파(Tone 6, Bite 5, Tight 320&nbsp;Hz)를 플러그인의 오버드라이브 코드에 넣어 계산했습니다. 실제 화음과 피킹에서는 숫자가 달라지지만, Drive를 한 칸 올릴 때 얼마나 더 찌그러지는지 감을 잡는 데는 충분합니다.</p>
+
+  <h2>3. 상황별 시작값</h2>
+  @@ODUSES@@
+  <p>위의 세 줄은 DjentForge에 들어 있는 프리셋의 실제 값입니다. 프리셋을 불러온 뒤 Drive만 한두 칸 움직여 보는 게 가장 빠릅니다.</p>
+  <p>* 하이게인용 부스트는 프리셋이 아니라 같은 계산으로 확인한 시작값입니다. Drive 1, Tight 700&nbsp;Hz, Level +6이면 페달 자체의 왜곡률은 0.1% 정도로 거의 깨끗하고, 앰프에 들어가는 6번줄 개방(82&nbsp;Hz)은 1&nbsp;kHz보다 약 10&nbsp;dB 낮아집니다. 젠트용 프리셋은 이 역할을 따로 있는 Precision Boost로 하니, 둘을 바꿔 가며 비교해 보세요.</p>
+
+  <h2>4. 세게 칠수록 Tight가 덜 듣습니다</h2>
+  <p>Tight는 클리핑될 복사본에만 걸리는 필터입니다. Drive가 높으면 복사본은 거의 항상 클리핑되어 크기가 눌리기 때문에, 세게 칠수록 Tight로 줄인 저음 차이도 함께 눌려 작아집니다.</p>
+  <p>J-Rock Lead 값(Drive 7.5, Tight 280&nbsp;Hz)으로 계산하면, 아주 작게 칠 때는 82&nbsp;Hz가 1&nbsp;kHz보다 약 11.5&nbsp;dB 작지만 기타 DI 정도 크기에서는 약 2&nbsp;dB 차이밖에 나지 않습니다. 같은 계산에서 J-Rock Cutting(Drive 3, Tight 450&nbsp;Hz)은 DI 크기에서도 약 12&nbsp;dB 차이를 유지합니다.</p>
+  <p>그래서 <b>Drive를 높인 리드에서 저음이 붕붕거리면</b> Tight를 올리기보다 Drive를 한 칸 내리거나 앰프의 Bass를 줄이는 쪽이 효과가 큽니다.</p>
+
+  <h2>5. 자주 하는 실수</h2>
+  <ul>
+    <li><b>커진 볼륨을 좋은 소리로 착각</b>: 소리가 커지면 대부분 더 좋게 들립니다. Level을 0&nbsp;dB에 두고 켜고 끄며 비교한 다음, 필요한 만큼만 올리세요.</li>
+    <li><b>Tone을 너무 올림</b>: Tone 7이면 하이컷이 약 6&nbsp;kHz까지 열리고 고역이 1.6&nbsp;dB 올라갑니다. 싱글 픽업이나 밝은 캐비닛에서는 6 근처가 덜 거칩니다.</li>
+    <li><b>Bite와 앰프 Presence를 동시에 최대로</b>: 둘 다 피킹 어택 쪽을 올리는 노브입니다. 하나를 올렸으면 다른 하나는 기본값 근처에 두세요.</li>
+    <li><b>7·8현에서 Tight를 그대로 둠</b>: 줄이 낮아질수록 클리퍼에 들어가는 저음이 많아집니다. 저음현이 뭉개지면 Tight를 450~600&nbsp;Hz로 올려 보세요. 원음은 깎이지 않으니 생각보다 얇아지지 않습니다.</li>
+  </ul>
+  <p>페달 안쪽의 구조는 <a href="../overdrive/">오버드라이브의 원리</a>에, 앰프와 캐비닛까지 이어지는 순서는 <a href="../djent-tone-guide/">젠트 톤 가이드</a>에 있습니다. J-Rock Lead 프리셋으로 친 짧은 영상은 <a href="https://youtube.com/shorts/uWu5O4VvqZY" rel="noopener">유튜브</a>에서 들어 볼 수 있습니다.</p>
+''')
+
+P[('od', 'en')] = dict(
+    title='Overdrive Settings Guide: Drive, Tone, Level, Tight, Bite | DjentForge',
+    desc='Overdrive settings for crunch, cutting rhythm, lead and a tight boost into high gain, with what each knob value really does, computed from the pedal\'s code.',
+    h1='Overdrive settings: Drive, Tone and Level for each use',
+    about=['overdrive settings', 'guitar overdrive', 'crunch tone', 'boost', 'amp sim plugin'],
+    tldr=['Decide the job first: does the pedal <b>make</b> the crunch (amp gain low), or <b>push</b> a high-gain amp (Drive low, Level high)?',
+          'Up to Drive 3 it stays almost clean (under 3% distortion); about 10% at 5 and 27% at 7.5. Start rhythm at 3 to 5.5, lead at 7 to 8.',
+          'Tight only cuts lows in the part that gets clipped. At 350&nbsp;Hz the open low E goes in about 13&nbsp;dB lower, so chords don\'t smear.',
+          'Level 0&nbsp;dB plays at about the bypassed loudness. Leave it at 0 when you compare on and off.'],
+    body='''
+  <h2>1. First decide: make the sound, or push the amp?</h2>
+  <p>There are two ways to use an overdrive.</p>
+  <ul>
+    <li><b>The pedal makes the sound</b>: keep the amp gain low, around 2.5 to 4.5, and get the crunch from the pedal's Drive. This is the bright, open-chord J-pop and J-rock guitar sound.</li>
+    <li><b>The pedal pushes the amp</b>: in front of an amp that already has plenty of gain, set Drive near 0 and Level high. The pedal stays nearly clean and only trims lows and lifts upper mids on the way in. Palm mutes tighten up.</li>
+  </ul>
+  <p>Raising both Drive and amp Gain to do both jobs at once is how tones turn to mush. Raise one or the other.</p>
+
+  <h2>2. What each knob value really does</h2>
+  @@ODKNOBS@@
+  <p>Distortion figures come from running a 220&nbsp;Hz sine at guitar-DI level (Tone 6, Bite 5, Tight 320&nbsp;Hz) through the plugin's overdrive code. Real chords and picking give different numbers, but it shows how much dirtier each step of Drive gets.</p>
+
+  <h2>3. Starting points by use</h2>
+  @@ODUSES@@
+  <p>The first three rows are the real values of presets that ship with DjentForge. Load one and move only Drive a step or two: that's the quickest way in.</p>
+  <p>* The high-gain boost is not a preset; it's a starting point checked with the same calculation. At Drive 1, Tight 700&nbsp;Hz and Level +6 the pedal itself stays at about 0.1% distortion, and the open low E (82&nbsp;Hz) reaches the amp about 10&nbsp;dB below 1&nbsp;kHz. The djent presets do this job with the separate Precision Boost, so try both.</p>
+
+  <h2>4. Tight works less the harder you play</h2>
+  <p>Tight filters only the copy that gets clipped. At high Drive that copy is clipped almost all the time, so its level is squashed, and the low-end difference Tight made gets squashed with it.</p>
+  <p>With the J-Rock Lead values (Drive 7.5, Tight 280&nbsp;Hz), 82&nbsp;Hz sits about 11.5&nbsp;dB below 1&nbsp;kHz when you play very softly, but only about 2&nbsp;dB below at guitar-DI level. In the same calculation J-Rock Cutting (Drive 3, Tight 450&nbsp;Hz) keeps about 12&nbsp;dB at DI level.</p>
+  <p>So <b>if a high-Drive lead gets boomy</b>, dropping Drive a step or lowering the amp's Bass does more than raising Tight.</p>
+
+  <h2>5. Common mistakes</h2>
+  <ul>
+    <li><b>Hearing louder as better</b>: louder almost always sounds better. Compare on and off at Level 0&nbsp;dB, then raise it only as far as you need.</li>
+    <li><b>Tone too high</b>: at Tone 7 the high cut opens to about 6&nbsp;kHz and the top end rises 1.6&nbsp;dB. With single coils or a bright cab, around 6 is less harsh.</li>
+    <li><b>Bite and amp Presence both maxed</b>: both lift the pick attack. If you raise one, leave the other near its default.</li>
+    <li><b>Same Tight on a 7- or 8-string</b>: lower strings send more low end into the clipper. If the low strings smear, try Tight at 450 to 600&nbsp;Hz. The clean signal is never cut, so it gets less thin than you'd expect.</li>
+  </ul>
+  <p>How the pedal works inside is in <a href="../overdrive/">How our overdrive works</a>; the full chain through amp and cab is in the <a href="../tight-djent-rhythm-tone/">tight djent rhythm tone checklist</a>. A short clip of the J-Rock Lead preset is on <a href="https://youtube.com/shorts/E-iyAjPjw0k" rel="noopener">YouTube</a>.</p>
+''')
+
+P[('od', 'ja')] = dict(
+    title='オーバードライブの設定：Drive・Tone・Level・Tight・Biteの用途別の値 | DjentForge',
+    desc='ギターのオーバードライブ設定を、クランチ、カッティング、リード、ハイゲイン前のブーストに分けてまとめました。つまみの値ごとに実際に変わるゲインと周波数を、プラグインのコードで計算した数値で示します。',
+    h1='オーバードライブの設定：用途別のDrive・Tone・Level',
+    about=['オーバードライブ 設定', 'ギター オーバードライブ', 'クランチ', 'ブースト', 'アンプシミュレーター'],
+    tldr=['まず役割を決めます。ペダルでクランチを<b>作る</b>のか（アンプのゲインは低め）、ハイゲインのアンプを<b>押す</b>のか（Driveは低く、Levelは高く）。',
+          'Drive 3まではほぼクリーン（歪み率3%未満）、5で約10%、7.5で約27%です。リズムは3〜5.5、リードは7〜8から始めてください。',
+          'Tightはクリップされる側の低音だけを減らします。350&nbsp;Hzなら6弦開放が約13&nbsp;dB小さく入り、コードが潰れません。',
+          'Level 0&nbsp;dBはペダルを切ったときとほぼ同じ音量です。オン・オフで比べるときはLevelを0にしてください。'],
+    body='''
+  <h2>1. まず決めること：音を作るか、アンプを押すか</h2>
+  <p>オーバードライブの使い方は大きく2つです。</p>
+  <ul>
+    <li><b>ペダルが音を作る</b>：アンプのゲインは2.5〜4.5くらいに下げ、ペダルのDriveでクランチを作ります。明るくコードが分離するJ-POP・J-ROCKのギターはこの方法です。</li>
+    <li><b>ペダルがアンプを押す</b>：すでにゲインが高いアンプの前で、Driveはほぼ0、Levelは高めにします。ペダルはほぼクリーンなまま、低音を減らして中高域を上げてアンプに送るだけです。ブリッジミュートが締まります。</li>
+  </ul>
+  <p>両方を一度にやろうとしてDriveとアンプのGainを両方上げると、音が潰れます。どちらか一方だけ上げてください。</p>
+
+  <h2>2. つまみの値ごとに実際に変わるもの</h2>
+  @@ODKNOBS@@
+  <p>歪み率は、ギターDIくらいの大きさの220&nbsp;Hzのサイン波（Tone 6、Bite 5、Tight 320&nbsp;Hz）をプラグインのオーバードライブのコードに通して計算しました。実際のコードやピッキングでは数値が変わりますが、Driveを1目盛り上げるとどれだけ歪むかの目安になります。</p>
+
+  <h2>3. 用途別のスタート値</h2>
+  @@ODUSES@@
+  <p>上の3行はDjentForgeに入っているプリセットの実際の値です。プリセットを読み込んで、Driveだけを1〜2目盛り動かすのが一番早いです。</p>
+  <p>* ハイゲイン用のブーストはプリセットではなく、同じ計算で確かめたスタート値です。Drive 1、Tight 700&nbsp;Hz、Level +6なら、ペダル自体の歪み率は約0.1%でほぼクリーン、アンプに入る6弦開放（82&nbsp;Hz）は1&nbsp;kHzより約10&nbsp;dB低くなります。ジェント用のプリセットはこの役割を別のPrecision Boostでやっているので、両方を比べてみてください。</p>
+
+  <h2>4. 強く弾くほどTightは効きにくくなります</h2>
+  <p>Tightはクリップされるコピーにだけかかるフィルターです。Driveが高いとコピーはほぼ常にクリップされて大きさが潰れるので、強く弾くほどTightで減らした低音の差も一緒に潰れて小さくなります。</p>
+  <p>J-Rock Leadの値（Drive 7.5、Tight 280&nbsp;Hz）で計算すると、とても弱く弾くときは82&nbsp;Hzが1&nbsp;kHzより約11.5&nbsp;dB小さいのに、ギターDIくらいの大きさでは約2&nbsp;dBの差しかありません。同じ計算でJ-Rock Cutting（Drive 3、Tight 450&nbsp;Hz）はDIの大きさでも約12&nbsp;dBの差を保ちます。</p>
+  <p>なので、<b>Driveを上げたリードで低音がボワつくとき</b>は、Tightを上げるよりDriveを1目盛り下げるか、アンプのBassを下げるほうが効きます。</p>
+
+  <h2>5. よくある失敗</h2>
+  <ul>
+    <li><b>大きくなった音量を良い音と勘違いする</b>：音は大きいほどたいてい良く聞こえます。Level 0&nbsp;dBでオン・オフを比べてから、必要な分だけ上げてください。</li>
+    <li><b>Toneを上げすぎる</b>：Tone 7ではハイカットが約6&nbsp;kHzまで開き、高域が1.6&nbsp;dB上がります。シングルコイルや明るいキャビネットでは6前後のほうが耳に痛くありません。</li>
+    <li><b>BiteとアンプのPresenceを両方最大にする</b>：どちらもピッキングのアタックを上げるつまみです。片方を上げたら、もう片方は初期値付近にしてください。</li>
+    <li><b>7弦・8弦でTightをそのままにする</b>：弦が低くなるほどクリッパーに入る低音が増えます。低音弦が潰れるならTightを450〜600&nbsp;Hzに上げてみてください。原音は削られないので、思ったほど細くなりません。</li>
+  </ul>
+  <p>ペダルの中の仕組みは<a href="../overdrive/">DjentForgeのオーバードライブの仕組み</a>に、アンプとキャビネットまでの順番は<a href="../djent-tone-guide/">ジェントの音作り7ステップ</a>にあります。J-Rock Leadプリセットで弾いた短い動画は<a href="https://youtube.com/shorts/4Qo6elhx794" rel="noopener">YouTube</a>で聴けます。</p>
+''')
+
+
 TABLE_HEADS = {
     'en': {'thall': ('Control', 'Default'), 'gate1': ('Control', 'Range', 'Default'), 'gate2': 'Preset'},
     'ko': {'thall': ('노브', '기본값'), 'gate1': ('노브', '범위', '기본값'), 'gate2': '프리셋'},
     'ja': {'thall': ('つまみ', '初期値'), 'gate1': ('つまみ', '範囲', '初期値'), 'gate2': 'プリセット'},
 }
-TOPIC_ORDER = ['mac', 'ers', 'gate']
+TOPIC_ORDER = ['mac', 'ers', 'gate', 'od']
 
 
 def rel(frm, to):
@@ -514,10 +702,12 @@ def page(topic, lang):
     body = body.replace('@@THALL@@', thall_table(th['thall']))
     g1, g2 = gate_tables(th['gate1'], th['gate2'])
     body = body.replace('@@GATE1@@', g1).replace('@@GATE2@@', g2)
+    body = body.replace('@@ODKNOBS@@', tbl(*OD_KNOBS[lang])).replace('@@ODUSES@@', tbl(*OD_USES[lang]))
+    date, date_txt = (TOPIC_DATE[topic][0], TOPIC_DATE[topic][1][lang]) if topic in TOPIC_DATE else (DATE, ui['date'])
     alts = ''.join('<link rel="alternate" hreflang="%s" href="%s%s">\n' % (l, U, PATHS[topic][l]) for l in ('en', 'ko', 'ja'))
     alts += '<link rel="alternate" hreflang="x-default" href="%s%s">\n' % (U, PATHS[topic]['en'])
     ld = {"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": lang, "headline": d['h1'],
-          "description": d['desc'], "datePublished": DATE, "dateModified": DATE,
+          "description": d['desc'], "datePublished": date, "dateModified": date,
           "image": U + "assets/img/og.jpg",
           "author": {"@type": "Organization", "name": "DjentForge", "url": U},
           "publisher": {"@type": "Organization", "name": "DjentForge"},
@@ -568,7 +758,7 @@ def page(topic, lang):
 <main class="art">
   <p class="crumb"><a href="{home}">DjentForge</a> / {ui['crumb']}</p>
   <h1>{d['h1']}</h1>
-  <p class="meta">{ui['date']} · {langlinks}</p>
+  <p class="meta">{date_txt} · {langlinks}</p>
 
   <div class="tldr">
     <p><b>{ui['tldr']}</b></p>

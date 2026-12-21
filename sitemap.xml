@@ -91,7 +91,7 @@
   </url>
   <url>
     <loc>https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive/"/>
@@ -99,6 +99,7 @@
   </url>
   <url>
     <loc>https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive/</loc>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive/"/>
@@ -106,6 +107,7 @@
   </url>
   <url>
     <loc>https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive/</loc>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive/"/>
@@ -182,5 +184,29 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/djent-noise-gate/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/djent-noise-gate/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/djent-noise-gate-settings/"/>
+  </url>
+  <url>
+    <loc>https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive-settings/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive-settings/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive-settings/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive-settings/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive-settings/"/>
+  </url>
+  <url>
+    <loc>https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive-settings/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive-settings/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive-settings/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive-settings/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive-settings/"/>
+  </url>
+  <url>
+    <loc>https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive-settings/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive-settings/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive-settings/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive-settings/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive-settings/"/>
   </url>
 </urlset>

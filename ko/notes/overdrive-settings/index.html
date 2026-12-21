@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오버드라이브 세팅 가이드: Drive·Tone·Level·Tight·Bite 상황별 값 | DjentForge</title>
+<meta name="description" content="기타 오버드라이브 세팅을 크런치, 커팅, 리드, 하이게인 부스트로 나눠 정리했습니다. 노브 값마다 실제로 바뀌는 게인과 주파수를 플러그인 코드로 계산한 수치로 보여 줍니다.">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="오버드라이브 세팅 가이드: 상황별 Drive·Tone·Level 값">
+<meta property="og:description" content="기타 오버드라이브 세팅을 크런치, 커팅, 리드, 하이게인 부스트로 나눠 정리했습니다. 노브 값마다 실제로 바뀌는 게인과 주파수를 플러그인 코드로 계산한 수치로 보여 줍니다.">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive-settings/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive-settings/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive-settings/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive-settings/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/overdrive-settings/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/overdrive-settings/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "ko", "headline": "오버드라이브 세팅 가이드: 상황별 Drive·Tone·Level 값", "description": "기타 오버드라이브 세팅을 크런치, 커팅, 리드, 하이게인 부스트로 나눠 정리했습니다. 노브 값마다 실제로 바뀌는 게인과 주파수를 플러그인 코드로 계산한 수치로 보여 줍니다.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/overdrive-settings/", "about": ["오버드라이브 세팅", "기타 오버드라이브", "크런치 톤", "부스트", "기타 앰프 플러그인"]}
+</script>
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../styles.css?v=3.9.1-7">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../../ko/" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../ko/#features">기능</a>
+      <a href="../../../ko/#sound">사운드</a>
+      <a href="../../../notes/">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../../ko/#download">다운로드</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../../ko/">DjentForge</a> / 가이드</p>
+  <h1>오버드라이브 세팅 가이드: 상황별 Drive·Tone·Level 값</h1>
+  <p class="meta">2026년 12월 22일 · <a href="../../../notes/overdrive-settings/" hreflang="en">English</a> · <a href="../../../ja/notes/overdrive-settings/" hreflang="ja">日本語</a></p>
+
+  <div class="tldr">
+    <p><b>요약</b></p>
+    <ul>
+      <li>먼저 역할을 정합니다. 페달로 크런치를 <b>만들</b> 건지(앰프 게인 낮게), 하이게인 앰프를 <b>밀어 줄</b> 건지(Drive 낮게, Level 높게).</li>
+      <li>Drive 3까지는 거의 깨끗하고(왜곡률 3% 미만), 5에서 약 10%, 7.5에서 약 27%입니다. 리듬은 3~5.5, 리드는 7~8이 시작점입니다.</li>
+      <li>Tight는 클리핑되는 쪽의 저음만 줄입니다. 350&nbsp;Hz면 6번줄 개방이 약 13&nbsp;dB 덜 들어가서 코드가 뭉개지지 않습니다.</li>
+      <li>Level 0&nbsp;dB는 페달을 껐을 때와 비슷한 크기입니다. 켜고 끄며 비교할 때는 Level부터 0으로 두세요.</li>
+    </ul>
+  </div>
+
+  <h2>1. 먼저 정할 것: 소리를 만드나, 앰프를 밀어 주나</h2>
+  <p>오버드라이브를 쓰는 방법은 크게 두 가지입니다.</p>
+  <ul>
+    <li><b>페달이 소리를 만든다</b>: 앰프 게인은 2.5~4.5 정도로 낮게 두고, 페달의 Drive로 크런치를 만듭니다. 밝고 코드가 잘 갈라지는 J-POP·J-ROCK 기타가 이 방식입니다.</li>
+    <li><b>페달이 앰프를 밀어 준다</b>: 이미 게인이 높은 앰프 앞에서 Drive는 거의 0, Level은 높게 둡니다. 페달은 거의 깨끗하게 저음을 줄이고 중고역을 올려 앰프에 보내는 역할만 합니다. 팜뮤트가 단단해집니다.</li>
+  </ul>
+  <p>두 역할을 한 번에 하려고 Drive와 앰프 Gain을 둘 다 높이면 소리가 뭉개집니다. 둘 중 하나만 높이세요.</p>
+
+  <h2>2. 노브 값마다 실제로 바뀌는 것</h2>
+  <div class="tbl"><table>
+    <tr><th>노브</th><th>값</th><th>실제로 바뀌는 것</th></tr>
+    <tr><td>Drive</td><td>0 / 3 / 5 / 7.5 / 10</td><td>클리퍼 앞 게인 6 / 16 / 23 / 32 / 40&nbsp;dB. 220&nbsp;Hz 테스트 신호의 왜곡률(THD) 0.2 / 2.8 / 10 / 27 / 37%</td></tr>
+    <tr><td>Tone</td><td>5 / 6 / 7</td><td>하이컷 3.8 / 4.8 / 6.0&nbsp;kHz, 2.5&nbsp;kHz 위 셸프 0 / +0.8 / +1.6&nbsp;dB</td></tr>
+    <tr><td>Tight</td><td>280 / 350 / 450 / 600&nbsp;Hz</td><td>클리핑되는 쪽에서 6번줄 개방(82&nbsp;Hz)이 11 / 13 / 15 / 17&nbsp;dB 덜 들어감. 원음은 깎지 않음</td></tr>
+    <tr><td>Bite</td><td>0 / 5 / 10</td><td>2.3&nbsp;kHz 중심 +0 / +6 / +12&nbsp;dB (한 칸 1.2&nbsp;dB)</td></tr>
+    <tr><td>Level</td><td>−12 ~ +12&nbsp;dB</td><td>0&nbsp;dB면 보통 기타 DI에서 페달을 껐을 때와 비슷한 크기</td></tr>
+    </table></div>
+  <p>왜곡률은 기타 DI 정도 크기의 220&nbsp;Hz 사인파(Tone 6, Bite 5, Tight 320&nbsp;Hz)를 플러그인의 오버드라이브 코드에 넣어 계산했습니다. 실제 화음과 피킹에서는 숫자가 달라지지만, Drive를 한 칸 올릴 때 얼마나 더 찌그러지는지 감을 잡는 데는 충분합니다.</p>
+
+  <h2>3. 상황별 시작값</h2>
+  <div class="tbl"><table>
+    <tr><th>용도</th><th>Drive</th><th>Tone</th><th>Level</th><th>Tight</th><th>Bite</th><th>앰프 Gain</th></tr>
+    <tr><td>밝은 크런치 (J-Pop Crunch)</td><td>5.5</td><td>6.5</td><td>+4</td><td>350</td><td>6</td><td>3.6</td></tr>
+    <tr><td>16비트 커팅 (J-Rock Cutting)</td><td>3</td><td>7</td><td>+3</td><td>450</td><td>7</td><td>2.6</td></tr>
+    <tr><td>리드 (J-Rock Lead)</td><td>7.5</td><td>6</td><td>+3</td><td>280</td><td>5</td><td>4.5</td></tr>
+    <tr><td>하이게인 앞 타이트 부스트*</td><td>0~1</td><td>6</td><td>+6</td><td>700</td><td>5</td><td>그대로</td></tr>
+    </table></div>
+  <p>위의 세 줄은 DjentForge에 들어 있는 프리셋의 실제 값입니다. 프리셋을 불러온 뒤 Drive만 한두 칸 움직여 보는 게 가장 빠릅니다.</p>
+  <p>* 하이게인용 부스트는 프리셋이 아니라 같은 계산으로 확인한 시작값입니다. Drive 1, Tight 700&nbsp;Hz, Level +6이면 페달 자체의 왜곡률은 0.1% 정도로 거의 깨끗하고, 앰프에 들어가는 6번줄 개방(82&nbsp;Hz)은 1&nbsp;kHz보다 약 10&nbsp;dB 낮아집니다. 젠트용 프리셋은 이 역할을 따로 있는 Precision Boost로 하니, 둘을 바꿔 가며 비교해 보세요.</p>
+
+  <h2>4. 세게 칠수록 Tight가 덜 듣습니다</h2>
+  <p>Tight는 클리핑될 복사본에만 걸리는 필터입니다. Drive가 높으면 복사본은 거의 항상 클리핑되어 크기가 눌리기 때문에, 세게 칠수록 Tight로 줄인 저음 차이도 함께 눌려 작아집니다.</p>
+  <p>J-Rock Lead 값(Drive 7.5, Tight 280&nbsp;Hz)으로 계산하면, 아주 작게 칠 때는 82&nbsp;Hz가 1&nbsp;kHz보다 약 11.5&nbsp;dB 작지만 기타 DI 정도 크기에서는 약 2&nbsp;dB 차이밖에 나지 않습니다. 같은 계산에서 J-Rock Cutting(Drive 3, Tight 450&nbsp;Hz)은 DI 크기에서도 약 12&nbsp;dB 차이를 유지합니다.</p>
+  <p>그래서 <b>Drive를 높인 리드에서 저음이 붕붕거리면</b> Tight를 올리기보다 Drive를 한 칸 내리거나 앰프의 Bass를 줄이는 쪽이 효과가 큽니다.</p>
+
+  <h2>5. 자주 하는 실수</h2>
+  <ul>
+    <li><b>커진 볼륨을 좋은 소리로 착각</b>: 소리가 커지면 대부분 더 좋게 들립니다. Level을 0&nbsp;dB에 두고 켜고 끄며 비교한 다음, 필요한 만큼만 올리세요.</li>
+    <li><b>Tone을 너무 올림</b>: Tone 7이면 하이컷이 약 6&nbsp;kHz까지 열리고 고역이 1.6&nbsp;dB 올라갑니다. 싱글 픽업이나 밝은 캐비닛에서는 6 근처가 덜 거칩니다.</li>
+    <li><b>Bite와 앰프 Presence를 동시에 최대로</b>: 둘 다 피킹 어택 쪽을 올리는 노브입니다. 하나를 올렸으면 다른 하나는 기본값 근처에 두세요.</li>
+    <li><b>7·8현에서 Tight를 그대로 둠</b>: 줄이 낮아질수록 클리퍼에 들어가는 저음이 많아집니다. 저음현이 뭉개지면 Tight를 450~600&nbsp;Hz로 올려 보세요. 원음은 깎이지 않으니 생각보다 얇아지지 않습니다.</li>
+  </ul>
+  <p>페달 안쪽의 구조는 <a href="../overdrive/">오버드라이브의 원리</a>에, 앰프와 캐비닛까지 이어지는 순서는 <a href="../djent-tone-guide/">젠트 톤 가이드</a>에 있습니다. J-Rock Lead 프리셋으로 친 짧은 영상은 <a href="https://youtube.com/shorts/uWu5O4VvqZY" rel="noopener">유튜브</a>에서 들어 볼 수 있습니다.</p>
+
+  <h2>다른 가이드</h2>
+  <ul>
+    <li><a href="../../../ko/notes/mac-djent-tone/">맥에서 젠트 톤 만들기: 로직 프로·개러지밴드 세팅</a></li>
+    <li><a href="../../../ko/notes/8-9-string-tone/">8현·9현 기타 톤 세팅: 저음이 뭉개지지 않게</a></li>
+    <li><a href="../../../ko/notes/djent-noise-gate/">젠트 노이즈 게이트 세팅</a></li>
+  </ul>
+
+  <div class="cta">
+    <p>DjentForge는 젠트·모던 메탈용 기타 앰프 플러그인입니다. 2026년 12월 27일까지 무료 베타이고, Mac(AU · VST3 · 단독 실행, Apple Silicon · Intel)과 Windows 10/11(VST3 · 단독 실행)에서 쓸 수 있습니다. 기간 안에 피드백을 보내 주시면 영구 라이선스를 드립니다.</p>
+    <a class="btn btn-w" href="../../../ko/#download">무료 베타 받기</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener" data-goatcounter-click="form-guide-od-ko">베타 신청 · 피드백</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../../ko/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>젠트·모던 메탈용 기타 앰프 플러그인</p>
+    <p class="small"><a href="../../../">English</a> · <a href="../../../ko/">한국어</a> · <a href="../../../ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS, Logic Pro and GarageBand are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
