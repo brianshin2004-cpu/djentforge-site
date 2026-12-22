@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ギターのコンプレッサーの仕組みと設定：Threshold・Ratio・Attackをやさしく解説 | DjentForge</title>
+<meta name="description" content="ギター用コンプレッサーが何をしているかをやさしく説明し、Threshold・Ratio・Attack・Release・Makeupの設定を実際のギターDIで測った数値と一緒にまとめました。">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ギターのコンプレッサーの仕組みと設定">
+<meta property="og:description" content="ギター用コンプレッサーが何をしているかをやさしく説明し、Threshold・Ratio・Attack・Release・Makeupの設定を実際のギターDIで測った数値と一緒にまとめました。">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/compressor-settings/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/compressor-settings/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/guitar-compressor-settings/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/compressor-settings/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/compressor-settings/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/guitar-compressor-settings/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "ja", "headline": "ギターのコンプレッサーの仕組みと設定", "description": "ギター用コンプレッサーが何をしているかをやさしく説明し、Threshold・Ratio・Attack・Release・Makeupの設定を実際のギターDIで測った数値と一緒にまとめました。", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/compressor-settings/", "about": ["ギター コンプレッサー", "コンプレッサー 設定", "コンプレッサー 仕組み", "Threshold Ratio Attack Release", "ギターアンプ プラグイン"]}
+</script>
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../styles.css?v=3.9.1-7">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../../ja/" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../notes/">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../../ja/#download">ダウンロード</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../../ja/">DjentForge</a> / 音作りガイド</p>
+  <h1>ギターのコンプレッサーの仕組みと設定</h1>
+  <p class="meta">2026年12月22日 · <a href="../../../notes/guitar-compressor-settings/" hreflang="en">English</a> · <a href="../../../ko/notes/compressor-settings/" hreflang="ko">한국어</a></p>
+
+  <div class="tldr">
+    <p><b>要点</b></p>
+    <ul>
+      <li>コンプレッサーは<b>自動で音量を下げてくれる手</b>です。音がThresholdを超えると、超えた分をRatioで割って小さくし、小さくなった分はMakeupで上げ直します。</li>
+      <li>結果として、強く弾いた音と弱く弾いた音の差が縮まります。実際のギターDIで測ると、クランチのプリセットでThresholdを−28&nbsp;dBまで下げたら、その差が13.4&nbsp;dBから6.7&nbsp;dBになりました。</li>
+      <li>Attackが短いほど、ピッキングの「カッ」という最初の瞬間まで潰れます。1&nbsp;msで7.9&nbsp;dB、30&nbsp;msで2.5&nbsp;dB下がりました。アタックを残すなら10〜30&nbsp;msから。</li>
+      <li>ハイゲインの音はアンプがすでに強く圧縮しています。コンプが効くのはクリーン・クランチ・カッティングで、ジェントのリズムではオフにすることが多いです。</li>
+    </ul>
+  </div>
+
+  <h2>1. コンプレッサーは「自動の音量の手」</h2>
+  <p>弾いていると、強く弾いた音は飛び出し、弱い音やゴーストノートは埋もれます。エンジニアがフェーダーを持って大きな音のたびに少し下げてあげれば、揃って聞こえますよね。コンプレッサーはそれを自動で、とても速くやってくれる装置です。</p>
+  <p>順番に書くとこうなります。</p>
+  <ol>
+    <li>音が<b>Threshold</b>より大きくなったら、</li>
+    <li>超えた分を<b>Ratio</b>で割った分だけ残して下げます。</li>
+    <li>どれだけ速く押さえるかは<b>Attack</b>、どれだけ速く離すかは<b>Release</b>で決まります。</li>
+    <li>大きな音が下がって全体が小さくなった分を<b>Makeup</b>で上げ直します。</li>
+  </ol>
+  <p>大きな音は下がり、小さな音はそのままの状態で全体を上げるので、結果として<b>小さな音が持ち上がったように</b>聞こえます。コンプをかけると「サステインが伸びる」「ゴーストノートが聞こえる」と言われるのはこのためです。</p>
+
+  <h2>2. 5つのつまみ</h2>
+  <div class="tbl"><table>
+    <tr><th>つまみ</th><th>範囲（初期値）</th><th>役割</th></tr>
+    <tr><td>Threshold</td><td>−60〜0&nbsp;dB（−18）</td><td>この大きさを超えた音から下げ始めます。下げるほど多くの音が圧縮されます</td></tr>
+    <tr><td>Ratio</td><td>1〜20（3）</td><td>超えた分を何分の1にするか。3なら12&nbsp;dB超えた音が4&nbsp;dBだけ超える音になります</td></tr>
+    <tr><td>Attack</td><td>0.1〜100&nbsp;ms（10）</td><td>大きな音にどれだけ速く反応するか。短いとピッキングの最初の瞬間まで潰れます</td></tr>
+    <tr><td>Release</td><td>10〜1000&nbsp;ms（150）</td><td>音が小さくなってから、どれだけ速く元に戻すか</td></tr>
+    <tr><td>Makeup</td><td>0〜24&nbsp;dB（3）</td><td>圧縮で小さくなった分、全体の音量を上げ直します</td></tr>
+    </table></div>
+  <p>一度数字で計算してみると感覚がつかめます。Threshold −20&nbsp;dB、Ratio 2.5で、ピーク−6&nbsp;dBの音が入ると14&nbsp;dB超えています。14を2.5で割ると5.6なので、出力は約−14&nbsp;dB。この音は8&nbsp;dBほど下げられたことになります。プラグインのコードに同じサイン波を入れると−13.8&nbsp;dBになりました。</p>
+  <p>DjentForgeのAttackとReleaseの値は「ほぼ追いつくまでの時間」です。同じ10&nbsp;msでも、時定数で表示するほかのコンプより反応が速めです。ほかの機材の設定を移すときは、Attackを少し長めにしてみてください。</p>
+
+  <h2>3. Attack：ピッキングの「カッ」を残すか潰すか</h2>
+  <p>実際のハムバッカーのギターDI（32秒、ピーク約−14&nbsp;dBFS）をJ-Pop Crunchプリセットに入れ、Attackだけを変えて測りました。ディレイ・リバーブはオフ、Makeupは0にして、コンプが下げた量だけが見えるようにしています。</p>
+  <div class="tbl"><table>
+    <tr><th>Attack</th><th>ピッキングの最初の瞬間が下がった量</th><th>全体の平均音量の変化</th></tr>
+    <tr><td>1&nbsp;ms</td><td>−7.9&nbsp;dB</td><td>−2.6&nbsp;dB</td></tr>
+    <tr><td>5&nbsp;ms</td><td>−5.8&nbsp;dB</td><td>−1.6&nbsp;dB</td></tr>
+    <tr><td>10&nbsp;ms（プリセット値）</td><td>−4.6&nbsp;dB</td><td>−1.1&nbsp;dB</td></tr>
+    <tr><td>30&nbsp;ms</td><td>−2.5&nbsp;dB</td><td>−0.3&nbsp;dB</td></tr>
+    </table></div>
+  <p>Attack 1&nbsp;msでは、ピッキングの最初の瞬間が7.9&nbsp;dB下がり、音が丸く平たくなります。30&nbsp;msなら最初の瞬間はほぼ通り抜け、その後に鳴っている部分だけが下がります。カッティングのようにアタックが大事な演奏は5〜10&nbsp;ms、アタックが尖りすぎて耳につくときだけ1〜3&nbsp;msにしてください。</p>
+  <p><b>Release</b>は100〜150&nbsp;msが無難です。短すぎる（10〜30&nbsp;ms）と音が鳴っている間に音量が揺れ、長すぎる（500&nbsp;ms以上）と次の音が来ても押さえたままになり、次のピッキングが小さくなります。</p>
+
+  <h2>4. Threshold：入力の大きさに合わせないと働きません</h2>
+  <p>コンプはThresholdを超えた音にしか触りません。だから同じプリセットでも、<b>ギターとオーディオインターフェースから入ってくる大きさ</b>によって働く量が大きく変わります。上と同じDIとJ-Pop Crunchで、Thresholdだけを変えてみました。</p>
+  <div class="tbl"><table>
+    <tr><th>Threshold</th><th>ふだん下がる量</th><th>一番下がった瞬間</th><th>強く・弱く弾いた所の差</th></tr>
+    <tr><td>オフ</td><td>0&nbsp;dB</td><td>0&nbsp;dB</td><td>13.4&nbsp;dB</td></tr>
+    <tr><td>−20&nbsp;dB（プリセット値）</td><td>0&nbsp;dB</td><td>4.4&nbsp;dB</td><td>11.2&nbsp;dB</td></tr>
+    <tr><td>−24&nbsp;dB</td><td>0.9&nbsp;dB</td><td>6.8&nbsp;dB</td><td>8.9&nbsp;dB</td></tr>
+    <tr><td>−28&nbsp;dB</td><td>3.2&nbsp;dB</td><td>9.2&nbsp;dB</td><td>6.7&nbsp;dB</td></tr>
+    <tr><td>−32&nbsp;dB</td><td>5.6&nbsp;dB</td><td>11.6&nbsp;dB</td><td>5.9&nbsp;dB</td></tr>
+    </table></div>
+  <p>このDIでは、プリセット値の−20&nbsp;dBだと強く弾いた瞬間に少し下がるだけ（ふだんは0&nbsp;dB）で、−28&nbsp;dBくらいまで下げてやっと強弱の差が半分になりました。同じDIを8&nbsp;dB大きく入れると、プリセット値のままでも差が13.0&nbsp;dBから7.5&nbsp;dBに縮まりました。</p>
+  <p>DjentForgeのコンプには圧縮量のメーターがありません（画面のGAIN REDUCTIONメーターはレゾナンス抑制用です）。<b>Thresholdを少しずつ下げながら、コンプをオン・オフして比べてください。</b>オンにしたとき強い音が飛び出さなくなり、弱い音が聞こえ始めるところが出発点で、そこから2〜4&nbsp;dB下げるとはっきりかかった音になります。シングルコイルや出力の低いギターなら、−30&nbsp;dBより下まで必要なこともあります。</p>
+
+  <h2>5. ハイゲインにコンプがあまり要らない理由</h2>
+  <p>ゲインを上げたアンプは、それ自体が強いコンプレッサーです。同じDIでコンプをオフにして測っても、強弱の差はクランチ（J-Pop Crunch）が13.4&nbsp;dBなのに、ハイゲインのリード（Glass Lead）は3.3&nbsp;dBしかありません。すでにほぼ平らな音です。</p>
+  <p>Glass Leadはその上にさらにコンプをかけて、ふだん12.5&nbsp;dBほど下げ、Makeup 9&nbsp;dBで上げ直しています。リードを長く伸ばすための設定です。ジェントのリズムのようにブリッジミュートの「ズン」というアタックが大事な音にこれをかけるとアタックが埋もれるので、DjentForgeのジェント用リズムプリセットはコンプをオフにしています。</p>
+
+  <h2>6. 用途別の出発点</h2>
+  <div class="tbl"><table>
+    <tr><th>用途（プリセット）</th><th>Threshold</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Makeup</th></tr>
+    <tr><td>明るいクランチ（J-Pop Crunch）</td><td>−20</td><td>2.5</td><td>10</td><td>120</td><td>4</td></tr>
+    <tr><td>16分カッティング（J-Rock Cutting）</td><td>−22</td><td>3</td><td>5</td><td>100</td><td>5</td></tr>
+    <tr><td>ファンクのリズム（Funk Rhythm Single-Coil）</td><td>−24</td><td>3</td><td>6</td><td>120</td><td>6</td></tr>
+    <tr><td>サステインのあるリード（Glass Lead）</td><td>−22</td><td>3</td><td>10</td><td>150</td><td>9</td></tr>
+    </table></div>
+  <p>DjentForgeに入っているプリセットの実際の値です。上で測ったDI（ピーク約−14&nbsp;dBFS）を8&nbsp;dB大きく、つまりピーク−6&nbsp;dBFS近くで入れると、J-Pop Crunchはプリセット値のままでもしっかりかかりました。入力がそれより小さければ、4章の方法でThresholdをさらに下げてください。特にファンクのプリセットはクリーンに近い音なのでコンプに入る音がさらに小さく、同じDIでは−32〜−36&nbsp;dBまで下げてやっとかかり始めました（−36&nbsp;dBで強弱の差13.3&nbsp;dB → 8.2&nbsp;dB）。</p>
+  <ul>
+    <li><b>クランチ・コードのバッキング</b>：Ratio 2〜3、Attack 10&nbsp;ms。コードが揃って聞こえ、アタックも残ります。</li>
+    <li><b>カッティング・ファンク</b>：Attack 5〜6&nbsp;ms、Release 100〜120&nbsp;ms。ミュートしたストロークが埋もれません。</li>
+    <li><b>リード</b>：Ratio 3以上、Thresholdを十分下げて音が長く残るようにします。</li>
+    <li><b>ジェント・ハイゲインのリズム</b>：オフから始めてください。アンプがすでに圧縮しています。</li>
+  </ul>
+
+  <h2>7. よくある失敗</h2>
+  <ul>
+    <li><b>大きくなった音を良い音と勘違い</b>：Makeupを上げると、オンにしたとき音が大きくなって良く聞こえます。オン・オフで音量が揃うようにMakeupを合わせてから比べてください。</li>
+    <li><b>Ratioを上げすぎ</b>：同じDIでRatioを2.5から8にしても、強弱の差は11.2&nbsp;dBから10.5&nbsp;dBにしか縮まりませんでした。もっと圧縮したいなら、RatioよりThresholdを先に下げてください。</li>
+    <li><b>ノイズまで持ち上がる</b>：コンプとMakeupは小さな音も一緒に上げるので、弾くのを止めたときのハムやノイズも大きくなります。<a href="../djent-noise-gate/">ノイズゲート</a>も一緒に合わせてください。</li>
+    <li><b>DAWでアンプの前にもう一台コンプ</b>：アンプシミュの前でDIを潰すと、アンプのゲインやゲートの反応が変わります。前に置くコンプはごく軽くにしてください。</li>
+  </ul>
+  <p>DjentForgeの中では、コンプはキャビネットの後、ディレイ・リバーブの前にあります。アンプの前で音を作るペダルは<a href="../overdrive-settings/">オーバードライブの設定</a>に、アンプからキャビネットまでの順番は<a href="../djent-tone-guide/">ジェントの音作りガイド</a>にあります。</p>
+
+  <h2>ほかのガイド</h2>
+  <ul>
+    <li><a href="../../../ja/notes/mac-djent-tone/">Macでジェントの音作り：Logic Pro・GarageBandの設定</a></li>
+    <li><a href="../../../ja/notes/8-9-string-tone/">8弦・9弦ギターの音作り：低音がつぶれない設定</a></li>
+    <li><a href="../../../ja/notes/djent-noise-gate/">ジェントのノイズゲート設定</a></li>
+    <li><a href="../../../ja/notes/overdrive-settings/">オーバードライブの設定：用途別のDrive・Tone・Level</a></li>
+  </ul>
+
+  <div class="cta">
+    <p>DjentForgeはジェント／モダンメタル用のギターアンプシミュレーター プラグインです。2026年12月27日まで無料ベータで、Mac（AU · VST3 · スタンドアロン、Apple Silicon · Intel）とWindows 10/11（VST3 · スタンドアロン）で使えます。期間中にフィードバックを送ってくれた方には永久ライセンスを差し上げます。</p>
+    <a class="btn btn-w" href="../../../ja/#download">無料ベータをダウンロード</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener" data-goatcounter-click="form-guide-comp-ja">ベータ申し込み・フィードバック</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../../ja/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>ジェント／モダンメタル用ギターアンプシミュレーター</p>
+    <p class="small"><a href="../../../">English</a> · <a href="../../../ko/">한국어</a> · <a href="../../../ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS, Logic Pro and GarageBand are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the short search-entry guide pages (4 topics x EN/KO/JA).
+"""Writes the short search-entry guide pages (5 topics x EN/KO/JA).
 
 Run after editing the text below:  python3 scripts/build-guides.py
 
@@ -25,10 +25,12 @@ PATHS = {
     'ers':  {'en': 'notes/8-9-string-guitar-tone/',     'ko': 'ko/notes/8-9-string-tone/', 'ja': 'ja/notes/8-9-string-tone/'},
     'gate': {'en': 'notes/djent-noise-gate-settings/',  'ko': 'ko/notes/djent-noise-gate/', 'ja': 'ja/notes/djent-noise-gate/'},
     'od':   {'en': 'notes/overdrive-settings/',         'ko': 'ko/notes/overdrive-settings/', 'ja': 'ja/notes/overdrive-settings/'},
+    'comp': {'en': 'notes/guitar-compressor-settings/', 'ko': 'ko/notes/compressor-settings/', 'ja': 'ja/notes/compressor-settings/'},
 }
 
 # topics published on a later day than DATE
-TOPIC_DATE = {'od': ('2026-12-22', {'en': 'December 22, 2026', 'ko': '2026년 12월 22일', 'ja': '2026年12月22日'})}
+TOPIC_DATE = {'od': ('2026-12-22', {'en': 'December 22, 2026', 'ko': '2026년 12월 22일', 'ja': '2026年12月22日'}),
+              'comp': ('2026-12-22', {'en': 'December 22, 2026', 'ko': '2026년 12월 22일', 'ja': '2026年12月22日'})}
 
 UI = {
     'en': {'home': '', 'nav': [('#features', 'Features'), ('#sound', 'Sound')], 'notes': ('notes/', 'Guides & notes'),
@@ -682,7 +684,271 @@ TABLE_HEADS = {
     'ko': {'thall': ('노브', '기본값'), 'gate1': ('노브', '범위', '기본값'), 'gate2': '프리셋'},
     'ja': {'thall': ('つまみ', '初期値'), 'gate1': ('つまみ', '範囲', '初期値'), 'gate2': 'プリセット'},
 }
-TOPIC_ORDER = ['mac', 'ers', 'gate', 'od']
+# ---------------------------------------------------------------- compressor (numbers: scratchpad comp/comp.cpp on a real
+# humbucker DI, 32 s, peak -14 dBFS; delay/reverb/doubler/limiter off, Makeup 0 so the change is the compression itself)
+COMP_KNOBS = {
+    'ko': (('노브', '범위 (기본값)', '하는 일'), [
+        ('Threshold', '−60 ~ 0&nbsp;dB (−18)', '이 크기를 넘는 소리부터 줄이기 시작합니다. 낮출수록 더 많은 소리가 눌립니다'),
+        ('Ratio', '1 ~ 20 (3)', '넘은 만큼을 몇 분의 1로 줄일지. 3이면 12&nbsp;dB 넘은 소리가 4&nbsp;dB만 넘게 됩니다'),
+        ('Attack', '0.1 ~ 100&nbsp;ms (10)', '넘은 소리를 얼마나 빨리 누를지. 짧으면 피킹 첫 순간까지 눌립니다'),
+        ('Release', '10 ~ 1000&nbsp;ms (150)', '소리가 작아진 뒤 누르던 손을 얼마나 빨리 뗄지'),
+        ('Makeup', '0 ~ 24&nbsp;dB (3)', '눌려서 작아진 만큼 전체 크기를 다시 올립니다'),
+    ]),
+    'en': (('Knob', 'Range (default)', 'What it does'), [
+        ('Threshold', '−60 to 0&nbsp;dB (−18)', 'sound louder than this starts getting turned down. Lower means more of the playing is compressed'),
+        ('Ratio', '1 to 20 (3)', 'how much of the overshoot is kept. At 3, a note 12&nbsp;dB over the threshold comes out only 4&nbsp;dB over'),
+        ('Attack', '0.1 to 100&nbsp;ms (10)', 'how fast it reacts to a loud note. Short times also squash the first instant of the pick attack'),
+        ('Release', '10 to 1000&nbsp;ms (150)', 'how fast it lets go once the sound drops'),
+        ('Makeup', '0 to 24&nbsp;dB (3)', 'turns the whole signal back up by what the compression took away'),
+    ]),
+    'ja': (('つまみ', '範囲（初期値）', '役割'), [
+        ('Threshold', '−60〜0&nbsp;dB（−18）', 'この大きさを超えた音から下げ始めます。下げるほど多くの音が圧縮されます'),
+        ('Ratio', '1〜20（3）', '超えた分を何分の1にするか。3なら12&nbsp;dB超えた音が4&nbsp;dBだけ超える音になります'),
+        ('Attack', '0.1〜100&nbsp;ms（10）', '大きな音にどれだけ速く反応するか。短いとピッキングの最初の瞬間まで潰れます'),
+        ('Release', '10〜1000&nbsp;ms（150）', '音が小さくなってから、どれだけ速く元に戻すか'),
+        ('Makeup', '0〜24&nbsp;dB（3）', '圧縮で小さくなった分、全体の音量を上げ直します'),
+    ]),
+}
+
+COMP_ATTACK = {
+    'ko': (('Attack', '피킹 첫 순간이 줄어든 양', '전체 평균 음량 변화'), [
+        ('1&nbsp;ms', '−7.9&nbsp;dB', '−2.6&nbsp;dB'), ('5&nbsp;ms', '−5.8&nbsp;dB', '−1.6&nbsp;dB'),
+        ('10&nbsp;ms (프리셋 값)', '−4.6&nbsp;dB', '−1.1&nbsp;dB'), ('30&nbsp;ms', '−2.5&nbsp;dB', '−0.3&nbsp;dB')]),
+    'en': (('Attack', 'Loudest pick attack turned down by', 'Average level change'), [
+        ('1&nbsp;ms', '−7.9&nbsp;dB', '−2.6&nbsp;dB'), ('5&nbsp;ms', '−5.8&nbsp;dB', '−1.6&nbsp;dB'),
+        ('10&nbsp;ms (preset value)', '−4.6&nbsp;dB', '−1.1&nbsp;dB'), ('30&nbsp;ms', '−2.5&nbsp;dB', '−0.3&nbsp;dB')]),
+    'ja': (('Attack', 'ピッキングの最初の瞬間が下がった量', '全体の平均音量の変化'), [
+        ('1&nbsp;ms', '−7.9&nbsp;dB', '−2.6&nbsp;dB'), ('5&nbsp;ms', '−5.8&nbsp;dB', '−1.6&nbsp;dB'),
+        ('10&nbsp;ms（プリセット値）', '−4.6&nbsp;dB', '−1.1&nbsp;dB'), ('30&nbsp;ms', '−2.5&nbsp;dB', '−0.3&nbsp;dB')]),
+}
+
+COMP_THR = {
+    'ko': (('Threshold', '평소 줄어드는 양', '가장 많이 줄어든 순간', '세게·약하게 친 곳의 차이'), [
+        ('끔', '0&nbsp;dB', '0&nbsp;dB', '13.4&nbsp;dB'),
+        ('−20&nbsp;dB (프리셋 값)', '0&nbsp;dB', '4.4&nbsp;dB', '11.2&nbsp;dB'),
+        ('−24&nbsp;dB', '0.9&nbsp;dB', '6.8&nbsp;dB', '8.9&nbsp;dB'),
+        ('−28&nbsp;dB', '3.2&nbsp;dB', '9.2&nbsp;dB', '6.7&nbsp;dB'),
+        ('−32&nbsp;dB', '5.6&nbsp;dB', '11.6&nbsp;dB', '5.9&nbsp;dB')]),
+    'en': (('Threshold', 'Typical reduction', 'Most reduction', 'Loud vs soft playing'), [
+        ('off', '0&nbsp;dB', '0&nbsp;dB', '13.4&nbsp;dB'),
+        ('−20&nbsp;dB (preset value)', '0&nbsp;dB', '4.4&nbsp;dB', '11.2&nbsp;dB'),
+        ('−24&nbsp;dB', '0.9&nbsp;dB', '6.8&nbsp;dB', '8.9&nbsp;dB'),
+        ('−28&nbsp;dB', '3.2&nbsp;dB', '9.2&nbsp;dB', '6.7&nbsp;dB'),
+        ('−32&nbsp;dB', '5.6&nbsp;dB', '11.6&nbsp;dB', '5.9&nbsp;dB')]),
+    'ja': (('Threshold', 'ふだん下がる量', '一番下がった瞬間', '強く・弱く弾いた所の差'), [
+        ('オフ', '0&nbsp;dB', '0&nbsp;dB', '13.4&nbsp;dB'),
+        ('−20&nbsp;dB（プリセット値）', '0&nbsp;dB', '4.4&nbsp;dB', '11.2&nbsp;dB'),
+        ('−24&nbsp;dB', '0.9&nbsp;dB', '6.8&nbsp;dB', '8.9&nbsp;dB'),
+        ('−28&nbsp;dB', '3.2&nbsp;dB', '9.2&nbsp;dB', '6.7&nbsp;dB'),
+        ('−32&nbsp;dB', '5.6&nbsp;dB', '11.6&nbsp;dB', '5.9&nbsp;dB')]),
+}
+
+COMP_USES = {
+    'ko': (('용도 (프리셋)', 'Threshold', 'Ratio', 'Attack', 'Release', 'Makeup'), [
+        ('밝은 크런치 (J-Pop Crunch)', '−20', '2.5', '10', '120', '4'),
+        ('16비트 커팅 (J-Rock Cutting)', '−22', '3', '5', '100', '5'),
+        ('펑크 리듬 (Funk Rhythm Single-Coil)', '−24', '3', '6', '120', '6'),
+        ('서스테인 리드 (Glass Lead)', '−22', '3', '10', '150', '9')]),
+    'en': (('Use (preset)', 'Threshold', 'Ratio', 'Attack', 'Release', 'Makeup'), [
+        ('Bright crunch (J-Pop Crunch)', '−20', '2.5', '10', '120', '4'),
+        ('16th-note cutting (J-Rock Cutting)', '−22', '3', '5', '100', '5'),
+        ('Funk rhythm (Funk Rhythm Single-Coil)', '−24', '3', '6', '120', '6'),
+        ('Sustained lead (Glass Lead)', '−22', '3', '10', '150', '9')]),
+    'ja': (('用途（プリセット）', 'Threshold', 'Ratio', 'Attack', 'Release', 'Makeup'), [
+        ('明るいクランチ（J-Pop Crunch）', '−20', '2.5', '10', '120', '4'),
+        ('16分カッティング（J-Rock Cutting）', '−22', '3', '5', '100', '5'),
+        ('ファンクのリズム（Funk Rhythm Single-Coil）', '−24', '3', '6', '120', '6'),
+        ('サステインのあるリード（Glass Lead）', '−22', '3', '10', '150', '9')]),
+}
+
+P[('comp', 'ko')] = dict(
+    title='기타 컴프레서 원리와 세팅법: Threshold·Ratio·Attack 쉽게 정리 | DjentForge',
+    desc='기타 컴프레서가 하는 일을 쉽게 풀고, Threshold·Ratio·Attack·Release·Makeup 세팅법을 실제 기타 DI로 잰 수치와 함께 정리했습니다. 크런치, 커팅, 펑크, 리드 시작값 포함.',
+    h1='기타 컴프레서의 원리와 세팅법',
+    about=['기타 컴프레서', '컴프레서 세팅', '컴프레서 원리', 'Threshold Ratio Attack Release', '기타 앰프 플러그인'],
+    tldr=['컴프레서는 <b>자동으로 볼륨을 내려 주는 손</b>입니다. 소리가 Threshold를 넘으면 넘은 만큼을 Ratio로 나눠 줄이고, 줄어든 만큼은 Makeup으로 다시 올립니다.',
+          '결과적으로 세게 친 음과 약하게 친 음의 차이가 줄어듭니다. 실제 기타 DI로 재 보니 크런치 프리셋에서 Threshold를 −28&nbsp;dB까지 내리면 그 차이가 13.4&nbsp;dB에서 6.7&nbsp;dB로 줄었습니다.',
+          'Attack이 짧을수록 피킹의 "탁" 하는 첫 순간까지 눌립니다. 1&nbsp;ms면 7.9&nbsp;dB, 30&nbsp;ms면 2.5&nbsp;dB 눌렸습니다. 어택을 살리려면 10~30&nbsp;ms가 시작점입니다.',
+          '하이게인 톤은 앰프가 이미 많이 눌러 줍니다. 컴프레서는 클린·크런치·커팅에서 효과가 크고, 젠트 리듬에서는 꺼 두는 경우가 많습니다.'],
+    body='''
+  <h2>1. 컴프레서는 "자동 볼륨 손"</h2>
+  <p>기타를 치다 보면 세게 친 음은 튀어나오고, 약하게 친 음이나 고스트 노트는 묻힙니다. 녹음 엔지니어가 페이더를 잡고 큰 소리가 나올 때마다 살짝 내려 주면 고르게 들리겠죠. 컴프레서는 이 일을 자동으로, 아주 빠르게 해 주는 장치입니다.</p>
+  <p>정리하면 순서는 이렇습니다.</p>
+  <ol>
+    <li>소리가 <b>Threshold</b>보다 커지면</li>
+    <li>넘은 만큼을 <b>Ratio</b>로 나눈 만큼만 남기고 줄입니다.</li>
+    <li>얼마나 빨리 누를지는 <b>Attack</b>, 얼마나 빨리 놓을지는 <b>Release</b>가 정합니다.</li>
+    <li>큰 소리가 줄어서 전체가 작아진 만큼 <b>Makeup</b>으로 다시 올립니다.</li>
+  </ol>
+  <p>큰 음은 내려가고 작은 음은 그대로인 상태에서 전체를 다시 올리니, 결과적으로 <b>작은 음이 올라온 것처럼</b> 들립니다. 컴프레서를 걸면 "서스테인이 길어진다", "고스트 노트가 들린다"고 하는 이유가 이것입니다.</p>
+
+  <h2>2. 다섯 개 노브</h2>
+  @@COMPKNOBS@@
+  <p>숫자로 한 번 계산해 보면 감이 옵니다. Threshold −20&nbsp;dB, Ratio 2.5에 피크 −6&nbsp;dB짜리 소리가 들어오면 14&nbsp;dB를 넘은 셈입니다. 14를 2.5로 나누면 5.6이니 출력은 약 −14&nbsp;dB가 되고, 이 소리는 8&nbsp;dB쯤 눌린 겁니다. 플러그인 코드에 같은 사인파를 넣어 보면 −13.8&nbsp;dB가 나옵니다.</p>
+  <p>DjentForge의 Attack과 Release 값은 "거의 다 따라잡는 데 걸리는 시간"입니다. 그래서 같은 10&nbsp;ms라도 시간 상수로 표시하는 다른 컴프레서보다 반응이 빠른 편입니다. 다른 장비에서 쓰던 값을 옮길 때는 Attack을 조금 길게 잡아 보세요.</p>
+
+  <h2>3. Attack: 피킹의 "탁"을 남길지 누를지</h2>
+  <p>실제 험버커 기타 DI(32초, 피크 약 −14&nbsp;dBFS)를 J-Pop Crunch 프리셋에 넣고 Attack만 바꿔 쟀습니다. 딜레이·리버브는 끄고 Makeup은 0으로 둬서 컴프레서가 줄인 양만 보이게 했습니다.</p>
+  @@COMPATTACK@@
+  <p>Attack 1&nbsp;ms에서는 피킹 첫 순간이 7.9&nbsp;dB 눌려서 소리가 둥글고 납작해집니다. 30&nbsp;ms면 첫 순간은 거의 지나가고, 그 뒤에 울리는 부분만 눌립니다. 커팅처럼 어택이 중요한 연주는 5~10&nbsp;ms, 어택이 너무 튀어서 거슬릴 때만 1~3&nbsp;ms로 줄이세요.</p>
+  <p><b>Release</b>는 100~150&nbsp;ms가 무난합니다. 너무 짧으면(10~30&nbsp;ms) 음이 울리는 동안 볼륨이 출렁이고, 너무 길면(500&nbsp;ms 이상) 다음 음이 나올 때까지 눌린 채로 남아 다음 피킹이 작아집니다.</p>
+
+  <h2>4. Threshold: 입력 크기에 맞춰야 일합니다</h2>
+  <p>컴프레서는 Threshold를 넘은 소리만 건드립니다. 그래서 같은 프리셋이라도 <b>기타와 오디오 인터페이스에서 들어오는 크기</b>에 따라 일하는 양이 크게 다릅니다. 위와 같은 DI와 J-Pop Crunch에서 Threshold만 바꿔 봤습니다.</p>
+  @@COMPTHR@@
+  <p>이 DI에서는 프리셋 값 −20&nbsp;dB면 세게 친 순간에만 살짝 눌리고(평소 0&nbsp;dB), −28&nbsp;dB쯤 내려야 세게·약하게 친 곳의 차이가 절반으로 줄었습니다. 같은 DI를 8&nbsp;dB 크게 넣으면 프리셋 값 그대로도 차이가 13.0&nbsp;dB에서 7.5&nbsp;dB로 줄었습니다.</p>
+  <p>DjentForge의 컴프레서에는 압축량 미터가 없습니다(화면의 GAIN REDUCTION 미터는 레조넌스 억제용입니다). 그러니 <b>Threshold를 한 칸씩 내리면서 컴프레서를 껐다 켜 보세요.</b> 켰을 때 세게 친 음이 덜 튀고 약한 음이 더 들리기 시작하는 지점이 시작점이고, 거기서 2~4&nbsp;dB 더 내리면 확실히 걸린 소리가 됩니다. 싱글 픽업이나 출력이 낮은 기타라면 −30&nbsp;dB 아래까지 내려야 할 수도 있습니다.</p>
+
+  <h2>5. 하이게인에는 컴프레서가 덜 필요한 이유</h2>
+  <p>게인을 많이 올린 앰프는 그 자체가 강한 컴프레서입니다. 같은 DI로 재 보면 컴프레서를 끈 상태에서도 세게·약하게 친 곳의 차이가 크런치(J-Pop Crunch)는 13.4&nbsp;dB인데, 하이게인 리드(Glass Lead)는 3.3&nbsp;dB밖에 안 됩니다. 이미 거의 평평한 소리입니다.</p>
+  <p>Glass Lead는 그 위에 컴프레서를 한 번 더 걸어서 평소 12.5&nbsp;dB 정도를 누르고, Makeup 9&nbsp;dB로 다시 올립니다. 리드를 길게 끌기 위한 세팅입니다. 젠트 리듬처럼 팜뮤트의 "쿵" 하는 어택이 중요한 소리에 이렇게 걸면 어택이 묻히므로, DjentForge의 젠트 리듬 프리셋은 컴프레서를 꺼 두었습니다.</p>
+
+  <h2>6. 상황별 시작값</h2>
+  @@COMPUSES@@
+  <p>DjentForge에 들어 있는 프리셋의 실제 값입니다. 위에서 잰 DI(피크 약 −14&nbsp;dBFS)를 8&nbsp;dB 크게, 즉 피크 −6&nbsp;dBFS 근처로 넣으면 J-Pop Crunch는 프리셋 값 그대로도 잘 걸렸습니다. 입력이 그보다 작으면 4장의 방법대로 Threshold를 더 내려 주세요. 특히 펑크 프리셋은 클린에 가까운 톤이라 컴프레서에 들어가는 소리가 더 작아서, 같은 DI에서는 −32~−36&nbsp;dB까지 내려야 눌리기 시작했습니다(−36&nbsp;dB에서 세게·약하게 친 곳의 차이 13.3&nbsp;dB → 8.2&nbsp;dB).</p>
+  <ul>
+    <li><b>크런치·코드 반주</b>: Ratio 2~3, Attack 10&nbsp;ms. 코드가 고르게 들리고 어택은 남습니다.</li>
+    <li><b>커팅·펑크</b>: Attack 5~6&nbsp;ms, Release 100~120&nbsp;ms. 뮤트한 스트로크가 묻히지 않게 해 줍니다.</li>
+    <li><b>리드</b>: Ratio 3 이상, Threshold를 충분히 내려서 음이 길게 남게 합니다.</li>
+    <li><b>젠트·하이게인 리듬</b>: 끄고 시작하세요. 앰프가 이미 누르고 있습니다.</li>
+  </ul>
+
+  <h2>7. 자주 하는 실수</h2>
+  <ul>
+    <li><b>커진 소리를 좋은 소리로 착각</b>: Makeup을 올리면 켰을 때 소리가 커져서 더 좋게 들립니다. 껐다 켰을 때 크기가 비슷하도록 Makeup을 맞춘 다음 비교하세요.</li>
+    <li><b>Ratio를 너무 높게</b>: 같은 DI에서 Ratio를 2.5에서 8로 올려도 차이는 11.2&nbsp;dB에서 10.5&nbsp;dB로 조금밖에 안 줄었습니다. 더 누르고 싶으면 Ratio보다 Threshold를 먼저 내리세요.</li>
+    <li><b>잡음까지 올라옴</b>: 컴프레서와 Makeup은 작은 소리도 같이 올리므로, 연주를 멈췄을 때 험과 잡음도 커집니다. <a href="../djent-noise-gate/">노이즈 게이트</a>를 같이 맞추세요.</li>
+    <li><b>DAW에서 앰프 앞에 또 컴프레서</b>: 앰프 플러그인 앞에서 DI를 누르면 앰프의 게인과 게이트가 반응하는 방식이 바뀝니다. 앞에 두는 컴프레서는 아주 약하게만 쓰세요.</li>
+  </ul>
+  <p>DjentForge 안에서 컴프레서는 캐비닛 다음, 딜레이·리버브 앞에 있습니다. 앰프 앞에서 톤을 만드는 페달은 <a href="../overdrive-settings/">오버드라이브 세팅 가이드</a>에, 앰프와 캐비닛까지 이어지는 순서는 <a href="../djent-tone-guide/">젠트 톤 가이드</a>에 있습니다.</p>
+''')
+
+P[('comp', 'en')] = dict(
+    title='Guitar Compressor Settings: Threshold, Ratio, Attack | DjentForge',
+    desc='What a guitar compressor does, in plain words, and how to set Threshold, Ratio, Attack, Release and Makeup, with numbers measured on a real guitar DI.',
+    h1='Guitar compressor: how it works and how to set it',
+    about=['guitar compressor', 'compressor settings', 'how a compressor works', 'threshold ratio attack release', 'amp sim plugin'],
+    tldr=['A compressor is <b>an automatic hand on the volume fader</b>. When the sound goes over the Threshold, it turns the overshoot down by the Ratio, and Makeup turns everything back up.',
+          'The result: loud and soft notes end up closer together. On a real guitar DI through a crunch preset, lowering the Threshold to −28&nbsp;dB cut the loud-to-soft difference from 13.4&nbsp;dB to 6.7&nbsp;dB.',
+          'The shorter the Attack, the more of the pick "click" gets squashed: 7.9&nbsp;dB at 1&nbsp;ms, 2.5&nbsp;dB at 30&nbsp;ms. Start at 10–30&nbsp;ms to keep the attack.',
+          'A high-gain amp already compresses hard. A compressor helps most on clean, crunch and cutting rhythm parts; for djent rhythm it is usually left off.'],
+    body='''
+  <h2>1. A compressor is an automatic volume hand</h2>
+  <p>When you play, hard-picked notes jump out and soft notes or ghost notes get lost. If an engineer rode the fader and pulled it down a little on every loud note, the part would sound even. A compressor does exactly that, automatically and very fast.</p>
+  <p>Step by step:</p>
+  <ol>
+    <li>when the sound gets louder than the <b>Threshold</b>,</li>
+    <li>the overshoot is divided by the <b>Ratio</b>;</li>
+    <li><b>Attack</b> sets how fast it clamps down, <b>Release</b> how fast it lets go;</li>
+    <li>since the loud parts got quieter, <b>Makeup</b> turns the whole signal back up.</li>
+  </ol>
+  <p>Loud notes come down, soft notes stay, and then everything goes back up, so it sounds as if <b>the soft notes came up</b>. That's why people say a compressor "adds sustain" and "brings out ghost notes".</p>
+
+  <h2>2. The five knobs</h2>
+  @@COMPKNOBS@@
+  <p>One worked example makes it click. Threshold −20&nbsp;dB, Ratio 2.5, and a note peaking at −6&nbsp;dB: it is 14&nbsp;dB over. 14 divided by 2.5 is 5.6, so it comes out at about −14&nbsp;dB, turned down by roughly 8&nbsp;dB. The same sine wave through the plugin's code comes out at −13.8&nbsp;dB.</p>
+  <p>In DjentForge, the Attack and Release values are the time to catch up almost completely. A "10&nbsp;ms" attack here reacts faster than on compressors that label the knob with a time constant, so when you copy settings from other gear, try a slightly longer Attack.</p>
+
+  <h2>3. Attack: keep the pick click or squash it</h2>
+  <p>I fed a real humbucker DI (32 seconds, peaks around −14&nbsp;dBFS) through the J-Pop Crunch preset and changed only the Attack. Delay and reverb were off and Makeup was 0, so the numbers show only what the compressor took away.</p>
+  @@COMPATTACK@@
+  <p>At 1&nbsp;ms the first instant of each pick stroke loses 7.9&nbsp;dB, so the sound gets round and flat. At 30&nbsp;ms the click mostly gets through and only the ringing part after it is turned down. For parts where the attack matters, like cutting rhythm, use 5–10&nbsp;ms; go down to 1–3&nbsp;ms only when the attack is too spiky.</p>
+  <p><b>Release</b> at 100–150&nbsp;ms is a safe start. Too short (10–30&nbsp;ms) and the volume wobbles while a note rings; too long (500&nbsp;ms and up) and it is still clamped when the next note arrives, so that note comes out smaller.</p>
+
+  <h2>4. Threshold: it has to match your input level</h2>
+  <p>A compressor only touches sound above the Threshold, so the same preset does very different amounts of work depending on <b>how hot your guitar and interface are</b>. Same DI, J-Pop Crunch, Threshold only:</p>
+  @@COMPTHR@@
+  <p>With this DI, the preset's −20&nbsp;dB only touched the hardest hits (0&nbsp;dB most of the time). It took about −28&nbsp;dB to halve the loud-to-soft difference. Played 8&nbsp;dB hotter, the same DI got from 13.0&nbsp;dB down to 7.5&nbsp;dB at the preset value.</p>
+  <p>DjentForge's compressor has no gain-reduction meter (the GAIN REDUCTION meter on screen belongs to the resonance suppressor), so <b>lower the Threshold a step at a time and switch the compressor on and off.</b> The point where hard notes stop jumping out and soft notes start to come through is your starting point; 2–4&nbsp;dB below that is clearly compressed. With single coils or a low-output guitar you may need to go below −30&nbsp;dB.</p>
+
+  <h2>5. Why high gain needs less compression</h2>
+  <p>An amp with a lot of gain is a strong compressor in itself. With the same DI and the compressor off, the loud-to-soft difference is 13.4&nbsp;dB on the crunch preset (J-Pop Crunch) but only 3.3&nbsp;dB on the high-gain lead (Glass Lead). It's already nearly flat.</p>
+  <p>Glass Lead adds a compressor on top anyway, taking off about 12.5&nbsp;dB most of the time and bringing it back with 9&nbsp;dB of Makeup, so long notes keep singing. Do that to a djent rhythm and the thump of the palm mute disappears, which is why DjentForge's djent rhythm presets leave the compressor off.</p>
+
+  <h2>6. Starting values by use</h2>
+  @@COMPUSES@@
+  <p>These are the actual values in DjentForge's presets. With the DI above played 8&nbsp;dB hotter, peaking near −6&nbsp;dBFS, J-Pop Crunch compressed well at its preset value. If your input is lower than that, bring the Threshold down as in section 4. The funk presets in particular are close to clean and send a quieter signal to the compressor; with the same DI they only started compressing at −32 to −36&nbsp;dB (at −36&nbsp;dB the loud-to-soft difference went from 13.3&nbsp;dB to 8.2&nbsp;dB).</p>
+  <ul>
+    <li><b>Crunch and chord parts</b>: Ratio 2–3, Attack 10&nbsp;ms. Chords sit evenly and the attack survives.</li>
+    <li><b>Cutting and funk</b>: Attack 5–6&nbsp;ms, Release 100–120&nbsp;ms, so muted strokes don't disappear.</li>
+    <li><b>Lead</b>: Ratio 3 or more, Threshold low enough that notes hang on.</li>
+    <li><b>Djent and high-gain rhythm</b>: start with it off. The amp is already compressing.</li>
+  </ul>
+
+  <h2>7. Common mistakes</h2>
+  <ul>
+    <li><b>Louder sounds better</b>: with Makeup up, switching the compressor on also makes things louder, which always sounds "better". Match the level with Makeup before you compare.</li>
+    <li><b>Too much Ratio</b>: raising Ratio from 2.5 to 8 on the same DI only moved the loud-to-soft difference from 11.2&nbsp;dB to 10.5&nbsp;dB. To compress more, lower the Threshold first.</li>
+    <li><b>Noise comes up too</b>: compression plus Makeup lifts quiet sound as well, including hum and hiss when you stop playing. Set the <a href="../djent-noise-gate-settings/">noise gate</a> along with it.</li>
+    <li><b>Another compressor in front of the amp in your DAW</b>: squashing the DI before the amp sim changes how its gain and gate react. Keep any compressor in front very light.</li>
+  </ul>
+  <p>Inside DjentForge the compressor sits after the cabinet and before delay and reverb. The pedal that shapes tone in front of the amp is covered in the <a href="../overdrive-settings/">overdrive settings guide</a>, and the order from amp to cabinet in the <a href="../tight-djent-rhythm-tone/">tight djent rhythm tone</a> note.</p>
+''')
+
+P[('comp', 'ja')] = dict(
+    title='ギターのコンプレッサーの仕組みと設定：Threshold・Ratio・Attackをやさしく解説 | DjentForge',
+    desc='ギター用コンプレッサーが何をしているかをやさしく説明し、Threshold・Ratio・Attack・Release・Makeupの設定を実際のギターDIで測った数値と一緒にまとめました。',
+    h1='ギターのコンプレッサーの仕組みと設定',
+    about=['ギター コンプレッサー', 'コンプレッサー 設定', 'コンプレッサー 仕組み', 'Threshold Ratio Attack Release', 'ギターアンプ プラグイン'],
+    tldr=['コンプレッサーは<b>自動で音量を下げてくれる手</b>です。音がThresholdを超えると、超えた分をRatioで割って小さくし、小さくなった分はMakeupで上げ直します。',
+          '結果として、強く弾いた音と弱く弾いた音の差が縮まります。実際のギターDIで測ると、クランチのプリセットでThresholdを−28&nbsp;dBまで下げたら、その差が13.4&nbsp;dBから6.7&nbsp;dBになりました。',
+          'Attackが短いほど、ピッキングの「カッ」という最初の瞬間まで潰れます。1&nbsp;msで7.9&nbsp;dB、30&nbsp;msで2.5&nbsp;dB下がりました。アタックを残すなら10〜30&nbsp;msから。',
+          'ハイゲインの音はアンプがすでに強く圧縮しています。コンプが効くのはクリーン・クランチ・カッティングで、ジェントのリズムではオフにすることが多いです。'],
+    body='''
+  <h2>1. コンプレッサーは「自動の音量の手」</h2>
+  <p>弾いていると、強く弾いた音は飛び出し、弱い音やゴーストノートは埋もれます。エンジニアがフェーダーを持って大きな音のたびに少し下げてあげれば、揃って聞こえますよね。コンプレッサーはそれを自動で、とても速くやってくれる装置です。</p>
+  <p>順番に書くとこうなります。</p>
+  <ol>
+    <li>音が<b>Threshold</b>より大きくなったら、</li>
+    <li>超えた分を<b>Ratio</b>で割った分だけ残して下げます。</li>
+    <li>どれだけ速く押さえるかは<b>Attack</b>、どれだけ速く離すかは<b>Release</b>で決まります。</li>
+    <li>大きな音が下がって全体が小さくなった分を<b>Makeup</b>で上げ直します。</li>
+  </ol>
+  <p>大きな音は下がり、小さな音はそのままの状態で全体を上げるので、結果として<b>小さな音が持ち上がったように</b>聞こえます。コンプをかけると「サステインが伸びる」「ゴーストノートが聞こえる」と言われるのはこのためです。</p>
+
+  <h2>2. 5つのつまみ</h2>
+  @@COMPKNOBS@@
+  <p>一度数字で計算してみると感覚がつかめます。Threshold −20&nbsp;dB、Ratio 2.5で、ピーク−6&nbsp;dBの音が入ると14&nbsp;dB超えています。14を2.5で割ると5.6なので、出力は約−14&nbsp;dB。この音は8&nbsp;dBほど下げられたことになります。プラグインのコードに同じサイン波を入れると−13.8&nbsp;dBになりました。</p>
+  <p>DjentForgeのAttackとReleaseの値は「ほぼ追いつくまでの時間」です。同じ10&nbsp;msでも、時定数で表示するほかのコンプより反応が速めです。ほかの機材の設定を移すときは、Attackを少し長めにしてみてください。</p>
+
+  <h2>3. Attack：ピッキングの「カッ」を残すか潰すか</h2>
+  <p>実際のハムバッカーのギターDI（32秒、ピーク約−14&nbsp;dBFS）をJ-Pop Crunchプリセットに入れ、Attackだけを変えて測りました。ディレイ・リバーブはオフ、Makeupは0にして、コンプが下げた量だけが見えるようにしています。</p>
+  @@COMPATTACK@@
+  <p>Attack 1&nbsp;msでは、ピッキングの最初の瞬間が7.9&nbsp;dB下がり、音が丸く平たくなります。30&nbsp;msなら最初の瞬間はほぼ通り抜け、その後に鳴っている部分だけが下がります。カッティングのようにアタックが大事な演奏は5〜10&nbsp;ms、アタックが尖りすぎて耳につくときだけ1〜3&nbsp;msにしてください。</p>
+  <p><b>Release</b>は100〜150&nbsp;msが無難です。短すぎる（10〜30&nbsp;ms）と音が鳴っている間に音量が揺れ、長すぎる（500&nbsp;ms以上）と次の音が来ても押さえたままになり、次のピッキングが小さくなります。</p>
+
+  <h2>4. Threshold：入力の大きさに合わせないと働きません</h2>
+  <p>コンプはThresholdを超えた音にしか触りません。だから同じプリセットでも、<b>ギターとオーディオインターフェースから入ってくる大きさ</b>によって働く量が大きく変わります。上と同じDIとJ-Pop Crunchで、Thresholdだけを変えてみました。</p>
+  @@COMPTHR@@
+  <p>このDIでは、プリセット値の−20&nbsp;dBだと強く弾いた瞬間に少し下がるだけ（ふだんは0&nbsp;dB）で、−28&nbsp;dBくらいまで下げてやっと強弱の差が半分になりました。同じDIを8&nbsp;dB大きく入れると、プリセット値のままでも差が13.0&nbsp;dBから7.5&nbsp;dBに縮まりました。</p>
+  <p>DjentForgeのコンプには圧縮量のメーターがありません（画面のGAIN REDUCTIONメーターはレゾナンス抑制用です）。<b>Thresholdを少しずつ下げながら、コンプをオン・オフして比べてください。</b>オンにしたとき強い音が飛び出さなくなり、弱い音が聞こえ始めるところが出発点で、そこから2〜4&nbsp;dB下げるとはっきりかかった音になります。シングルコイルや出力の低いギターなら、−30&nbsp;dBより下まで必要なこともあります。</p>
+
+  <h2>5. ハイゲインにコンプがあまり要らない理由</h2>
+  <p>ゲインを上げたアンプは、それ自体が強いコンプレッサーです。同じDIでコンプをオフにして測っても、強弱の差はクランチ（J-Pop Crunch）が13.4&nbsp;dBなのに、ハイゲインのリード（Glass Lead）は3.3&nbsp;dBしかありません。すでにほぼ平らな音です。</p>
+  <p>Glass Leadはその上にさらにコンプをかけて、ふだん12.5&nbsp;dBほど下げ、Makeup 9&nbsp;dBで上げ直しています。リードを長く伸ばすための設定です。ジェントのリズムのようにブリッジミュートの「ズン」というアタックが大事な音にこれをかけるとアタックが埋もれるので、DjentForgeのジェント用リズムプリセットはコンプをオフにしています。</p>
+
+  <h2>6. 用途別の出発点</h2>
+  @@COMPUSES@@
+  <p>DjentForgeに入っているプリセットの実際の値です。上で測ったDI（ピーク約−14&nbsp;dBFS）を8&nbsp;dB大きく、つまりピーク−6&nbsp;dBFS近くで入れると、J-Pop Crunchはプリセット値のままでもしっかりかかりました。入力がそれより小さければ、4章の方法でThresholdをさらに下げてください。特にファンクのプリセットはクリーンに近い音なのでコンプに入る音がさらに小さく、同じDIでは−32〜−36&nbsp;dBまで下げてやっとかかり始めました（−36&nbsp;dBで強弱の差13.3&nbsp;dB → 8.2&nbsp;dB）。</p>
+  <ul>
+    <li><b>クランチ・コードのバッキング</b>：Ratio 2〜3、Attack 10&nbsp;ms。コードが揃って聞こえ、アタックも残ります。</li>
+    <li><b>カッティング・ファンク</b>：Attack 5〜6&nbsp;ms、Release 100〜120&nbsp;ms。ミュートしたストロークが埋もれません。</li>
+    <li><b>リード</b>：Ratio 3以上、Thresholdを十分下げて音が長く残るようにします。</li>
+    <li><b>ジェント・ハイゲインのリズム</b>：オフから始めてください。アンプがすでに圧縮しています。</li>
+  </ul>
+
+  <h2>7. よくある失敗</h2>
+  <ul>
+    <li><b>大きくなった音を良い音と勘違い</b>：Makeupを上げると、オンにしたとき音が大きくなって良く聞こえます。オン・オフで音量が揃うようにMakeupを合わせてから比べてください。</li>
+    <li><b>Ratioを上げすぎ</b>：同じDIでRatioを2.5から8にしても、強弱の差は11.2&nbsp;dBから10.5&nbsp;dBにしか縮まりませんでした。もっと圧縮したいなら、RatioよりThresholdを先に下げてください。</li>
+    <li><b>ノイズまで持ち上がる</b>：コンプとMakeupは小さな音も一緒に上げるので、弾くのを止めたときのハムやノイズも大きくなります。<a href="../djent-noise-gate/">ノイズゲート</a>も一緒に合わせてください。</li>
+    <li><b>DAWでアンプの前にもう一台コンプ</b>：アンプシミュの前でDIを潰すと、アンプのゲインやゲートの反応が変わります。前に置くコンプはごく軽くにしてください。</li>
+  </ul>
+  <p>DjentForgeの中では、コンプはキャビネットの後、ディレイ・リバーブの前にあります。アンプの前で音を作るペダルは<a href="../overdrive-settings/">オーバードライブの設定</a>に、アンプからキャビネットまでの順番は<a href="../djent-tone-guide/">ジェントの音作りガイド</a>にあります。</p>
+''')
+
+
+TOPIC_ORDER = ['mac', 'ers', 'gate', 'od', 'comp']
 
 
 def rel(frm, to):
@@ -703,6 +969,8 @@ def page(topic, lang):
     g1, g2 = gate_tables(th['gate1'], th['gate2'])
     body = body.replace('@@GATE1@@', g1).replace('@@GATE2@@', g2)
     body = body.replace('@@ODKNOBS@@', tbl(*OD_KNOBS[lang])).replace('@@ODUSES@@', tbl(*OD_USES[lang]))
+    for k, tb in (('COMPKNOBS', COMP_KNOBS), ('COMPATTACK', COMP_ATTACK), ('COMPTHR', COMP_THR), ('COMPUSES', COMP_USES)):
+        body = body.replace('@@%s@@' % k, tbl(*tb[lang]))
     date, date_txt = (TOPIC_DATE[topic][0], TOPIC_DATE[topic][1][lang]) if topic in TOPIC_DATE else (DATE, ui['date'])
     alts = ''.join('<link rel="alternate" hreflang="%s" href="%s%s">\n' % (l, U, PATHS[topic][l]) for l in ('en', 'ko', 'ja'))
     alts += '<link rel="alternate" hreflang="x-default" href="%s%s">\n' % (U, PATHS[topic]['en'])

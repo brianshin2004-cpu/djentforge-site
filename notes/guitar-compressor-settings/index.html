@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guitar Compressor Settings: Threshold, Ratio, Attack | DjentForge</title>
+<meta name="description" content="What a guitar compressor does, in plain words, and how to set Threshold, Ratio, Attack, Release and Makeup, with numbers measured on a real guitar DI.">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Guitar compressor: how it works and how to set it">
+<meta property="og:description" content="What a guitar compressor does, in plain words, and how to set Threshold, Ratio, Attack, Release and Makeup, with numbers measured on a real guitar DI.">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/notes/guitar-compressor-settings/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/guitar-compressor-settings/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/guitar-compressor-settings/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/compressor-settings/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/compressor-settings/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/guitar-compressor-settings/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "en", "headline": "Guitar compressor: how it works and how to set it", "description": "What a guitar compressor does, in plain words, and how to set Threshold, Ratio, Attack, Release and Makeup, with numbers measured on a real guitar DI.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/notes/guitar-compressor-settings/", "about": ["guitar compressor", "compressor settings", "how a compressor works", "threshold ratio attack release", "amp sim plugin"]}
+</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css?v=3.9.1-7">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../#features">Features</a>
+      <a href="../../#sound">Sound</a>
+      <a href="../../notes/">Guides & notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../">DjentForge</a> / Guides</p>
+  <h1>Guitar compressor: how it works and how to set it</h1>
+  <p class="meta">December 22, 2026 · <a href="../../ko/notes/compressor-settings/" hreflang="ko">한국어</a> · <a href="../../ja/notes/compressor-settings/" hreflang="ja">日本語</a></p>
+
+  <div class="tldr">
+    <p><b>Short version</b></p>
+    <ul>
+      <li>A compressor is <b>an automatic hand on the volume fader</b>. When the sound goes over the Threshold, it turns the overshoot down by the Ratio, and Makeup turns everything back up.</li>
+      <li>The result: loud and soft notes end up closer together. On a real guitar DI through a crunch preset, lowering the Threshold to −28&nbsp;dB cut the loud-to-soft difference from 13.4&nbsp;dB to 6.7&nbsp;dB.</li>
+      <li>The shorter the Attack, the more of the pick "click" gets squashed: 7.9&nbsp;dB at 1&nbsp;ms, 2.5&nbsp;dB at 30&nbsp;ms. Start at 10–30&nbsp;ms to keep the attack.</li>
+      <li>A high-gain amp already compresses hard. A compressor helps most on clean, crunch and cutting rhythm parts; for djent rhythm it is usually left off.</li>
+    </ul>
+  </div>
+
+  <h2>1. A compressor is an automatic volume hand</h2>
+  <p>When you play, hard-picked notes jump out and soft notes or ghost notes get lost. If an engineer rode the fader and pulled it down a little on every loud note, the part would sound even. A compressor does exactly that, automatically and very fast.</p>
+  <p>Step by step:</p>
+  <ol>
+    <li>when the sound gets louder than the <b>Threshold</b>,</li>
+    <li>the overshoot is divided by the <b>Ratio</b>;</li>
+    <li><b>Attack</b> sets how fast it clamps down, <b>Release</b> how fast it lets go;</li>
+    <li>since the loud parts got quieter, <b>Makeup</b> turns the whole signal back up.</li>
+  </ol>
+  <p>Loud notes come down, soft notes stay, and then everything goes back up, so it sounds as if <b>the soft notes came up</b>. That's why people say a compressor "adds sustain" and "brings out ghost notes".</p>
+
+  <h2>2. The five knobs</h2>
+  <div class="tbl"><table>
+    <tr><th>Knob</th><th>Range (default)</th><th>What it does</th></tr>
+    <tr><td>Threshold</td><td>−60 to 0&nbsp;dB (−18)</td><td>sound louder than this starts getting turned down. Lower means more of the playing is compressed</td></tr>
+    <tr><td>Ratio</td><td>1 to 20 (3)</td><td>how much of the overshoot is kept. At 3, a note 12&nbsp;dB over the threshold comes out only 4&nbsp;dB over</td></tr>
+    <tr><td>Attack</td><td>0.1 to 100&nbsp;ms (10)</td><td>how fast it reacts to a loud note. Short times also squash the first instant of the pick attack</td></tr>
+    <tr><td>Release</td><td>10 to 1000&nbsp;ms (150)</td><td>how fast it lets go once the sound drops</td></tr>
+    <tr><td>Makeup</td><td>0 to 24&nbsp;dB (3)</td><td>turns the whole signal back up by what the compression took away</td></tr>
+    </table></div>
+  <p>One worked example makes it click. Threshold −20&nbsp;dB, Ratio 2.5, and a note peaking at −6&nbsp;dB: it is 14&nbsp;dB over. 14 divided by 2.5 is 5.6, so it comes out at about −14&nbsp;dB, turned down by roughly 8&nbsp;dB. The same sine wave through the plugin's code comes out at −13.8&nbsp;dB.</p>
+  <p>In DjentForge, the Attack and Release values are the time to catch up almost completely. A "10&nbsp;ms" attack here reacts faster than on compressors that label the knob with a time constant, so when you copy settings from other gear, try a slightly longer Attack.</p>
+
+  <h2>3. Attack: keep the pick click or squash it</h2>
+  <p>I fed a real humbucker DI (32 seconds, peaks around −14&nbsp;dBFS) through the J-Pop Crunch preset and changed only the Attack. Delay and reverb were off and Makeup was 0, so the numbers show only what the compressor took away.</p>
+  <div class="tbl"><table>
+    <tr><th>Attack</th><th>Loudest pick attack turned down by</th><th>Average level change</th></tr>
+    <tr><td>1&nbsp;ms</td><td>−7.9&nbsp;dB</td><td>−2.6&nbsp;dB</td></tr>
+    <tr><td>5&nbsp;ms</td><td>−5.8&nbsp;dB</td><td>−1.6&nbsp;dB</td></tr>
+    <tr><td>10&nbsp;ms (preset value)</td><td>−4.6&nbsp;dB</td><td>−1.1&nbsp;dB</td></tr>
+    <tr><td>30&nbsp;ms</td><td>−2.5&nbsp;dB</td><td>−0.3&nbsp;dB</td></tr>
+    </table></div>
+  <p>At 1&nbsp;ms the first instant of each pick stroke loses 7.9&nbsp;dB, so the sound gets round and flat. At 30&nbsp;ms the click mostly gets through and only the ringing part after it is turned down. For parts where the attack matters, like cutting rhythm, use 5–10&nbsp;ms; go down to 1–3&nbsp;ms only when the attack is too spiky.</p>
+  <p><b>Release</b> at 100–150&nbsp;ms is a safe start. Too short (10–30&nbsp;ms) and the volume wobbles while a note rings; too long (500&nbsp;ms and up) and it is still clamped when the next note arrives, so that note comes out smaller.</p>
+
+  <h2>4. Threshold: it has to match your input level</h2>
+  <p>A compressor only touches sound above the Threshold, so the same preset does very different amounts of work depending on <b>how hot your guitar and interface are</b>. Same DI, J-Pop Crunch, Threshold only:</p>
+  <div class="tbl"><table>
+    <tr><th>Threshold</th><th>Typical reduction</th><th>Most reduction</th><th>Loud vs soft playing</th></tr>
+    <tr><td>off</td><td>0&nbsp;dB</td><td>0&nbsp;dB</td><td>13.4&nbsp;dB</td></tr>
+    <tr><td>−20&nbsp;dB (preset value)</td><td>0&nbsp;dB</td><td>4.4&nbsp;dB</td><td>11.2&nbsp;dB</td></tr>
+    <tr><td>−24&nbsp;dB</td><td>0.9&nbsp;dB</td><td>6.8&nbsp;dB</td><td>8.9&nbsp;dB</td></tr>
+    <tr><td>−28&nbsp;dB</td><td>3.2&nbsp;dB</td><td>9.2&nbsp;dB</td><td>6.7&nbsp;dB</td></tr>
+    <tr><td>−32&nbsp;dB</td><td>5.6&nbsp;dB</td><td>11.6&nbsp;dB</td><td>5.9&nbsp;dB</td></tr>
+    </table></div>
+  <p>With this DI, the preset's −20&nbsp;dB only touched the hardest hits (0&nbsp;dB most of the time). It took about −28&nbsp;dB to halve the loud-to-soft difference. Played 8&nbsp;dB hotter, the same DI got from 13.0&nbsp;dB down to 7.5&nbsp;dB at the preset value.</p>
+  <p>DjentForge's compressor has no gain-reduction meter (the GAIN REDUCTION meter on screen belongs to the resonance suppressor), so <b>lower the Threshold a step at a time and switch the compressor on and off.</b> The point where hard notes stop jumping out and soft notes start to come through is your starting point; 2–4&nbsp;dB below that is clearly compressed. With single coils or a low-output guitar you may need to go below −30&nbsp;dB.</p>
+
+  <h2>5. Why high gain needs less compression</h2>
+  <p>An amp with a lot of gain is a strong compressor in itself. With the same DI and the compressor off, the loud-to-soft difference is 13.4&nbsp;dB on the crunch preset (J-Pop Crunch) but only 3.3&nbsp;dB on the high-gain lead (Glass Lead). It's already nearly flat.</p>
+  <p>Glass Lead adds a compressor on top anyway, taking off about 12.5&nbsp;dB most of the time and bringing it back with 9&nbsp;dB of Makeup, so long notes keep singing. Do that to a djent rhythm and the thump of the palm mute disappears, which is why DjentForge's djent rhythm presets leave the compressor off.</p>
+
+  <h2>6. Starting values by use</h2>
+  <div class="tbl"><table>
+    <tr><th>Use (preset)</th><th>Threshold</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Makeup</th></tr>
+    <tr><td>Bright crunch (J-Pop Crunch)</td><td>−20</td><td>2.5</td><td>10</td><td>120</td><td>4</td></tr>
+    <tr><td>16th-note cutting (J-Rock Cutting)</td><td>−22</td><td>3</td><td>5</td><td>100</td><td>5</td></tr>
+    <tr><td>Funk rhythm (Funk Rhythm Single-Coil)</td><td>−24</td><td>3</td><td>6</td><td>120</td><td>6</td></tr>
+    <tr><td>Sustained lead (Glass Lead)</td><td>−22</td><td>3</td><td>10</td><td>150</td><td>9</td></tr>
+    </table></div>
+  <p>These are the actual values in DjentForge's presets. With the DI above played 8&nbsp;dB hotter, peaking near −6&nbsp;dBFS, J-Pop Crunch compressed well at its preset value. If your input is lower than that, bring the Threshold down as in section 4. The funk presets in particular are close to clean and send a quieter signal to the compressor; with the same DI they only started compressing at −32 to −36&nbsp;dB (at −36&nbsp;dB the loud-to-soft difference went from 13.3&nbsp;dB to 8.2&nbsp;dB).</p>
+  <ul>
+    <li><b>Crunch and chord parts</b>: Ratio 2–3, Attack 10&nbsp;ms. Chords sit evenly and the attack survives.</li>
+    <li><b>Cutting and funk</b>: Attack 5–6&nbsp;ms, Release 100–120&nbsp;ms, so muted strokes don't disappear.</li>
+    <li><b>Lead</b>: Ratio 3 or more, Threshold low enough that notes hang on.</li>
+    <li><b>Djent and high-gain rhythm</b>: start with it off. The amp is already compressing.</li>
+  </ul>
+
+  <h2>7. Common mistakes</h2>
+  <ul>
+    <li><b>Louder sounds better</b>: with Makeup up, switching the compressor on also makes things louder, which always sounds "better". Match the level with Makeup before you compare.</li>
+    <li><b>Too much Ratio</b>: raising Ratio from 2.5 to 8 on the same DI only moved the loud-to-soft difference from 11.2&nbsp;dB to 10.5&nbsp;dB. To compress more, lower the Threshold first.</li>
+    <li><b>Noise comes up too</b>: compression plus Makeup lifts quiet sound as well, including hum and hiss when you stop playing. Set the <a href="../djent-noise-gate-settings/">noise gate</a> along with it.</li>
+    <li><b>Another compressor in front of the amp in your DAW</b>: squashing the DI before the amp sim changes how its gain and gate react. Keep any compressor in front very light.</li>
+  </ul>
+  <p>Inside DjentForge the compressor sits after the cabinet and before delay and reverb. The pedal that shapes tone in front of the amp is covered in the <a href="../overdrive-settings/">overdrive settings guide</a>, and the order from amp to cabinet in the <a href="../tight-djent-rhythm-tone/">tight djent rhythm tone</a> note.</p>
+
+  <h2>More guides</h2>
+  <ul>
+    <li><a href="../../notes/djent-tone-on-mac/">Djent tone on Mac: Logic Pro and GarageBand setup</a></li>
+    <li><a href="../../notes/8-9-string-guitar-tone/">8- and 9-string guitar tone settings</a></li>
+    <li><a href="../../notes/djent-noise-gate-settings/">Djent noise gate settings</a></li>
+    <li><a href="../../notes/overdrive-settings/">Overdrive settings: Drive, Tone and Level for each use</a></li>
+  </ul>
+
+  <div class="cta">
+    <p>DjentForge is a djent and modern metal amp sim plugin. The beta is free through December 27, 2026: AU, VST3 and standalone on Mac (Apple Silicon and Intel), VST3 and standalone on Windows 10/11. Send feedback during the beta and you get a permanent license.</p>
+    <a class="btn btn-w" href="../../#download">Get the free beta</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener" data-goatcounter-click="form-guide-comp-en">Beta sign-up · feedback</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>Djent and modern metal amp sim plugin</p>
+    <p class="small"><a href="../../">English</a> · <a href="../../ko/">한국어</a> · <a href="../../ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS, Logic Pro and GarageBand are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
