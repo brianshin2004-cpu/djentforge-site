@@ -233,4 +233,28 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/compressor-settings/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/guitar-compressor-settings/"/>
   </url>
+  <url>
+    <loc>https://brianshin2004-cpu.github.io/djentforge-site/notes/how-a-noise-gate-works/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/how-a-noise-gate-works/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/noise-gate-principle/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/noise-gate-principle/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/how-a-noise-gate-works/"/>
+  </url>
+  <url>
+    <loc>https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/noise-gate-principle/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/how-a-noise-gate-works/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/noise-gate-principle/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/noise-gate-principle/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/how-a-noise-gate-works/"/>
+  </url>
+  <url>
+    <loc>https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/noise-gate-principle/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/how-a-noise-gate-works/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/noise-gate-principle/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/noise-gate-principle/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/how-a-noise-gate-works/"/>
+  </url>
 </urlset>

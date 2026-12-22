@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ノイズゲートの仕組み：ギターのノイズが増える理由とゲートの開閉をやさしく解説 | DjentForge</title>
+<meta name="description" content="ノイズゲートがどうやってノイズを止めるのかをやさしく解説。ゲインを上げるとノイズが増える理由と、スレッショルド・ヒステリシス・ホールド・リリース・キーフィルターの仕組みを実際のギターDIで測った数値とともに説明します。">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ノイズゲートの仕組み">
+<meta property="og:description" content="ノイズゲートがどうやってノイズを止めるのかをやさしく解説。ゲインを上げるとノイズが増える理由と、スレッショルド・ヒステリシス・ホールド・リリース・キーフィルターの仕組みを実際のギターDIで測った数値とともに説明します。">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/noise-gate-principle/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/noise-gate-principle/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/how-a-noise-gate-works/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/noise-gate-principle/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/noise-gate-principle/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/how-a-noise-gate-works/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "ja", "headline": "ノイズゲートの仕組み", "description": "ノイズゲートがどうやってノイズを止めるのかをやさしく解説。ゲインを上げるとノイズが増える理由と、スレッショルド・ヒステリシス・ホールド・リリース・キーフィルターの仕組みを実際のギターDIで測った数値とともに説明します。", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/noise-gate-principle/", "about": ["ノイズゲート 仕組み", "ノイズゲート", "ギター ノイズ", "ヒステリシス", "アンプシミュレーター"]}
+</script>
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../styles.css?v=3.9.1-7">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../../ja/" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../notes/">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../../ja/#download">ダウンロード</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../../ja/">DjentForge</a> / 音作りガイド</p>
+  <h1>ノイズゲートの仕組み</h1>
+  <p class="meta">2026年12月22日 · <a href="../../../notes/how-a-noise-gate-works/" hreflang="en">English</a> · <a href="../../../ko/notes/noise-gate-principle/" hreflang="ko">한국어</a></p>
+
+  <div class="tldr">
+    <p><b>要点</b></p>
+    <ul>
+      <li>ノイズゲートは<b>音が小さくなると閉まる自動ドア</b>です。弾いている間は開いていて、手を止めて音がスレッショルドより下がると閉まり、その間のノイズを止めます。</li>
+      <li>ゲインを上げるとノイズが増える理由：アンプは大きな音より小さな音をずっと大きく持ち上げます。実際のギターDIでは演奏と無音の差が66&nbsp;dBでしたが、ハイゲインのプリセットを通すと34〜50&nbsp;dBに縮みました。</li>
+      <li>だからゲートは、差が大きい<b>アンプの前のクリーンなDIを聞いて</b>判断するのが有利です。DjentForgeはDIで判断し、同じ開閉をアンプの前と後ろにかけます。</li>
+      <li>開くところと閉じるところをずらす<b>ヒステリシス</b>がないと、減衰する音でゲートがパタパタ開閉します。同じコードでヒステリシスだけ外すと、1音で23回開閉しました。</li>
+    </ul>
+  </div>
+
+  <h2>1. ゲインを上げるとノイズが増えるのはなぜ</h2>
+  <p>ギターのケーブルには、弾いていないときも小さなノイズが流れています。ピックアップが周りの電気を拾うハム、オーディオインターフェイスのかすかなヒスなどです。クリーンではほとんど聞こえないのに、ゲインを上げると急に「サー」と大きくなります。</p>
+  <p>理由は歪みの仕組みにあります。ハイゲインアンプは信号を大きく持ち上げてから、上を潰して歪ませます。大きな音はもう天井に届いているのでそれ以上大きくなれませんが、小さな音は天井に届かないので持ち上げた分だけ大きくなります。結果として<b>大きな音と小さな音の差が縮み</b>、ノイズが演奏の音に近づきます。</p>
+  <p>実際のハムバッカーのギターDI（32秒）をDjentForgeに通して測った値です。「止めている間」は録音の最初の2秒、手を離していた部分です。</p>
+  <div class="tbl"><table>
+    <tr><th>信号</th><th>弾いているとき</th><th>止めている間（ノイズ）</th><th>差</th></tr>
+    <tr><td>ギターのDI（アンプの前）</td><td>−26&nbsp;dB</td><td>−92&nbsp;dB</td><td>66&nbsp;dB</td></tr>
+    <tr><td>Modern Djent Rhythmを通した後</td><td>−15.5&nbsp;dB</td><td>−66&nbsp;dB</td><td>50&nbsp;dB</td></tr>
+    <tr><td>Thall 8-Stringを通した後</td><td>−15&nbsp;dB</td><td>−49&nbsp;dB</td><td>34&nbsp;dB</td></tr>
+    <tr><td>同じプリセット＋ゲートオン</td><td>−15&nbsp;dB</td><td>測れないほど小さい</td><td>—</td></tr>
+    </table></div>
+  <p>アンプを通ると演奏の音は約10&nbsp;dB大きくなりましたが、ノイズは26〜43&nbsp;dBも大きくなりました。8弦用のThall 8-Stringのようにゲインが多いプリセットほど差は小さくなります。このDIは静かな場所で録ったのでノイズはかなり小さいほうで、弦に手を置いていたりシングルコイルだったりすると、ノイズはもっと大きくなります。</p>
+
+  <h2>2. ゲートは「静かになると閉まるドア」</h2>
+  <p>ノイズゲートはずっと音の大きさを聞いていて、次のように動きます。</p>
+  <ol>
+    <li><b>聞く</b>：入ってくる音の大きさ（エンベロープ）を測り続けます。DjentForgeでは上がるときは0.05&nbsp;msで追いつき、下がるときは約8&nbsp;msかけて追います。ピッキングはすぐにつかまえ、波形が0を通るたびに閉じないようにするためです。</li>
+    <li><b>開く</b>：大きさが<b>スレッショルド</b>を超えると開きます。開く速さが<b>アタック</b>です。</li>
+    <li><b>待つ</b>：音が小さくなっても<b>ホールド</b>の時間だけは開けておきます。</li>
+    <li><b>閉じる</b>：そのあと<b>リリース</b>の時間をかけて音を下げます。どこまで下げるかが<b>レンジ</b>です。−90&nbsp;dBならほぼ無音です。</li>
+  </ol>
+  <p>大事なことがひとつあります。ゲートは<b>弾いている間に混ざっているノイズは消せません。</b>ドアが開いていれば、ギターとノイズは一緒に通ります。ゲートの役目は「止めている間」を静かにすることだけです。弾いている間のハムが気になるなら、まずケーブル、アース、ピックアップを確認してください。</p>
+
+  <h2>3. ヒステリシス：開くところと閉じるところが違う理由</h2>
+  <p>音がゆっくり減衰してスレッショルドのあたりを通ると、音の大きさがその上下を少しずつ揺れます。しきい値がひとつだけだと、そのたびにゲートが開いたり閉じたりして「ジジジ」と途切れる音になります。これをチャタリングといいます。</p>
+  <p>そこで多くのゲートは、閉じるところを開くところより少し低くしています。DjentForgeはスレッショルドで開き、<b>そこから4&nbsp;dB下がって</b>はじめて閉じます。ノイズの混ざった減衰する110&nbsp;Hzの音をスレッショルド−58&nbsp;dBで試すと、この4&nbsp;dBを0にした版は23回開閉し、元のコードは1回閉じただけでした。</p>
+  <p>ホールドも同じ役目を手伝います。閉じる前に少し待つので、一瞬の揺れでは閉じません。減衰する音でまだパタパタ聞こえるなら、ホールドを上げてください。</p>
+
+  <h2>4. アタックとリリース：ドアが動く速さ</h2>
+  <p><b>アタック</b>は短いほうが良いです。初期値0.3&nbsp;msで無音からピッキングすると、計算どおりなら最初の0.1&nbsp;msは6.2&nbsp;dB小さく出ます。DjentForgeのModern 3.0エンジンは、音がしきい値よりずっと大きいときはドアを速く開けるので、同じ瞬間でも0.7&nbsp;dBしか下がりません。ピッキングの最初の「カッ」が残るのはこのためです。</p>
+  <p><b>リリース</b>の数字は「完全に閉じるまでの時間」ではありません。ピーク−20&nbsp;dBFSの音をピタッと止めたとき、実際に音が下がるまでの時間を測りました（ホールド12&nbsp;msを含む）。</p>
+  <div class="tbl"><table>
+    <tr><th>Release</th><th>−20&nbsp;dBまで</th><th>−40&nbsp;dBまで</th><th>−60&nbsp;dBまで</th></tr>
+    <tr><td>20&nbsp;ms</td><td>97&nbsp;ms</td><td>143&nbsp;ms</td><td>190&nbsp;ms</td></tr>
+    <tr><td>30&nbsp;ms（Thall 8-String）</td><td>120&nbsp;ms</td><td>189&nbsp;ms</td><td>259&nbsp;ms</td></tr>
+    <tr><td>45&nbsp;ms（初期値）</td><td>155&nbsp;ms</td><td>259&nbsp;ms</td><td>364&nbsp;ms</td></tr>
+    <tr><td>120&nbsp;ms（Glass Lead）</td><td>328&nbsp;ms</td><td>604&nbsp;ms</td><td>884&nbsp;ms</td></tr>
+    </table></div>
+  <p>初期値の45&nbsp;msでも、完全に静かになるまで0.3秒以上かかります。最初の20&nbsp;dBが速く下がるので耳には「スパッ」と止まったように聞こえ、残りの余韻は自然に消えます。ジェントのように止めるリフは短く、音を伸ばすリードは長くする理由がこれです。</p>
+
+  <h2>5. キーフィルター：ゲートの耳にかけるフィルター</h2>
+  <p>ゲートが「聞く」音と、私たちが「聞く」音は違っていてかまいません。キーフィルター（Key HPF）はゲートが判断するときだけに使うハイパスフィルターで、実際の音には触れません。</p>
+  <p>たとえば机の振動や電源のハムのような50&nbsp;Hzの低い響きが−50&nbsp;dBFSで入ってきたとします。スレッショルド−58&nbsp;dBより大きいので、フィルターがなければゲートは開きっぱなしです。実際にキーフィルターを20&nbsp;Hzにするとゲートは全開になり、初期値の90&nbsp;Hzと150&nbsp;Hzでは閉じたままでした。</p>
+  <p>逆に上げすぎると、8弦・9弦の低い音をゲートがうまく聞けず、長く伸ばす低い刻みの途中で閉じることがあります。だからThall 8-Stringプリセットは70&nbsp;Hzまで下げてあります。</p>
+
+  <h2>6. アンプの前に置くか、後ろに置くか</h2>
+  <p>1章の表を見ると答えが出ます。アンプの前のDIでは演奏とノイズが66&nbsp;dB離れているので、しきい値をどこに置くか余裕があります。アンプの後ろでは34〜50&nbsp;dBしかないので、減衰する音の余韻とノイズを見分けるのがずっと難しくなります。</p>
+  <p>ただし前だけにゲートを置くと、アンプやキャビネットが自分で出すノイズは残ります。そこでDjentForgeは<b>判断は前のDIで行い、同じ開閉をアンプの前と後ろの両方にかけます</b>（Post Ampオン、初期値）。後ろのゲートはアンプの処理時間の分だけ遅らせてかけるので、ピッキングとずれません。ハードウェアでいえば、ゲートのキー入力にDIを挿しておくやり方です。</p>
+
+  <h2>7. ゲートが音を悪くするとき</h2>
+  <ul>
+    <li><b>スレッショルドが高すぎる</b>：音の終わりが切れ、弱く弾いたゴーストノートが消えます。演奏が硬く不自然に聞こえたら数dB下げてください。</li>
+    <li><b>リリースが短すぎる</b>：減衰する音が「ブツッ」と切れて、録音を切り貼りしたように聞こえます。リードやコードは100&nbsp;ms以上が無難です。</li>
+    <li><b>レンジが深すぎる</b>：演奏の間が完全に死んで不自然なら、−30&nbsp;dBくらいに浅くしてください。ノイズが少し残るかわりに自然になります。</li>
+    <li><b>コンプをゲートの前に</b>：コンプは小さな音を持ち上げるので、ノイズと演奏の差を縮めます。DjentForgeではゲートがいちばん前、<a href="../compressor-settings/">コンプ</a>はキャビネットの後ろにあります。</li>
+  </ul>
+  <p>実際につまみを合わせる順番とプリセットごとの値は<a href="../djent-noise-gate/">ジェントのノイズゲート設定</a>にまとめました。ゲートの次のアンプとキャビネットは<a href="../djent-tone-guide/">ジェントの音作りガイド</a>を見てください。</p>
+
+  <h2>ほかのガイド</h2>
+  <ul>
+    <li><a href="../../../ja/notes/mac-djent-tone/">Macでジェントの音作り：Logic Pro・GarageBandの設定</a></li>
+    <li><a href="../../../ja/notes/8-9-string-tone/">8弦・9弦ギターの音作り：低音がつぶれない設定</a></li>
+    <li><a href="../../../ja/notes/djent-noise-gate/">ジェントのノイズゲート設定</a></li>
+    <li><a href="../../../ja/notes/overdrive-settings/">オーバードライブの設定：用途別のDrive・Tone・Level</a></li>
+    <li><a href="../../../ja/notes/compressor-settings/">ギターのコンプレッサーの仕組みと設定</a></li>
+  </ul>
+
+  <div class="cta">
+    <p>DjentForgeはジェント／モダンメタル用のギターアンプシミュレーター プラグインです。2026年12月27日まで無料ベータで、Mac（AU · VST3 · スタンドアロン、Apple Silicon · Intel）とWindows 10/11（VST3 · スタンドアロン）で使えます。期間中にフィードバックを送ってくれた方には永久ライセンスを差し上げます。</p>
+    <a class="btn btn-w" href="../../../ja/#download">無料ベータをダウンロード</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener" data-goatcounter-click="form-guide-gatehow-ja">ベータ申し込み・フィードバック</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../../ja/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>ジェント／モダンメタル用ギターアンプシミュレーター</p>
+    <p class="small"><a href="../../../">English</a> · <a href="../../../ko/">한국어</a> · <a href="../../../ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS, Logic Pro and GarageBand are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

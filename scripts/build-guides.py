@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the short search-entry guide pages (5 topics x EN/KO/JA).
+"""Writes the short search-entry guide pages (6 topics x EN/KO/JA).
 
 Run after editing the text below:  python3 scripts/build-guides.py
 
@@ -26,11 +26,13 @@ PATHS = {
     'gate': {'en': 'notes/djent-noise-gate-settings/',  'ko': 'ko/notes/djent-noise-gate/', 'ja': 'ja/notes/djent-noise-gate/'},
     'od':   {'en': 'notes/overdrive-settings/',         'ko': 'ko/notes/overdrive-settings/', 'ja': 'ja/notes/overdrive-settings/'},
     'comp': {'en': 'notes/guitar-compressor-settings/', 'ko': 'ko/notes/compressor-settings/', 'ja': 'ja/notes/compressor-settings/'},
+    'gatehow': {'en': 'notes/how-a-noise-gate-works/', 'ko': 'ko/notes/noise-gate-principle/', 'ja': 'ja/notes/noise-gate-principle/'},
 }
 
 # topics published on a later day than DATE
 TOPIC_DATE = {'od': ('2026-12-22', {'en': 'December 22, 2026', 'ko': '2026년 12월 22일', 'ja': '2026年12月22日'}),
-              'comp': ('2026-12-22', {'en': 'December 22, 2026', 'ko': '2026년 12월 22일', 'ja': '2026年12月22日'})}
+              'comp': ('2026-12-22', {'en': 'December 22, 2026', 'ko': '2026년 12월 22일', 'ja': '2026年12月22日'}),
+              'gatehow': ('2026-12-22', {'en': 'December 22, 2026', 'ko': '2026년 12월 22일', 'ja': '2026年12月22日'})}
 
 UI = {
     'en': {'home': '', 'nav': [('#features', 'Features'), ('#sound', 'Sound')], 'notes': ('notes/', 'Guides & notes'),
@@ -948,7 +950,220 @@ P[('comp', 'ja')] = dict(
 ''')
 
 
-TOPIC_ORDER = ['mac', 'ers', 'gate', 'od', 'comp']
+# ---------------------------------------------------------------- how a noise gate works (2026-12-22)
+# Numbers were measured by running the plugin's own Source/DSP/NoiseGate.h and the full Processor on a
+# real humbucker DI (di_site.wav, guitar on channel 1; first 2 s = hands-off silence, -92 dB RMS).
+# Hysteresis comparison: the same detector code with the 4 dB hysteresis set to 0 (scratchpad gate.cpp).
+
+GH_GAP = {
+    'ko': (('신호', '연주할 때', '쉬는 순간 (잡음)', '둘의 차이'), [
+        ('기타 DI (앰프 전)', '−26&nbsp;dB', '−92&nbsp;dB', '66&nbsp;dB'),
+        ('Modern Djent Rhythm 통과 후', '−15.5&nbsp;dB', '−66&nbsp;dB', '50&nbsp;dB'),
+        ('Thall 8-String 통과 후', '−15&nbsp;dB', '−49&nbsp;dB', '34&nbsp;dB'),
+        ('같은 프리셋 + 게이트 켬', '−15&nbsp;dB', '측정 불가 수준', '—')]),
+    'en': (('Signal', 'While playing', 'In the silence (noise)', 'Gap'), [
+        ('Guitar DI (before the amp)', '−26&nbsp;dB', '−92&nbsp;dB', '66&nbsp;dB'),
+        ('After Modern Djent Rhythm', '−15.5&nbsp;dB', '−66&nbsp;dB', '50&nbsp;dB'),
+        ('After Thall 8-String', '−15&nbsp;dB', '−49&nbsp;dB', '34&nbsp;dB'),
+        ('Same presets, gate on', '−15&nbsp;dB', 'below measurement', '—')]),
+    'ja': (('信号', '弾いているとき', '止めている間（ノイズ）', '差'), [
+        ('ギターのDI（アンプの前）', '−26&nbsp;dB', '−92&nbsp;dB', '66&nbsp;dB'),
+        ('Modern Djent Rhythmを通した後', '−15.5&nbsp;dB', '−66&nbsp;dB', '50&nbsp;dB'),
+        ('Thall 8-Stringを通した後', '−15&nbsp;dB', '−49&nbsp;dB', '34&nbsp;dB'),
+        ('同じプリセット＋ゲートオン', '−15&nbsp;dB', '測れないほど小さい', '—')]),
+}
+
+GH_REL = {
+    'ko': (('Release', '−20&nbsp;dB까지', '−40&nbsp;dB까지', '−60&nbsp;dB까지'), [
+        ('20&nbsp;ms', '97&nbsp;ms', '143&nbsp;ms', '190&nbsp;ms'),
+        ('30&nbsp;ms (Thall 8-String)', '120&nbsp;ms', '189&nbsp;ms', '259&nbsp;ms'),
+        ('45&nbsp;ms (기본값)', '155&nbsp;ms', '259&nbsp;ms', '364&nbsp;ms'),
+        ('120&nbsp;ms (Glass Lead)', '328&nbsp;ms', '604&nbsp;ms', '884&nbsp;ms')]),
+    'en': (('Release', 'down 20&nbsp;dB', 'down 40&nbsp;dB', 'down 60&nbsp;dB'), [
+        ('20&nbsp;ms', '97&nbsp;ms', '143&nbsp;ms', '190&nbsp;ms'),
+        ('30&nbsp;ms (Thall 8-String)', '120&nbsp;ms', '189&nbsp;ms', '259&nbsp;ms'),
+        ('45&nbsp;ms (default)', '155&nbsp;ms', '259&nbsp;ms', '364&nbsp;ms'),
+        ('120&nbsp;ms (Glass Lead)', '328&nbsp;ms', '604&nbsp;ms', '884&nbsp;ms')]),
+    'ja': (('Release', '−20&nbsp;dBまで', '−40&nbsp;dBまで', '−60&nbsp;dBまで'), [
+        ('20&nbsp;ms', '97&nbsp;ms', '143&nbsp;ms', '190&nbsp;ms'),
+        ('30&nbsp;ms（Thall 8-String）', '120&nbsp;ms', '189&nbsp;ms', '259&nbsp;ms'),
+        ('45&nbsp;ms（初期値）', '155&nbsp;ms', '259&nbsp;ms', '364&nbsp;ms'),
+        ('120&nbsp;ms（Glass Lead）', '328&nbsp;ms', '604&nbsp;ms', '884&nbsp;ms')]),
+}
+
+P[('gatehow', 'ko')] = dict(
+    title='노이즈 게이트 원리: 기타 잡음이 커지는 이유와 게이트가 열리고 닫히는 방식 | DjentForge',
+    desc='노이즈 게이트가 어떻게 잡음을 끊는지 쉽게 풀었습니다. 게인을 올리면 잡음이 커지는 이유, 스레시홀드·히스테리시스·홀드·릴리즈·키 필터의 원리를 실제 기타 DI로 잰 수치와 함께 설명합니다.',
+    h1='노이즈 게이트의 원리',
+    about=['노이즈 게이트 원리', '노이즈 게이트', '기타 잡음', '히스테리시스', '기타 앰프 플러그인'],
+    tldr=['노이즈 게이트는 <b>소리가 작아지면 닫히는 자동 문</b>입니다. 연주할 때는 열려 있고, 손을 멈춰 소리가 Threshold 아래로 내려가면 닫혀서 그 사이의 잡음을 끊습니다.',
+          '게인을 올리면 잡음이 커지는 이유: 앰프는 큰 소리보다 작은 소리를 훨씬 많이 키웁니다. 실제 기타 DI에서 연주와 무음의 차이는 66&nbsp;dB였는데, 하이게인 프리셋을 지나면 34~50&nbsp;dB로 줄었습니다.',
+          '그래서 게이트는 차이가 큰 <b>앰프 앞의 깨끗한 DI를 듣고</b> 판단하는 게 유리합니다. DjentForge는 DI로 판단하고 앰프 앞과 뒤에 같은 열림·닫힘을 겁니다.',
+          '열리는 문턱과 닫히는 문턱을 다르게 두는 <b>히스테리시스</b>가 없으면, 줄어드는 음에서 게이트가 떨듯이 열렸다 닫힙니다. 같은 코드에서 히스테리시스만 빼 보니 한 음에서 23번 여닫혔습니다.'],
+    body='''
+  <h2>1. 잡음은 왜 게인을 올리면 커질까</h2>
+  <p>기타 케이블에는 연주하지 않을 때도 작은 잡음이 흐릅니다. 픽업이 주변 전기를 주워 오는 험, 오디오 인터페이스의 아주 작은 히스 같은 것들입니다. 클린 톤에서는 거의 안 들리는데, 게인을 올리면 갑자기 "쉬이—" 하고 커집니다.</p>
+  <p>이유는 디스토션이 하는 일에 있습니다. 하이게인 앰프는 신호를 크게 키운 뒤 위를 눌러 찌그러뜨립니다. 큰 소리는 이미 천장에 닿아서 더 커질 수 없지만, 작은 소리는 천장에 닿지 않으니 키운 만큼 그대로 커집니다. 결국 <b>큰 소리와 작은 소리의 차이가 줄어들고</b>, 잡음은 연주 소리에 가깝게 올라옵니다.</p>
+  <p>실제 험버커 기타 DI(32초)를 DjentForge에 넣고 잰 값입니다. "쉬는 순간"은 녹음 시작 2초 동안 손을 떼고 있던 부분입니다.</p>
+  @@GHGAP@@
+  <p>앰프를 지나면서 연주 소리는 10&nbsp;dB쯤 커졌지만, 잡음은 26~43&nbsp;dB나 커졌습니다. 8현용 Thall 8-String처럼 게인이 많은 프리셋일수록 차이가 더 줄어듭니다. 이 DI는 조용한 환경에서 녹음해서 잡음이 아주 작은 편이고, 줄에 손을 얹고 있거나 싱글 픽업이면 잡음은 더 커집니다.</p>
+
+  <h2>2. 게이트는 "소리가 작아지면 닫히는 문"</h2>
+  <p>노이즈 게이트는 계속 소리 크기를 듣다가 아래처럼 움직입니다.</p>
+  <ol>
+    <li><b>듣기</b>: 들어오는 소리의 크기(엔벨로프)를 계속 잽니다. DjentForge는 이 값이 올라갈 때는 0.05&nbsp;ms 만에 따라가고, 내려갈 때는 8&nbsp;ms 정도에 걸쳐 따라갑니다. 피킹은 바로 잡고, 파형이 0을 지나는 순간마다 닫히지는 않게 하려는 것입니다.</li>
+    <li><b>열기</b>: 크기가 <b>Threshold</b>를 넘으면 문을 엽니다. 얼마나 빨리 여는지가 <b>Attack</b>입니다.</li>
+    <li><b>버티기</b>: 소리가 작아져도 <b>Hold</b> 시간만큼은 열어 둡니다.</li>
+    <li><b>닫기</b>: 그다음 <b>Release</b>에 걸쳐 소리를 줄입니다. 얼마나 줄일지는 <b>Range</b>입니다. −90&nbsp;dB면 사실상 무음입니다.</li>
+  </ol>
+  <p>중요한 점이 하나 있습니다. 게이트는 <b>연주하는 동안 섞인 잡음은 지우지 못합니다.</b> 문이 열려 있으면 기타와 잡음이 같이 지나갑니다. 게이트가 하는 일은 "쉬는 순간"을 조용하게 만드는 것뿐입니다. 연주 중에도 험이 거슬리면 케이블, 접지, 픽업 쪽을 먼저 확인하세요.</p>
+
+  <h2>3. 히스테리시스: 여는 문턱과 닫는 문턱이 다른 이유</h2>
+  <p>음이 천천히 줄어들다가 Threshold 근처를 지나가면, 소리 크기가 문턱 위아래로 조금씩 흔들립니다. 문턱이 하나뿐이면 게이트가 그때마다 열렸다 닫혔다 하면서 "드르륵" 끊기는 소리가 납니다. 이것을 채터링이라고 합니다.</p>
+  <p>그래서 대부분의 게이트는 여는 문턱보다 닫는 문턱을 조금 낮게 둡니다. DjentForge는 Threshold에서 열리고 <b>그보다 4&nbsp;dB 낮아져야</b> 닫힙니다. 잡음이 섞인 채 줄어드는 110&nbsp;Hz 음을 Threshold −58&nbsp;dB로 테스트해 보니, 이 4&nbsp;dB를 0으로 바꾼 버전은 23번 여닫혔고 원래 코드는 1번 닫혔습니다.</p>
+  <p>Hold도 같은 역할을 거듭니다. 문을 닫기 전에 조금 기다려 주니, 짧게 흔들리는 순간에는 닫히지 않습니다. 줄어드는 음에서 여전히 떨림이 들리면 Hold를 올리세요.</p>
+
+  <h2>4. Attack과 Release: 문이 움직이는 속도</h2>
+  <p><b>Attack</b>은 짧을수록 좋습니다. 기본값 0.3&nbsp;ms로 조용한 상태에서 피킹하면, 그냥 계산대로라면 첫 0.1&nbsp;ms에 6.2&nbsp;dB 작게 나옵니다. DjentForge의 Modern 3.0 엔진은 소리가 문턱보다 훨씬 크면 문을 더 빨리 열어서, 같은 순간에 0.7&nbsp;dB만 작게 나옵니다. 피킹의 첫 "탁"이 살아남는 이유입니다.</p>
+  <p><b>Release</b> 숫자는 "문이 다 닫히는 시간"이 아닙니다. 피크 −20&nbsp;dBFS짜리 음을 딱 멈췄을 때 실제로 소리가 줄어든 시간을 쟀습니다(Hold 12&nbsp;ms 포함).</p>
+  @@GHREL@@
+  <p>기본값 45&nbsp;ms라도 완전히 조용해지는 데는 0.3초 넘게 걸립니다. 처음 20&nbsp;dB가 빠르게 줄어서 귀에는 "툭" 끊기는 것처럼 들리고, 남은 꼬리는 자연스럽게 사라집니다. 젠트처럼 딱 끊는 리프는 짧게, 음을 울리는 리드는 길게 두는 이유가 이것입니다.</p>
+
+  <h2>5. 키 필터: 게이트의 귀에 거는 필터</h2>
+  <p>게이트가 "듣는" 소리와 우리가 "듣는" 소리는 달라도 됩니다. 키 필터(Key HPF)는 게이트가 판단할 때만 쓰는 하이패스 필터로, 실제 소리는 건드리지 않습니다.</p>
+  <p>예를 들어 책상 진동이나 전원 험 같은 50&nbsp;Hz 저음 울림이 −50&nbsp;dBFS로 들어온다고 해 봅시다. Threshold −58&nbsp;dB보다 크니 필터가 없으면 게이트가 계속 열려 있습니다. 실제로 키 필터를 20&nbsp;Hz로 두면 게이트가 다 열렸고, 기본값 90&nbsp;Hz와 150&nbsp;Hz에서는 닫힌 채로 있었습니다.</p>
+  <p>반대로 너무 높이면 8현·9현의 낮은 음을 게이트가 잘 못 들어서, 길게 누르는 처그 중간에 닫힐 수 있습니다. 그래서 Thall 8-String 프리셋은 70&nbsp;Hz로 낮춰 두었습니다.</p>
+
+  <h2>6. 앰프 앞에 둘까, 뒤에 둘까</h2>
+  <p>1장의 표를 다시 보면 답이 나옵니다. 앰프 앞의 DI에서는 연주와 잡음이 66&nbsp;dB 떨어져 있어서 문턱을 어디에 둘지 여유가 많습니다. 앰프 뒤에서는 34~50&nbsp;dB밖에 안 되니, 줄어드는 음의 꼬리와 잡음을 구분하기가 훨씬 어렵습니다.</p>
+  <p>문제는 게이트를 앞에만 두면 앰프와 캐비닛이 자체로 내는 잡음은 남는다는 점입니다. 그래서 DjentForge는 <b>판단은 앞의 DI로 하고, 같은 열림·닫힘을 앰프 앞과 뒤에 모두 겁니다</b>(Post Amp 켬, 기본값). 앰프 뒤의 게이트는 앰프 처리 시간만큼 늦춰서 걸기 때문에 피킹과 어긋나지 않습니다. 하드웨어로 치면 게이트의 키 입력에 DI를 꽂아 두는 방식입니다.</p>
+
+  <h2>7. 게이트가 소리를 망치는 경우</h2>
+  <ul>
+    <li><b>Threshold가 너무 높음</b>: 음의 끝이 잘리고, 약하게 친 고스트 노트가 사라집니다. 연주가 딱딱하고 부자연스럽게 들리면 몇 dB 내리세요.</li>
+    <li><b>Release가 너무 짧음</b>: 줄어드는 음이 "뚝" 끊겨서 녹음을 잘라 붙인 것처럼 들립니다. 리드와 코드는 100&nbsp;ms 이상이 무난합니다.</li>
+    <li><b>Range가 너무 깊음</b>: 연주 사이가 완전히 죽어서 어색하면 −30&nbsp;dB 정도로 얕게 두세요. 잡음이 조금 남는 대신 자연스럽습니다.</li>
+    <li><b>컴프레서를 게이트 앞에</b>: 컴프레서는 작은 소리를 올리기 때문에 잡음과 연주의 차이를 줄입니다. DjentForge는 게이트가 맨 앞, <a href="../compressor-settings/">컴프레서</a>는 캐비닛 뒤에 있습니다.</li>
+  </ul>
+  <p>실제로 노브를 맞추는 순서와 프리셋별 값은 <a href="../djent-noise-gate/">젠트 노이즈 게이트 세팅</a>에 정리했습니다. 게이트 다음 단계인 앰프와 캐비닛은 <a href="../djent-tone-guide/">젠트 톤 가이드</a>를 보세요.</p>
+''')
+
+P[('gatehow', 'en')] = dict(
+    title='How a Noise Gate Works: Threshold, Hysteresis, Release | DjentForge',
+    desc='How a guitar noise gate cuts the hiss, in plain words: why gain makes noise louder, and what threshold, hysteresis, hold, release and the key filter do, with numbers measured on a real DI.',
+    h1='How a noise gate works',
+    about=['how a noise gate works', 'noise gate', 'guitar noise', 'hysteresis', 'amp sim plugin'],
+    tldr=['A noise gate is <b>a door that shuts when the sound gets quiet</b>. It stays open while you play, and when the level falls under the threshold it closes and cuts the noise in the gaps.',
+          'Why gain makes noise louder: an amp turns quiet sounds up far more than loud ones. On a real guitar DI, playing and silence were 66&nbsp;dB apart. After a high-gain preset, only 34 to 50&nbsp;dB.',
+          'So a gate decides best by <b>listening to the clean DI before the amp</b>, where the gap is widest. DjentForge listens to the DI and applies the same opening and closing before and after the amp.',
+          'Without <b>hysteresis</b> (a close point lower than the open point), a gate flutters on a decaying note. With the hysteresis taken out of the same code, it switched 23 times on one note.'],
+    body='''
+  <h2>1. Why noise gets louder with gain</h2>
+  <p>A guitar cable carries a little noise even when you aren't playing: hum the pickups pick up from nearby electrics, a faint hiss from the audio interface. On a clean tone you barely hear it. Turn the gain up and it suddenly becomes a loud hiss.</p>
+  <p>The reason is what distortion does. A high-gain amp turns the signal way up and then squashes the top. Loud sounds already hit the ceiling and can't get louder. Quiet sounds don't reach it, so they come up by the full amount. <b>The gap between loud and quiet shrinks</b>, and the noise climbs toward the level of your playing.</p>
+  <p>These were measured with a real humbucker DI (32&nbsp;s) through DjentForge. "Silence" is the first two seconds of the take, hands off the strings.</p>
+  @@GHGAP@@
+  <p>Through the amp, the playing came up about 10&nbsp;dB, but the noise came up 26 to 43&nbsp;dB. The more gain, as in the 8-string Thall 8-String preset, the smaller the gap. This DI was recorded somewhere quiet, so its noise is low. With a hand resting on the strings or a single-coil pickup, the noise is higher.</p>
+
+  <h2>2. A gate is a door that shuts when it gets quiet</h2>
+  <p>A noise gate keeps listening to the level and does this:</p>
+  <ol>
+    <li><b>Listen</b>: it tracks the level (the envelope). In DjentForge the envelope follows a rise in 0.05&nbsp;ms and a fall over about 8&nbsp;ms, so it catches the pick at once but doesn't shut every time the waveform crosses zero.</li>
+    <li><b>Open</b>: when the level goes over the <b>threshold</b>, it opens. How fast is the <b>attack</b>.</li>
+    <li><b>Wait</b>: when the level drops, it stays open for the <b>hold</b> time.</li>
+    <li><b>Close</b>: then it turns the sound down over the <b>release</b> time. How far down is the <b>range</b>. −90&nbsp;dB is effectively silence.</li>
+  </ol>
+  <p>One thing a gate can't do: <b>it can't remove noise that's mixed in while you play.</b> When the door is open, guitar and noise both go through. A gate only makes the gaps quiet. If hum bothers you during playing, check cables, grounding and pickups first.</p>
+
+  <h2>3. Hysteresis: why the open and close points differ</h2>
+  <p>When a note slowly fades through the threshold, its level wobbles a little above and below it. With a single threshold, the gate opens and closes on every wobble and you hear a rattling, chopped sound. That's called chatter.</p>
+  <p>So most gates close at a slightly lower level than they open. DjentForge opens at the threshold and only closes <b>4&nbsp;dB below it</b>. We tested a fading 110&nbsp;Hz note with noise at a −58&nbsp;dB threshold: a version with those 4&nbsp;dB set to 0 switched 23 times, the real code closed once.</p>
+  <p>Hold helps the same way. It waits a moment before closing, so brief dips don't shut the door. If you still hear flutter on fading notes, raise the hold.</p>
+
+  <h2>4. Attack and release: how fast the door moves</h2>
+  <p><b>Attack</b> works best short. With the default 0.3&nbsp;ms and a pick from silence, the plain math gives the first 0.1&nbsp;ms 6.2&nbsp;dB too quiet. DjentForge's Modern 3.0 engine opens faster when the sound is well above the threshold, so the same moment is only 0.7&nbsp;dB down. That's why the first click of the pick survives.</p>
+  <p>The <b>release</b> number isn't "time until fully shut". We measured how long the sound actually took to drop after a note peaking at −20&nbsp;dBFS stopped dead (hold 12&nbsp;ms included).</p>
+  @@GHREL@@
+  <p>Even at the default 45&nbsp;ms, full silence takes over 0.3&nbsp;s. The first 20&nbsp;dB drops fast, so it sounds like a clean stop, and the rest of the tail fades naturally. That's why stop-start riffs use short releases and ringing leads use long ones.</p>
+
+  <h2>5. Key filter: a filter on the gate's ears</h2>
+  <p>What the gate hears doesn't have to be what you hear. The key filter (Key HPF) is a high-pass used only for the gate's decision. It doesn't touch the sound.</p>
+  <p>Say a 50&nbsp;Hz rumble, from desk vibration or mains hum, comes in at −50&nbsp;dBFS. That's above a −58&nbsp;dB threshold, so without a filter the gate stays open. With the key filter at 20&nbsp;Hz the gate did open fully. At the default 90&nbsp;Hz, and at 150&nbsp;Hz, it stayed shut.</p>
+  <p>Set it too high and the gate can't hear the low notes of an 8- or 9-string well, and may close in the middle of a long low chug. That's why the Thall 8-String preset lowers it to 70&nbsp;Hz.</p>
+
+  <h2>6. Before the amp or after it?</h2>
+  <p>The table in section 1 answers it. On the DI before the amp, playing and noise are 66&nbsp;dB apart, so there's plenty of room for the threshold. After the amp it's 34 to 50&nbsp;dB, and a fading note tail is much harder to tell from noise.</p>
+  <p>But a gate only before the amp leaves the noise the amp and cabinet make on their own. So DjentForge <b>decides from the DI and applies the same opening and closing both before and after the amp</b> (Post Amp on, the default). The post-amp gate is delayed by the amp's processing time, so it stays in step with the pick. In hardware terms, it's a gate with the DI plugged into its key input.</p>
+
+  <h2>7. When a gate hurts the sound</h2>
+  <ul>
+    <li><b>Threshold too high</b>: note ends get cut and soft ghost notes disappear. If the playing sounds stiff, lower it a few dB.</li>
+    <li><b>Release too short</b>: fading notes stop dead, like a badly edited take. 100&nbsp;ms or more is safe for leads and chords.</li>
+    <li><b>Range too deep</b>: if the gaps sound unnaturally dead, try about −30&nbsp;dB. A little noise stays, but it sounds natural.</li>
+    <li><b>Compressor before the gate</b>: a compressor lifts quiet sounds, which shrinks the gap between noise and playing. In DjentForge the gate is first, and the <a href="../guitar-compressor-settings/">compressor</a> comes after the cabinet.</li>
+  </ul>
+  <p>The order for setting the knobs and the values of each preset are in <a href="../djent-noise-gate-settings/">djent noise gate settings</a>. For the rest of the chain, see the <a href="../tight-djent-rhythm-tone/">tight djent rhythm tone checklist</a>.</p>
+''')
+
+P[('gatehow', 'ja')] = dict(
+    title='ノイズゲートの仕組み：ギターのノイズが増える理由とゲートの開閉をやさしく解説 | DjentForge',
+    desc='ノイズゲートがどうやってノイズを止めるのかをやさしく解説。ゲインを上げるとノイズが増える理由と、スレッショルド・ヒステリシス・ホールド・リリース・キーフィルターの仕組みを実際のギターDIで測った数値とともに説明します。',
+    h1='ノイズゲートの仕組み',
+    about=['ノイズゲート 仕組み', 'ノイズゲート', 'ギター ノイズ', 'ヒステリシス', 'アンプシミュレーター'],
+    tldr=['ノイズゲートは<b>音が小さくなると閉まる自動ドア</b>です。弾いている間は開いていて、手を止めて音がスレッショルドより下がると閉まり、その間のノイズを止めます。',
+          'ゲインを上げるとノイズが増える理由：アンプは大きな音より小さな音をずっと大きく持ち上げます。実際のギターDIでは演奏と無音の差が66&nbsp;dBでしたが、ハイゲインのプリセットを通すと34〜50&nbsp;dBに縮みました。',
+          'だからゲートは、差が大きい<b>アンプの前のクリーンなDIを聞いて</b>判断するのが有利です。DjentForgeはDIで判断し、同じ開閉をアンプの前と後ろにかけます。',
+          '開くところと閉じるところをずらす<b>ヒステリシス</b>がないと、減衰する音でゲートがパタパタ開閉します。同じコードでヒステリシスだけ外すと、1音で23回開閉しました。'],
+    body='''
+  <h2>1. ゲインを上げるとノイズが増えるのはなぜ</h2>
+  <p>ギターのケーブルには、弾いていないときも小さなノイズが流れています。ピックアップが周りの電気を拾うハム、オーディオインターフェイスのかすかなヒスなどです。クリーンではほとんど聞こえないのに、ゲインを上げると急に「サー」と大きくなります。</p>
+  <p>理由は歪みの仕組みにあります。ハイゲインアンプは信号を大きく持ち上げてから、上を潰して歪ませます。大きな音はもう天井に届いているのでそれ以上大きくなれませんが、小さな音は天井に届かないので持ち上げた分だけ大きくなります。結果として<b>大きな音と小さな音の差が縮み</b>、ノイズが演奏の音に近づきます。</p>
+  <p>実際のハムバッカーのギターDI（32秒）をDjentForgeに通して測った値です。「止めている間」は録音の最初の2秒、手を離していた部分です。</p>
+  @@GHGAP@@
+  <p>アンプを通ると演奏の音は約10&nbsp;dB大きくなりましたが、ノイズは26〜43&nbsp;dBも大きくなりました。8弦用のThall 8-Stringのようにゲインが多いプリセットほど差は小さくなります。このDIは静かな場所で録ったのでノイズはかなり小さいほうで、弦に手を置いていたりシングルコイルだったりすると、ノイズはもっと大きくなります。</p>
+
+  <h2>2. ゲートは「静かになると閉まるドア」</h2>
+  <p>ノイズゲートはずっと音の大きさを聞いていて、次のように動きます。</p>
+  <ol>
+    <li><b>聞く</b>：入ってくる音の大きさ（エンベロープ）を測り続けます。DjentForgeでは上がるときは0.05&nbsp;msで追いつき、下がるときは約8&nbsp;msかけて追います。ピッキングはすぐにつかまえ、波形が0を通るたびに閉じないようにするためです。</li>
+    <li><b>開く</b>：大きさが<b>スレッショルド</b>を超えると開きます。開く速さが<b>アタック</b>です。</li>
+    <li><b>待つ</b>：音が小さくなっても<b>ホールド</b>の時間だけは開けておきます。</li>
+    <li><b>閉じる</b>：そのあと<b>リリース</b>の時間をかけて音を下げます。どこまで下げるかが<b>レンジ</b>です。−90&nbsp;dBならほぼ無音です。</li>
+  </ol>
+  <p>大事なことがひとつあります。ゲートは<b>弾いている間に混ざっているノイズは消せません。</b>ドアが開いていれば、ギターとノイズは一緒に通ります。ゲートの役目は「止めている間」を静かにすることだけです。弾いている間のハムが気になるなら、まずケーブル、アース、ピックアップを確認してください。</p>
+
+  <h2>3. ヒステリシス：開くところと閉じるところが違う理由</h2>
+  <p>音がゆっくり減衰してスレッショルドのあたりを通ると、音の大きさがその上下を少しずつ揺れます。しきい値がひとつだけだと、そのたびにゲートが開いたり閉じたりして「ジジジ」と途切れる音になります。これをチャタリングといいます。</p>
+  <p>そこで多くのゲートは、閉じるところを開くところより少し低くしています。DjentForgeはスレッショルドで開き、<b>そこから4&nbsp;dB下がって</b>はじめて閉じます。ノイズの混ざった減衰する110&nbsp;Hzの音をスレッショルド−58&nbsp;dBで試すと、この4&nbsp;dBを0にした版は23回開閉し、元のコードは1回閉じただけでした。</p>
+  <p>ホールドも同じ役目を手伝います。閉じる前に少し待つので、一瞬の揺れでは閉じません。減衰する音でまだパタパタ聞こえるなら、ホールドを上げてください。</p>
+
+  <h2>4. アタックとリリース：ドアが動く速さ</h2>
+  <p><b>アタック</b>は短いほうが良いです。初期値0.3&nbsp;msで無音からピッキングすると、計算どおりなら最初の0.1&nbsp;msは6.2&nbsp;dB小さく出ます。DjentForgeのModern 3.0エンジンは、音がしきい値よりずっと大きいときはドアを速く開けるので、同じ瞬間でも0.7&nbsp;dBしか下がりません。ピッキングの最初の「カッ」が残るのはこのためです。</p>
+  <p><b>リリース</b>の数字は「完全に閉じるまでの時間」ではありません。ピーク−20&nbsp;dBFSの音をピタッと止めたとき、実際に音が下がるまでの時間を測りました（ホールド12&nbsp;msを含む）。</p>
+  @@GHREL@@
+  <p>初期値の45&nbsp;msでも、完全に静かになるまで0.3秒以上かかります。最初の20&nbsp;dBが速く下がるので耳には「スパッ」と止まったように聞こえ、残りの余韻は自然に消えます。ジェントのように止めるリフは短く、音を伸ばすリードは長くする理由がこれです。</p>
+
+  <h2>5. キーフィルター：ゲートの耳にかけるフィルター</h2>
+  <p>ゲートが「聞く」音と、私たちが「聞く」音は違っていてかまいません。キーフィルター（Key HPF）はゲートが判断するときだけに使うハイパスフィルターで、実際の音には触れません。</p>
+  <p>たとえば机の振動や電源のハムのような50&nbsp;Hzの低い響きが−50&nbsp;dBFSで入ってきたとします。スレッショルド−58&nbsp;dBより大きいので、フィルターがなければゲートは開きっぱなしです。実際にキーフィルターを20&nbsp;Hzにするとゲートは全開になり、初期値の90&nbsp;Hzと150&nbsp;Hzでは閉じたままでした。</p>
+  <p>逆に上げすぎると、8弦・9弦の低い音をゲートがうまく聞けず、長く伸ばす低い刻みの途中で閉じることがあります。だからThall 8-Stringプリセットは70&nbsp;Hzまで下げてあります。</p>
+
+  <h2>6. アンプの前に置くか、後ろに置くか</h2>
+  <p>1章の表を見ると答えが出ます。アンプの前のDIでは演奏とノイズが66&nbsp;dB離れているので、しきい値をどこに置くか余裕があります。アンプの後ろでは34〜50&nbsp;dBしかないので、減衰する音の余韻とノイズを見分けるのがずっと難しくなります。</p>
+  <p>ただし前だけにゲートを置くと、アンプやキャビネットが自分で出すノイズは残ります。そこでDjentForgeは<b>判断は前のDIで行い、同じ開閉をアンプの前と後ろの両方にかけます</b>（Post Ampオン、初期値）。後ろのゲートはアンプの処理時間の分だけ遅らせてかけるので、ピッキングとずれません。ハードウェアでいえば、ゲートのキー入力にDIを挿しておくやり方です。</p>
+
+  <h2>7. ゲートが音を悪くするとき</h2>
+  <ul>
+    <li><b>スレッショルドが高すぎる</b>：音の終わりが切れ、弱く弾いたゴーストノートが消えます。演奏が硬く不自然に聞こえたら数dB下げてください。</li>
+    <li><b>リリースが短すぎる</b>：減衰する音が「ブツッ」と切れて、録音を切り貼りしたように聞こえます。リードやコードは100&nbsp;ms以上が無難です。</li>
+    <li><b>レンジが深すぎる</b>：演奏の間が完全に死んで不自然なら、−30&nbsp;dBくらいに浅くしてください。ノイズが少し残るかわりに自然になります。</li>
+    <li><b>コンプをゲートの前に</b>：コンプは小さな音を持ち上げるので、ノイズと演奏の差を縮めます。DjentForgeではゲートがいちばん前、<a href="../compressor-settings/">コンプ</a>はキャビネットの後ろにあります。</li>
+  </ul>
+  <p>実際につまみを合わせる順番とプリセットごとの値は<a href="../djent-noise-gate/">ジェントのノイズゲート設定</a>にまとめました。ゲートの次のアンプとキャビネットは<a href="../djent-tone-guide/">ジェントの音作りガイド</a>を見てください。</p>
+''')
+
+
+TOPIC_ORDER = ['mac', 'ers', 'gate', 'gatehow', 'od', 'comp']
 
 
 def rel(frm, to):
@@ -969,7 +1184,7 @@ def page(topic, lang):
     g1, g2 = gate_tables(th['gate1'], th['gate2'])
     body = body.replace('@@GATE1@@', g1).replace('@@GATE2@@', g2)
     body = body.replace('@@ODKNOBS@@', tbl(*OD_KNOBS[lang])).replace('@@ODUSES@@', tbl(*OD_USES[lang]))
-    for k, tb in (('COMPKNOBS', COMP_KNOBS), ('COMPATTACK', COMP_ATTACK), ('COMPTHR', COMP_THR), ('COMPUSES', COMP_USES)):
+    for k, tb in (('COMPKNOBS', COMP_KNOBS), ('COMPATTACK', COMP_ATTACK), ('COMPTHR', COMP_THR), ('COMPUSES', COMP_USES), ('GHGAP', GH_GAP), ('GHREL', GH_REL)):
         body = body.replace('@@%s@@' % k, tbl(*tb[lang]))
     date, date_txt = (TOPIC_DATE[topic][0], TOPIC_DATE[topic][1][lang]) if topic in TOPIC_DATE else (DATE, ui['date'])
     alts = ''.join('<link rel="alternate" hreflang="%s" href="%s%s">\n' % (l, U, PATHS[topic][l]) for l in ('en', 'ko', 'ja'))

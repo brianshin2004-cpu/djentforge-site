@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Noise Gate Works: Threshold, Hysteresis, Release | DjentForge</title>
+<meta name="description" content="How a guitar noise gate cuts the hiss, in plain words: why gain makes noise louder, and what threshold, hysteresis, hold, release and the key filter do, with numbers measured on a real DI.">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How a noise gate works">
+<meta property="og:description" content="How a guitar noise gate cuts the hiss, in plain words: why gain makes noise louder, and what threshold, hysteresis, hold, release and the key filter do, with numbers measured on a real DI.">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/notes/how-a-noise-gate-works/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/how-a-noise-gate-works/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/how-a-noise-gate-works/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/noise-gate-principle/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/noise-gate-principle/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/how-a-noise-gate-works/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "en", "headline": "How a noise gate works", "description": "How a guitar noise gate cuts the hiss, in plain words: why gain makes noise louder, and what threshold, hysteresis, hold, release and the key filter do, with numbers measured on a real DI.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/notes/how-a-noise-gate-works/", "about": ["how a noise gate works", "noise gate", "guitar noise", "hysteresis", "amp sim plugin"]}
+</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css?v=3.9.1-7">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../#features">Features</a>
+      <a href="../../#sound">Sound</a>
+      <a href="../../notes/">Guides & notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../">DjentForge</a> / Guides</p>
+  <h1>How a noise gate works</h1>
+  <p class="meta">December 22, 2026 · <a href="../../ko/notes/noise-gate-principle/" hreflang="ko">한국어</a> · <a href="../../ja/notes/noise-gate-principle/" hreflang="ja">日本語</a></p>
+
+  <div class="tldr">
+    <p><b>Short version</b></p>
+    <ul>
+      <li>A noise gate is <b>a door that shuts when the sound gets quiet</b>. It stays open while you play, and when the level falls under the threshold it closes and cuts the noise in the gaps.</li>
+      <li>Why gain makes noise louder: an amp turns quiet sounds up far more than loud ones. On a real guitar DI, playing and silence were 66&nbsp;dB apart. After a high-gain preset, only 34 to 50&nbsp;dB.</li>
+      <li>So a gate decides best by <b>listening to the clean DI before the amp</b>, where the gap is widest. DjentForge listens to the DI and applies the same opening and closing before and after the amp.</li>
+      <li>Without <b>hysteresis</b> (a close point lower than the open point), a gate flutters on a decaying note. With the hysteresis taken out of the same code, it switched 23 times on one note.</li>
+    </ul>
+  </div>
+
+  <h2>1. Why noise gets louder with gain</h2>
+  <p>A guitar cable carries a little noise even when you aren't playing: hum the pickups pick up from nearby electrics, a faint hiss from the audio interface. On a clean tone you barely hear it. Turn the gain up and it suddenly becomes a loud hiss.</p>
+  <p>The reason is what distortion does. A high-gain amp turns the signal way up and then squashes the top. Loud sounds already hit the ceiling and can't get louder. Quiet sounds don't reach it, so they come up by the full amount. <b>The gap between loud and quiet shrinks</b>, and the noise climbs toward the level of your playing.</p>
+  <p>These were measured with a real humbucker DI (32&nbsp;s) through DjentForge. "Silence" is the first two seconds of the take, hands off the strings.</p>
+  <div class="tbl"><table>
+    <tr><th>Signal</th><th>While playing</th><th>In the silence (noise)</th><th>Gap</th></tr>
+    <tr><td>Guitar DI (before the amp)</td><td>−26&nbsp;dB</td><td>−92&nbsp;dB</td><td>66&nbsp;dB</td></tr>
+    <tr><td>After Modern Djent Rhythm</td><td>−15.5&nbsp;dB</td><td>−66&nbsp;dB</td><td>50&nbsp;dB</td></tr>
+    <tr><td>After Thall 8-String</td><td>−15&nbsp;dB</td><td>−49&nbsp;dB</td><td>34&nbsp;dB</td></tr>
+    <tr><td>Same presets, gate on</td><td>−15&nbsp;dB</td><td>below measurement</td><td>—</td></tr>
+    </table></div>
+  <p>Through the amp, the playing came up about 10&nbsp;dB, but the noise came up 26 to 43&nbsp;dB. The more gain, as in the 8-string Thall 8-String preset, the smaller the gap. This DI was recorded somewhere quiet, so its noise is low. With a hand resting on the strings or a single-coil pickup, the noise is higher.</p>
+
+  <h2>2. A gate is a door that shuts when it gets quiet</h2>
+  <p>A noise gate keeps listening to the level and does this:</p>
+  <ol>
+    <li><b>Listen</b>: it tracks the level (the envelope). In DjentForge the envelope follows a rise in 0.05&nbsp;ms and a fall over about 8&nbsp;ms, so it catches the pick at once but doesn't shut every time the waveform crosses zero.</li>
+    <li><b>Open</b>: when the level goes over the <b>threshold</b>, it opens. How fast is the <b>attack</b>.</li>
+    <li><b>Wait</b>: when the level drops, it stays open for the <b>hold</b> time.</li>
+    <li><b>Close</b>: then it turns the sound down over the <b>release</b> time. How far down is the <b>range</b>. −90&nbsp;dB is effectively silence.</li>
+  </ol>
+  <p>One thing a gate can't do: <b>it can't remove noise that's mixed in while you play.</b> When the door is open, guitar and noise both go through. A gate only makes the gaps quiet. If hum bothers you during playing, check cables, grounding and pickups first.</p>
+
+  <h2>3. Hysteresis: why the open and close points differ</h2>
+  <p>When a note slowly fades through the threshold, its level wobbles a little above and below it. With a single threshold, the gate opens and closes on every wobble and you hear a rattling, chopped sound. That's called chatter.</p>
+  <p>So most gates close at a slightly lower level than they open. DjentForge opens at the threshold and only closes <b>4&nbsp;dB below it</b>. We tested a fading 110&nbsp;Hz note with noise at a −58&nbsp;dB threshold: a version with those 4&nbsp;dB set to 0 switched 23 times, the real code closed once.</p>
+  <p>Hold helps the same way. It waits a moment before closing, so brief dips don't shut the door. If you still hear flutter on fading notes, raise the hold.</p>
+
+  <h2>4. Attack and release: how fast the door moves</h2>
+  <p><b>Attack</b> works best short. With the default 0.3&nbsp;ms and a pick from silence, the plain math gives the first 0.1&nbsp;ms 6.2&nbsp;dB too quiet. DjentForge's Modern 3.0 engine opens faster when the sound is well above the threshold, so the same moment is only 0.7&nbsp;dB down. That's why the first click of the pick survives.</p>
+  <p>The <b>release</b> number isn't "time until fully shut". We measured how long the sound actually took to drop after a note peaking at −20&nbsp;dBFS stopped dead (hold 12&nbsp;ms included).</p>
+  <div class="tbl"><table>
+    <tr><th>Release</th><th>down 20&nbsp;dB</th><th>down 40&nbsp;dB</th><th>down 60&nbsp;dB</th></tr>
+    <tr><td>20&nbsp;ms</td><td>97&nbsp;ms</td><td>143&nbsp;ms</td><td>190&nbsp;ms</td></tr>
+    <tr><td>30&nbsp;ms (Thall 8-String)</td><td>120&nbsp;ms</td><td>189&nbsp;ms</td><td>259&nbsp;ms</td></tr>
+    <tr><td>45&nbsp;ms (default)</td><td>155&nbsp;ms</td><td>259&nbsp;ms</td><td>364&nbsp;ms</td></tr>
+    <tr><td>120&nbsp;ms (Glass Lead)</td><td>328&nbsp;ms</td><td>604&nbsp;ms</td><td>884&nbsp;ms</td></tr>
+    </table></div>
+  <p>Even at the default 45&nbsp;ms, full silence takes over 0.3&nbsp;s. The first 20&nbsp;dB drops fast, so it sounds like a clean stop, and the rest of the tail fades naturally. That's why stop-start riffs use short releases and ringing leads use long ones.</p>
+
+  <h2>5. Key filter: a filter on the gate's ears</h2>
+  <p>What the gate hears doesn't have to be what you hear. The key filter (Key HPF) is a high-pass used only for the gate's decision. It doesn't touch the sound.</p>
+  <p>Say a 50&nbsp;Hz rumble, from desk vibration or mains hum, comes in at −50&nbsp;dBFS. That's above a −58&nbsp;dB threshold, so without a filter the gate stays open. With the key filter at 20&nbsp;Hz the gate did open fully. At the default 90&nbsp;Hz, and at 150&nbsp;Hz, it stayed shut.</p>
+  <p>Set it too high and the gate can't hear the low notes of an 8- or 9-string well, and may close in the middle of a long low chug. That's why the Thall 8-String preset lowers it to 70&nbsp;Hz.</p>
+
+  <h2>6. Before the amp or after it?</h2>
+  <p>The table in section 1 answers it. On the DI before the amp, playing and noise are 66&nbsp;dB apart, so there's plenty of room for the threshold. After the amp it's 34 to 50&nbsp;dB, and a fading note tail is much harder to tell from noise.</p>
+  <p>But a gate only before the amp leaves the noise the amp and cabinet make on their own. So DjentForge <b>decides from the DI and applies the same opening and closing both before and after the amp</b> (Post Amp on, the default). The post-amp gate is delayed by the amp's processing time, so it stays in step with the pick. In hardware terms, it's a gate with the DI plugged into its key input.</p>
+
+  <h2>7. When a gate hurts the sound</h2>
+  <ul>
+    <li><b>Threshold too high</b>: note ends get cut and soft ghost notes disappear. If the playing sounds stiff, lower it a few dB.</li>
+    <li><b>Release too short</b>: fading notes stop dead, like a badly edited take. 100&nbsp;ms or more is safe for leads and chords.</li>
+    <li><b>Range too deep</b>: if the gaps sound unnaturally dead, try about −30&nbsp;dB. A little noise stays, but it sounds natural.</li>
+    <li><b>Compressor before the gate</b>: a compressor lifts quiet sounds, which shrinks the gap between noise and playing. In DjentForge the gate is first, and the <a href="../guitar-compressor-settings/">compressor</a> comes after the cabinet.</li>
+  </ul>
+  <p>The order for setting the knobs and the values of each preset are in <a href="../djent-noise-gate-settings/">djent noise gate settings</a>. For the rest of the chain, see the <a href="../tight-djent-rhythm-tone/">tight djent rhythm tone checklist</a>.</p>
+
+  <h2>More guides</h2>
+  <ul>
+    <li><a href="../../notes/djent-tone-on-mac/">Djent tone on Mac: Logic Pro and GarageBand setup</a></li>
+    <li><a href="../../notes/8-9-string-guitar-tone/">8- and 9-string guitar tone settings</a></li>
+    <li><a href="../../notes/djent-noise-gate-settings/">Djent noise gate settings</a></li>
+    <li><a href="../../notes/overdrive-settings/">Overdrive settings: Drive, Tone and Level for each use</a></li>
+    <li><a href="../../notes/guitar-compressor-settings/">Guitar compressor: how it works and how to set it</a></li>
+  </ul>
+
+  <div class="cta">
+    <p>DjentForge is a djent and modern metal amp sim plugin. The beta is free through December 27, 2026: AU, VST3 and standalone on Mac (Apple Silicon and Intel), VST3 and standalone on Windows 10/11. Send feedback during the beta and you get a permanent license.</p>
+    <a class="btn btn-w" href="../../#download">Get the free beta</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener" data-goatcounter-click="form-guide-gatehow-en">Beta sign-up · feedback</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>Djent and modern metal amp sim plugin</p>
+    <p class="small"><a href="../../">English</a> · <a href="../../ko/">한국어</a> · <a href="../../ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS, Logic Pro and GarageBand are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

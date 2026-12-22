@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>노이즈 게이트 원리: 기타 잡음이 커지는 이유와 게이트가 열리고 닫히는 방식 | DjentForge</title>
+<meta name="description" content="노이즈 게이트가 어떻게 잡음을 끊는지 쉽게 풀었습니다. 게인을 올리면 잡음이 커지는 이유, 스레시홀드·히스테리시스·홀드·릴리즈·키 필터의 원리를 실제 기타 DI로 잰 수치와 함께 설명합니다.">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="노이즈 게이트의 원리">
+<meta property="og:description" content="노이즈 게이트가 어떻게 잡음을 끊는지 쉽게 풀었습니다. 게인을 올리면 잡음이 커지는 이유, 스레시홀드·히스테리시스·홀드·릴리즈·키 필터의 원리를 실제 기타 DI로 잰 수치와 함께 설명합니다.">
+<meta property="og:image" content="https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg">
+<meta property="og:url" content="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/noise-gate-principle/">
+<link rel="canonical" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/noise-gate-principle/">
+<link rel="alternate" hreflang="en" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/how-a-noise-gate-works/">
+<link rel="alternate" hreflang="ko" href="https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/noise-gate-principle/">
+<link rel="alternate" hreflang="ja" href="https://brianshin2004-cpu.github.io/djentforge-site/ja/notes/noise-gate-principle/">
+<link rel="alternate" hreflang="x-default" href="https://brianshin2004-cpu.github.io/djentforge-site/notes/how-a-noise-gate-works/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "ko", "headline": "노이즈 게이트의 원리", "description": "노이즈 게이트가 어떻게 잡음을 끊는지 쉽게 풀었습니다. 게인을 올리면 잡음이 커지는 이유, 스레시홀드·히스테리시스·홀드·릴리즈·키 필터의 원리를 실제 기타 DI로 잰 수치와 함께 설명합니다.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "image": "https://brianshin2004-cpu.github.io/djentforge-site/assets/img/og.jpg", "author": {"@type": "Organization", "name": "DjentForge", "url": "https://brianshin2004-cpu.github.io/djentforge-site/"}, "publisher": {"@type": "Organization", "name": "DjentForge"}, "mainEntityOfPage": "https://brianshin2004-cpu.github.io/djentforge-site/ko/notes/noise-gate-principle/", "about": ["노이즈 게이트 원리", "노이즈 게이트", "기타 잡음", "히스테리시스", "기타 앰프 플러그인"]}
+</script>
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../styles.css?v=3.9.1-7">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="logo" href="../../../ko/" aria-label="DjentForge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../../../ko/#features">기능</a>
+      <a href="../../../ko/#sound">사운드</a>
+      <a href="../../../notes/">Tech notes</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm btn-w" href="../../../ko/#download">다운로드</a>
+    </div>
+  </div>
+</header>
+
+<main class="art">
+  <p class="crumb"><a href="../../../ko/">DjentForge</a> / 가이드</p>
+  <h1>노이즈 게이트의 원리</h1>
+  <p class="meta">2026년 12월 22일 · <a href="../../../notes/how-a-noise-gate-works/" hreflang="en">English</a> · <a href="../../../ja/notes/noise-gate-principle/" hreflang="ja">日本語</a></p>
+
+  <div class="tldr">
+    <p><b>요약</b></p>
+    <ul>
+      <li>노이즈 게이트는 <b>소리가 작아지면 닫히는 자동 문</b>입니다. 연주할 때는 열려 있고, 손을 멈춰 소리가 Threshold 아래로 내려가면 닫혀서 그 사이의 잡음을 끊습니다.</li>
+      <li>게인을 올리면 잡음이 커지는 이유: 앰프는 큰 소리보다 작은 소리를 훨씬 많이 키웁니다. 실제 기타 DI에서 연주와 무음의 차이는 66&nbsp;dB였는데, 하이게인 프리셋을 지나면 34~50&nbsp;dB로 줄었습니다.</li>
+      <li>그래서 게이트는 차이가 큰 <b>앰프 앞의 깨끗한 DI를 듣고</b> 판단하는 게 유리합니다. DjentForge는 DI로 판단하고 앰프 앞과 뒤에 같은 열림·닫힘을 겁니다.</li>
+      <li>열리는 문턱과 닫히는 문턱을 다르게 두는 <b>히스테리시스</b>가 없으면, 줄어드는 음에서 게이트가 떨듯이 열렸다 닫힙니다. 같은 코드에서 히스테리시스만 빼 보니 한 음에서 23번 여닫혔습니다.</li>
+    </ul>
+  </div>
+
+  <h2>1. 잡음은 왜 게인을 올리면 커질까</h2>
+  <p>기타 케이블에는 연주하지 않을 때도 작은 잡음이 흐릅니다. 픽업이 주변 전기를 주워 오는 험, 오디오 인터페이스의 아주 작은 히스 같은 것들입니다. 클린 톤에서는 거의 안 들리는데, 게인을 올리면 갑자기 "쉬이—" 하고 커집니다.</p>
+  <p>이유는 디스토션이 하는 일에 있습니다. 하이게인 앰프는 신호를 크게 키운 뒤 위를 눌러 찌그러뜨립니다. 큰 소리는 이미 천장에 닿아서 더 커질 수 없지만, 작은 소리는 천장에 닿지 않으니 키운 만큼 그대로 커집니다. 결국 <b>큰 소리와 작은 소리의 차이가 줄어들고</b>, 잡음은 연주 소리에 가깝게 올라옵니다.</p>
+  <p>실제 험버커 기타 DI(32초)를 DjentForge에 넣고 잰 값입니다. "쉬는 순간"은 녹음 시작 2초 동안 손을 떼고 있던 부분입니다.</p>
+  <div class="tbl"><table>
+    <tr><th>신호</th><th>연주할 때</th><th>쉬는 순간 (잡음)</th><th>둘의 차이</th></tr>
+    <tr><td>기타 DI (앰프 전)</td><td>−26&nbsp;dB</td><td>−92&nbsp;dB</td><td>66&nbsp;dB</td></tr>
+    <tr><td>Modern Djent Rhythm 통과 후</td><td>−15.5&nbsp;dB</td><td>−66&nbsp;dB</td><td>50&nbsp;dB</td></tr>
+    <tr><td>Thall 8-String 통과 후</td><td>−15&nbsp;dB</td><td>−49&nbsp;dB</td><td>34&nbsp;dB</td></tr>
+    <tr><td>같은 프리셋 + 게이트 켬</td><td>−15&nbsp;dB</td><td>측정 불가 수준</td><td>—</td></tr>
+    </table></div>
+  <p>앰프를 지나면서 연주 소리는 10&nbsp;dB쯤 커졌지만, 잡음은 26~43&nbsp;dB나 커졌습니다. 8현용 Thall 8-String처럼 게인이 많은 프리셋일수록 차이가 더 줄어듭니다. 이 DI는 조용한 환경에서 녹음해서 잡음이 아주 작은 편이고, 줄에 손을 얹고 있거나 싱글 픽업이면 잡음은 더 커집니다.</p>
+
+  <h2>2. 게이트는 "소리가 작아지면 닫히는 문"</h2>
+  <p>노이즈 게이트는 계속 소리 크기를 듣다가 아래처럼 움직입니다.</p>
+  <ol>
+    <li><b>듣기</b>: 들어오는 소리의 크기(엔벨로프)를 계속 잽니다. DjentForge는 이 값이 올라갈 때는 0.05&nbsp;ms 만에 따라가고, 내려갈 때는 8&nbsp;ms 정도에 걸쳐 따라갑니다. 피킹은 바로 잡고, 파형이 0을 지나는 순간마다 닫히지는 않게 하려는 것입니다.</li>
+    <li><b>열기</b>: 크기가 <b>Threshold</b>를 넘으면 문을 엽니다. 얼마나 빨리 여는지가 <b>Attack</b>입니다.</li>
+    <li><b>버티기</b>: 소리가 작아져도 <b>Hold</b> 시간만큼은 열어 둡니다.</li>
+    <li><b>닫기</b>: 그다음 <b>Release</b>에 걸쳐 소리를 줄입니다. 얼마나 줄일지는 <b>Range</b>입니다. −90&nbsp;dB면 사실상 무음입니다.</li>
+  </ol>
+  <p>중요한 점이 하나 있습니다. 게이트는 <b>연주하는 동안 섞인 잡음은 지우지 못합니다.</b> 문이 열려 있으면 기타와 잡음이 같이 지나갑니다. 게이트가 하는 일은 "쉬는 순간"을 조용하게 만드는 것뿐입니다. 연주 중에도 험이 거슬리면 케이블, 접지, 픽업 쪽을 먼저 확인하세요.</p>
+
+  <h2>3. 히스테리시스: 여는 문턱과 닫는 문턱이 다른 이유</h2>
+  <p>음이 천천히 줄어들다가 Threshold 근처를 지나가면, 소리 크기가 문턱 위아래로 조금씩 흔들립니다. 문턱이 하나뿐이면 게이트가 그때마다 열렸다 닫혔다 하면서 "드르륵" 끊기는 소리가 납니다. 이것을 채터링이라고 합니다.</p>
+  <p>그래서 대부분의 게이트는 여는 문턱보다 닫는 문턱을 조금 낮게 둡니다. DjentForge는 Threshold에서 열리고 <b>그보다 4&nbsp;dB 낮아져야</b> 닫힙니다. 잡음이 섞인 채 줄어드는 110&nbsp;Hz 음을 Threshold −58&nbsp;dB로 테스트해 보니, 이 4&nbsp;dB를 0으로 바꾼 버전은 23번 여닫혔고 원래 코드는 1번 닫혔습니다.</p>
+  <p>Hold도 같은 역할을 거듭니다. 문을 닫기 전에 조금 기다려 주니, 짧게 흔들리는 순간에는 닫히지 않습니다. 줄어드는 음에서 여전히 떨림이 들리면 Hold를 올리세요.</p>
+
+  <h2>4. Attack과 Release: 문이 움직이는 속도</h2>
+  <p><b>Attack</b>은 짧을수록 좋습니다. 기본값 0.3&nbsp;ms로 조용한 상태에서 피킹하면, 그냥 계산대로라면 첫 0.1&nbsp;ms에 6.2&nbsp;dB 작게 나옵니다. DjentForge의 Modern 3.0 엔진은 소리가 문턱보다 훨씬 크면 문을 더 빨리 열어서, 같은 순간에 0.7&nbsp;dB만 작게 나옵니다. 피킹의 첫 "탁"이 살아남는 이유입니다.</p>
+  <p><b>Release</b> 숫자는 "문이 다 닫히는 시간"이 아닙니다. 피크 −20&nbsp;dBFS짜리 음을 딱 멈췄을 때 실제로 소리가 줄어든 시간을 쟀습니다(Hold 12&nbsp;ms 포함).</p>
+  <div class="tbl"><table>
+    <tr><th>Release</th><th>−20&nbsp;dB까지</th><th>−40&nbsp;dB까지</th><th>−60&nbsp;dB까지</th></tr>
+    <tr><td>20&nbsp;ms</td><td>97&nbsp;ms</td><td>143&nbsp;ms</td><td>190&nbsp;ms</td></tr>
+    <tr><td>30&nbsp;ms (Thall 8-String)</td><td>120&nbsp;ms</td><td>189&nbsp;ms</td><td>259&nbsp;ms</td></tr>
+    <tr><td>45&nbsp;ms (기본값)</td><td>155&nbsp;ms</td><td>259&nbsp;ms</td><td>364&nbsp;ms</td></tr>
+    <tr><td>120&nbsp;ms (Glass Lead)</td><td>328&nbsp;ms</td><td>604&nbsp;ms</td><td>884&nbsp;ms</td></tr>
+    </table></div>
+  <p>기본값 45&nbsp;ms라도 완전히 조용해지는 데는 0.3초 넘게 걸립니다. 처음 20&nbsp;dB가 빠르게 줄어서 귀에는 "툭" 끊기는 것처럼 들리고, 남은 꼬리는 자연스럽게 사라집니다. 젠트처럼 딱 끊는 리프는 짧게, 음을 울리는 리드는 길게 두는 이유가 이것입니다.</p>
+
+  <h2>5. 키 필터: 게이트의 귀에 거는 필터</h2>
+  <p>게이트가 "듣는" 소리와 우리가 "듣는" 소리는 달라도 됩니다. 키 필터(Key HPF)는 게이트가 판단할 때만 쓰는 하이패스 필터로, 실제 소리는 건드리지 않습니다.</p>
+  <p>예를 들어 책상 진동이나 전원 험 같은 50&nbsp;Hz 저음 울림이 −50&nbsp;dBFS로 들어온다고 해 봅시다. Threshold −58&nbsp;dB보다 크니 필터가 없으면 게이트가 계속 열려 있습니다. 실제로 키 필터를 20&nbsp;Hz로 두면 게이트가 다 열렸고, 기본값 90&nbsp;Hz와 150&nbsp;Hz에서는 닫힌 채로 있었습니다.</p>
+  <p>반대로 너무 높이면 8현·9현의 낮은 음을 게이트가 잘 못 들어서, 길게 누르는 처그 중간에 닫힐 수 있습니다. 그래서 Thall 8-String 프리셋은 70&nbsp;Hz로 낮춰 두었습니다.</p>
+
+  <h2>6. 앰프 앞에 둘까, 뒤에 둘까</h2>
+  <p>1장의 표를 다시 보면 답이 나옵니다. 앰프 앞의 DI에서는 연주와 잡음이 66&nbsp;dB 떨어져 있어서 문턱을 어디에 둘지 여유가 많습니다. 앰프 뒤에서는 34~50&nbsp;dB밖에 안 되니, 줄어드는 음의 꼬리와 잡음을 구분하기가 훨씬 어렵습니다.</p>
+  <p>문제는 게이트를 앞에만 두면 앰프와 캐비닛이 자체로 내는 잡음은 남는다는 점입니다. 그래서 DjentForge는 <b>판단은 앞의 DI로 하고, 같은 열림·닫힘을 앰프 앞과 뒤에 모두 겁니다</b>(Post Amp 켬, 기본값). 앰프 뒤의 게이트는 앰프 처리 시간만큼 늦춰서 걸기 때문에 피킹과 어긋나지 않습니다. 하드웨어로 치면 게이트의 키 입력에 DI를 꽂아 두는 방식입니다.</p>
+
+  <h2>7. 게이트가 소리를 망치는 경우</h2>
+  <ul>
+    <li><b>Threshold가 너무 높음</b>: 음의 끝이 잘리고, 약하게 친 고스트 노트가 사라집니다. 연주가 딱딱하고 부자연스럽게 들리면 몇 dB 내리세요.</li>
+    <li><b>Release가 너무 짧음</b>: 줄어드는 음이 "뚝" 끊겨서 녹음을 잘라 붙인 것처럼 들립니다. 리드와 코드는 100&nbsp;ms 이상이 무난합니다.</li>
+    <li><b>Range가 너무 깊음</b>: 연주 사이가 완전히 죽어서 어색하면 −30&nbsp;dB 정도로 얕게 두세요. 잡음이 조금 남는 대신 자연스럽습니다.</li>
+    <li><b>컴프레서를 게이트 앞에</b>: 컴프레서는 작은 소리를 올리기 때문에 잡음과 연주의 차이를 줄입니다. DjentForge는 게이트가 맨 앞, <a href="../compressor-settings/">컴프레서</a>는 캐비닛 뒤에 있습니다.</li>
+  </ul>
+  <p>실제로 노브를 맞추는 순서와 프리셋별 값은 <a href="../djent-noise-gate/">젠트 노이즈 게이트 세팅</a>에 정리했습니다. 게이트 다음 단계인 앰프와 캐비닛은 <a href="../djent-tone-guide/">젠트 톤 가이드</a>를 보세요.</p>
+
+  <h2>다른 가이드</h2>
+  <ul>
+    <li><a href="../../../ko/notes/mac-djent-tone/">맥에서 젠트 톤 만들기: 로직 프로·개러지밴드 세팅</a></li>
+    <li><a href="../../../ko/notes/8-9-string-tone/">8현·9현 기타 톤 세팅: 저음이 뭉개지지 않게</a></li>
+    <li><a href="../../../ko/notes/djent-noise-gate/">젠트 노이즈 게이트 세팅</a></li>
+    <li><a href="../../../ko/notes/overdrive-settings/">오버드라이브 세팅 가이드: 상황별 Drive·Tone·Level 값</a></li>
+    <li><a href="../../../ko/notes/compressor-settings/">기타 컴프레서의 원리와 세팅법</a></li>
+  </ul>
+
+  <div class="cta">
+    <p>DjentForge는 젠트·모던 메탈용 기타 앰프 플러그인입니다. 2026년 12월 27일까지 무료 베타이고, Mac(AU · VST3 · 단독 실행, Apple Silicon · Intel)과 Windows 10/11(VST3 · 단독 실행)에서 쓸 수 있습니다. 기간 안에 피드백을 보내 주시면 영구 라이선스를 드립니다.</p>
+    <a class="btn btn-w" href="../../../ko/#download">무료 베타 받기</a>
+    <a class="btn btn-o" href="https://docs.google.com/forms/d/e/1FAIpQLSdwg-X4hwD-KwNSH4zZxJXSldKyKd4-feq1Jh0TXqrX9aZCug/viewform" target="_blank" rel="noopener" data-goatcounter-click="form-guide-gatehow-ko">베타 신청 · 피드백</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../../../ko/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h10.5C24 4 28 9.4 28 16s-4 12-11.5 12H6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 10v12M15.5 10v12M20 13v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>DJENTFORGE</span></a>
+    <p>젠트·모던 메탈용 기타 앰프 플러그인</p>
+    <p class="small"><a href="../../../">English</a> · <a href="../../../ko/">한국어</a> · <a href="../../../ja/">日本語</a> · <a href="https://www.youtube.com/channel/UCWJcssxDD01keRQFa7kHtsQ" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/forgestudio12/" rel="noopener">Instagram</a></p>
+    <p class="small">© 2026 DjentForge. VST is a trademark of Steinberg Media Technologies GmbH. Mac, macOS, Logic Pro and GarageBand are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://djentforge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
