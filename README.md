@@ -4,7 +4,7 @@
 
 - **Website, sound demos and download:** https://brianshin2004-cpu.github.io/djentforge-site/
 - **Korean page:** https://brianshin2004-cpu.github.io/djentforge-site/ko/
-- **Beta:** free through December 27, 2026. Everyone who sends feedback during the beta gets a permanent full-version license.
+- **Beta:** free through January 10, 2027. Everyone who sends feedback during the beta gets a permanent full-version license.
 
 This repository holds the static website only.
 

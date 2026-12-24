@@ -154,8 +154,8 @@
   }), { threshold: .6 });
   counters.forEach((c) => cio.observe(c));
 
-  // ---- beta countdown (free beta ends at the end of 2026-12-27, local time)
-  const END = new Date(2026, 11, 28);
+  // ---- beta countdown (free beta ends at the end of 2027-01-10, local time)
+  const END = new Date(2027, 0, 11);
   const left = Math.ceil((END - new Date()) / 86400000) - 1;
   if (left < 0) root.classList.add('ended');
   else $$('[data-dday]').forEach((el) => { el.textContent = left === 0 ? 'D-DAY' : `D-${left}`; });

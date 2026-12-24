@@ -69,9 +69,9 @@ ko = strip_lang(ko, 'en')
 ko = rep1('<html lang="en" data-lang="en">', '<html lang="ko" data-lang="ko" data-default="ko">', ko)
 ko = sub1(r'<title>.*?</title>', '<title>무료 젠트 플러그인 DjentForge — 맥·윈도우 메탈 기타 앰프 플러그인</title>', ko)
 ko = sub1(r'<meta name="description" content="[^"]*">',
-          '<meta name="description" content="맥·윈도우용 무료 젠트 플러그인. 노이즈 게이트, 부스트, 실측 V30 4x12 캐비닛, IR 로더까지 들어 있는 메탈 기타 앰프 플러그인입니다. AU · VST3 · 단독 실행. 12월 27일까지 무료 베타.">', ko)
+          '<meta name="description" content="맥·윈도우용 무료 젠트 플러그인. 노이즈 게이트, 부스트, 실측 V30 4x12 캐비닛, IR 로더까지 들어 있는 메탈 기타 앰프 플러그인입니다. AU · VST3 · 단독 실행. 1월 10일까지 무료 베타.">', ko)
 ko = sub1(r'<meta property="og:description" content="[^"]*">',
-          '<meta property="og:description" content="게이트, 페달, 3가지 앰프 엔진, 실측 V30 4x12 캐비닛, 듀얼 IR 로더, 이펙트를 한 플러그인에. Mac·Windows용 VST3 · AU · 단독 실행. 12월 27일까지 무료 베타.">', ko)
+          '<meta property="og:description" content="게이트, 페달, 3가지 앰프 엔진, 실측 V30 4x12 캐비닛, 듀얼 IR 로더, 이펙트를 한 플러그인에. Mac·Windows용 VST3 · AU · 단독 실행. 1월 10일까지 무료 베타.">', ko)
 ko = rep1(f'<meta property="og:url" content="{U}">', f'<meta property="og:url" content="{U}ko/">', ko)
 ko = rep1(f'<link rel="canonical" href="{U}">', f'<link rel="canonical" href="{U}ko/">', ko)
 ko = rep1('<meta property="og:title" content="DjentForge — Free Djent Amp Sim Plugin for Mac &amp; Windows">',
